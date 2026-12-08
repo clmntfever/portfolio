@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I turned five yellows into one design system | Clément Blindron</title>
+<meta name="description" content="Figma and code now speak the same language: 28,756 links to an old library became zero, and states have one vocabulary.">
+<link rel="canonical" href="https://designbyclem.com/julius.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Clément Blindron">
+<meta property="og:title" content="How I turned five yellows into one design system">
+<meta property="og:description" content="Figma and code now speak the same language: 28,756 links to an old library became zero, and states have one vocabulary.">
+<meta property="og:url" content="https://designbyclem.com/julius.html">
+<meta property="og:image" content="https://designbyclem.com/assets/img/og/julius.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Julius 2.0 design system, by Clément Blindron">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How I turned five yellows into one design system">
+<meta name="twitter:description" content="Figma and code now speak the same language: 28,756 links to an old library became zero, and states have one vocabulary.">
+<meta name="twitter:image" content="https://designbyclem.com/assets/img/og/julius.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FCEAB0">
+<script>(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){d.classList.add('js');setTimeout(function(){if(!window.__reveal)d.classList.remove('js')},3000)}})(document.documentElement)</script>
+<link rel="preload" href="assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/case-shared.css">
+<link rel="stylesheet" href="css/bmi-shared.css">
+<link rel="stylesheet" href="css/julius.css">
+<link rel="stylesheet" href="css/work.css">
+<link rel="stylesheet" href="css/more-projects.css">
+<link rel="stylesheet" href="css/motion.css">
+</head>
+<body class="bmi jul">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="logo" href="index.html" aria-label="clem, Clément Blindron home">clem<span class="logo__dot" aria-hidden="true"></span></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span class="menu-button__line"></span><span class="menu-button__line"></span>
+    </button>
+  </div>
+  <div class="site-header__drawer" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="index.html#work">Work</a></li>
+        <li><a class="nav__link" href="index.html#about">About</a></li>
+        <li><a class="nav__link" href="index.html#process">Experience</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="case-hero case-hero--light case-hero--jul" aria-labelledby="case-title">
+    <div class="case-hero__content">
+      <div class="case-hero__text">
+        <p class="case-hero__crumb">Design system · Benchmark Mineral Intelligence · B2B data SaaS</p>
+        <h1 class="case-hero__title" id="case-title">How I turned five yellows into one design system</h1>
+        <p class="case-hero__sub t-body">Figma and code now speak the same language: 28,756 links to an old library became zero, and states have one vocabulary.</p>
+      </div>
+      <div class="case-hero__thumb"><picture><source media="(min-width: 1080px)" srcset="assets/julius/hero-panel-desktop.svg" width="522" height="220"><source media="(min-width: 640px)" srcset="assets/julius/hero-panel-tablet.svg" width="308" height="188"><img src="assets/julius/hero-panel-mobile.svg" width="354" height="150" alt="Chart: lithium carbonate price over 12 months, next to an amber colour ramp of seven steps with the fourth step selected." decoding="async" fetchpriority="high"></picture></div>
+    </div>
+  </section>
+
+  <section class="meta meta--jul" aria-label="Project facts">
+    <div class="meta__content">
+      <div class="meta__item meta__item--role"><p class="meta__label">My role</p><p class="meta__value">UI-focused Product Designer</p><p class="meta__detail t-small">Audit, tokens, components, documentation, handoff</p></div>
+      <div class="meta__item meta__item--timeline"><p class="meta__label">Timeline</p><p class="meta__value">5 months, within 6 at Benchmark</p></div>
+      <div class="meta__item meta__item--platform"><p class="meta__label">Surfaces</p><p class="meta__value">SaaS platform, marketing website, Source, mobile app</p><p class="meta__detail meta__detail--dark t-small">Plus the Figma library</p></div>
+      <div class="meta__item meta__item--team"><p class="meta__label">Team</p><p class="meta__value">Product managers, a product marketing manager, in-house and external developers</p></div>
+      <div class="meta__item meta__item--methods"><p class="meta__label">Tools</p><p class="meta__tools meta__tools--long">Figma variables and Dev Mode. Zeroheight for the docs. Claude connected to Figma for checks and bulk changes.</p><p class="meta__tools meta__tools--short">Figma · Zeroheight · Claude</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="in-short" aria-labelledby="in-short-k">
+    <div class="block__inner">
+      <p class="kicker t-label" id="in-short-k"><span class="kicker__line" aria-hidden="true"></span>IN SHORT</p>
+      <p class="in-short__text">Benchmark sells data that markets trust. But its design system, Julius, had grown without rules: <span class="hl">five yellows for one brand colour</span>, and developers who guessed values. I counted every problem, wrote <span class="hl">52 decisions</span>, and rebuilt the tokens and components. Now <span class="hl">a token has the same name in Figma and in the CSS</span>. AI helped me count, check and apply changes. I made the calls.</p>
+    </div>
+  </section>
+
+  <section class="block jv" id="overview" aria-labelledby="ov-h">
+    <div class="block__inner jv__inner">
+      <div class="jv__head">
+        <p class="kicker t-label"><span class="kicker__line" aria-hidden="true"></span>OVERVIEW</p>
+        <h2 class="jv__title reveal" data-stagger="1" id="ov-h">Five yellows, two token sources, one brand.<br class="jv__br"> <span class="jv__soft">I turned it back into one system.</span></h2>
+      </div>
+      <div class="jv__block">
+        <ol class="jv__steps">
+          <li class="jv__step"><h3 class="jv__h4"><span class="jv__marker" aria-hidden="true"></span>Problem</h3><p class="jv__p t-body">When I took over Julius in mid-2025, it was one heavy page that one person edited. The same component existed in several designs. Julius had no tokens. It used variables from other versions of the design system and from other design files. Nothing was documented, so developers guessed values.</p></li>
+          <li class="jv__step"><h3 class="jv__h4"><span class="jv__marker" aria-hidden="true"></span>Scope</h3><p class="jv__p t-body">Four surfaces: the SaaS platform, the marketing website, Source and the mobile app, plus the Figma library itself.</p></li>
+          <li class="jv__step"><h3 class="jv__h4"><span class="jv__marker" aria-hidden="true"></span>What I did</h3><p class="jv__p t-body">I audited four surfaces, wrote 52 decisions, rebuilt the tokens, gave states one vocabulary, documented 47 components and checked the names with the developers.</p></li>
+          <li class="jv__step"><h3 class="jv__h4"><span class="jv__marker" aria-hidden="true"></span>Result</h3><p class="jv__p t-body">47 public components, all on colour tokens. Three products on one library. Token names that match the CSS variables.</p></li>
+        </ol>
+        <ul class="jv__metrics">
+          <li class="jv__metric jv__metric--r reveal"><p class="jv__num t-metric-l">5 → 1</p><p class="jv__cap t-small">yellows used as the brand colour, now one amber ramp</p></li>
+          <li class="jv__metric reveal" data-stagger="1"><p class="jv__num t-metric-l">294</p><p class="jv__cap t-small">variables in 5 collections, each with its CSS name</p></li>
+          <li class="jv__metric jv__metric--r reveal" data-stagger="2"><p class="jv__num t-metric-l">47 of 47</p><p class="jv__cap t-small">public components on colour tokens. No raw hex values.</p></li>
+          <li class="jv__metric reveal" data-stagger="3"><p class="jv__num t-metric-l">3 of 3</p><p class="jv__cap t-small">products built on the same components and tokens</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block jx" id="context" aria-labelledby="cx-h">
+    <div class="block__inner jx__inner">
+      <div class="jx__head">
+        <div class="jx__t"><p class="kicker t-label"><span class="kicker__line" aria-hidden="true"></span>CONTEXT</p><h2 class="jv__title reveal" data-stagger="1" id="cx-h">One library, four surfaces, two developer teams.</h2></div>
+        <p class="jx__lead">Benchmark publishes prices, forecasts and supply chain data on batteries and critical minerals. Julius is behind every screen. A colour fixed in Figma but not in the product is not fixed, so I looked at all four places.</p>
+      </div>
+      <div class="jx__surf">
+        <figure class="jx__hub reveal"><div class="jx__hubimg"><picture><source type="image/avif" srcset="assets/img/julius/ctx-hub-340.avif 340w, assets/img/julius/ctx-hub-680.avif 680w" sizes="(min-width:1080px) 340px, (min-width:640px) 340px, calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/julius/ctx-hub-340.webp 340w, assets/img/julius/ctx-hub-680.webp 680w" sizes="(min-width:1080px) 340px, (min-width:640px) 340px, calc(100vw - 48px)"><img src="assets/img/julius/ctx-hub-680.webp" width="680" height="456" alt="The Julius 2.0 hub page in Figma, with the library groups." loading="lazy" decoding="async"></picture></div><figcaption>The Figma library. 30 pages in 7 groups.</figcaption></figure>
+        <div class="jx__rail" aria-hidden="true"><svg viewBox="0 0 112 655" preserveAspectRatio="none"><g fill="none" stroke="var(--accent-amber)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 301H42.264C53.535 301 59.17 295.68 59.17 285.05V91.954C59.17 81.318 64.805 76 76.075 76H112" vector-effect="non-scaling-stroke"/><path d="M0 301H42.264C53.535 301 59.17 295.679 59.17 285.037V258.963C59.17 248.321 64.805 243 76.075 243H112" vector-effect="non-scaling-stroke"/><path d="M0 301H42.264C53.535 301 59.17 306.357 59.17 317.07V394.93C59.17 405.643 64.805 411 76.075 411H112" vector-effect="non-scaling-stroke"/><path d="M0 301H42.264C53.535 301 59.17 306.346 59.17 317.038V562.962C59.17 573.654 64.805 579 76.075 579H112" vector-effect="non-scaling-stroke"/></g></svg><span class="jx__node"></span></div>
+        <ul class="jx__list">
+          <li class="jx__card"><div class="jx__cap"><div class="jx__bar"><i></i><i></i><i></i><span>benchmarkminerals.com/lithium</span></div><picture><source type="image/avif" srcset="assets/img/julius/ctx-website-320.avif 320w, assets/img/julius/ctx-website-640.avif 640w" sizes="(min-width:1080px) 236px, (min-width:640px) 320px, 313px"><source type="image/webp" srcset="assets/img/julius/ctx-website-320.webp 320w, assets/img/julius/ctx-website-640.webp 640w" sizes="(min-width:1080px) 236px, (min-width:640px) 320px, 313px"><img src="assets/img/julius/ctx-website-640.webp" width="640" height="310" alt="The Benchmark lithium page on the marketing website." loading="lazy" decoding="async"></picture></div><div class="jx__info"><p class="jx__tag">Website</p><p class="jx__txt t-body"><strong>benchmarkminerals.com.</strong> General website presenting markets, prices, products, services, event and the general brand</p></div></li>
+          <li class="jx__card"><div class="jx__cap"><div class="jx__bar"><i></i><i></i><i></i><span>source.benchmarkminerals.com</span></div><picture><source type="image/avif" srcset="assets/img/julius/ctx-source-320.avif 320w, assets/img/julius/ctx-source-640.avif 640w" sizes="(min-width:1080px) 236px, (min-width:640px) 320px, 313px"><source type="image/webp" srcset="assets/img/julius/ctx-source-320.webp 320w, assets/img/julius/ctx-source-640.webp 640w" sizes="(min-width:1080px) 236px, (min-width:640px) 320px, 313px"><img src="assets/img/julius/ctx-source-640.webp" width="640" height="311" alt="The Source news product page." loading="lazy" decoding="async"></picture></div><div class="jx__info"><p class="jx__tag">Source</p><p class="jx__txt t-body"><strong>A News product.</strong> The part of the product with the latest news written by analysts group by thematics.</p></div></li>
+          <li class="jx__card"><div class="jx__cap"><div class="jx__bar"><i></i><i></i><i></i><span>core.benchmarkminerals.com</span></div><picture><source type="image/avif" srcset="assets/img/julius/ctx-core-320.avif 320w, assets/img/julius/ctx-core-640.avif 640w" sizes="(min-width:1080px) 236px, (min-width:640px) 320px, 313px"><source type="image/webp" srcset="assets/img/julius/ctx-core-320.webp 320w, assets/img/julius/ctx-core-640.webp 640w" sizes="(min-width:1080px) 236px, (min-width:640px) 320px, 313px"><img src="assets/img/julius/ctx-core-640.webp" width="640" height="311" alt="The Benchmark SaaS platform web app." loading="lazy" decoding="async"></picture></div><div class="jx__info"><p class="jx__tag">SaaS platform</p><p class="jx__txt t-body"><strong>The web app.</strong> Lives at core.benchmarkminerals.com.</p></div></li>
+          <li class="jx__card jx__card--phone"><div class="jx__thumb"><span class="jx__phone"><picture><source type="image/avif" srcset="assets/img/julius/ctx-phone-129.avif 129w, assets/img/julius/ctx-phone-258.avif 258w" sizes="(min-width:640px) 54px, 72px"><source type="image/webp" srcset="assets/img/julius/ctx-phone-129.webp 129w, assets/img/julius/ctx-phone-258.webp 258w" sizes="(min-width:640px) 54px, 72px"><img src="assets/img/julius/ctx-phone-258.webp" width="258" height="533" loading="lazy" decoding="async" alt="The Benchmark mobile app on a phone."></picture></span></div><div class="jx__info"><p class="jx__tag">Mobile app</p><p class="jx__txt t-body"><strong>Built by the external team.</strong> It also lets people buy event tickets and show them to be scanned.</p></div></li>
+        </ul>
+      </div>
+      <div class="jx__teams">
+        <div class="jx__team"><h3 class="jv__h4">In-house developers</h3><p class="jv__p t-body">Builds the SaaS platform and the General website from the library.</p></div>
+        <div class="jx__team"><h3 class="jv__h4">External development team</h3><p class="jv__p t-body">Builds new App (and its update features) and Source from handoff (Zeplin) files only.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block jcs" id="case-study" aria-label="Case study">
+    <div class="block__inner jcs__inner">
+      <div class="ja" id="audit">
+        <div class="ja__intro">
+          <p class="kicker t-label"><span class="kicker__line" aria-hidden="true"></span>AUDIT</p>
+          <h2 class="ja__h2 reveal" data-stagger="1">Before fixing anything, I counted.</h2>
+          <p class="ja__lead">I audited four surfaces side by side: the SaaS platform, the marketing website, Source and the mobile app, plus the Figma library itself. Every problem got a number, a severity and a decision. Counts come from the Julius file before the rebuild, and from an archived copy of the old library.</p>
+        </div>
+        <div class="ja__cmp">
+          <div class="ja__cmph"><h3 class="ja__h3 t-h3">One brand colour, five values.</h3><p class="ja__p16 t-body">These five yellows were all used as “the brand yellow” in the file and in the product.</p></div>
+          <ul class="ja__sws"><li class="ja__sw"><span class="ja__chip ja__chip--1" aria-hidden="true"></span><p class="ja__hex">#FCD100</p><p class="ja__use t-small">Modal accent</p></li><li class="ja__sw"><span class="ja__chip ja__chip--2" aria-hidden="true"></span><p class="ja__hex">#FBBA00</p><p class="ja__use t-small">Footer</p></li><li class="ja__sw"><span class="ja__chip ja__chip--3" aria-hidden="true"></span><p class="ja__hex">#FDBD00</p><p class="ja__use t-small">Buttons</p></li><li class="ja__sw"><span class="ja__chip ja__chip--4" aria-hidden="true"></span><p class="ja__hex">#FDC723</p><p class="ja__use t-small">Charts</p></li><li class="ja__sw"><span class="ja__chip ja__chip--5" aria-hidden="true"></span><p class="ja__hex">#FEDE80</p><p class="ja__use t-small">Highlights</p></li></ul>
+        </div>
+        <div class="ja__group">
+          <div class="ja__sev"><span class="ja__pill ja__pill--high">High</span><h3 class="ja__h3 t-h3">Breaks trust between design and code</h3></div>
+          <ul class="ja__cards ja__cards--g1">
+            <li class="ja__card reveal"><p class="ja__num t-metric-l" aria-hidden="true">28,756</p><h4 class="ja__ct"><span class="sr-only">28,756 </span>links to an old outside library, on two pages alone</h4><p class="ja__cd t-small">When I started the rebuild, components still read colours, radius, sizes, text and icons from variables in another file. Charts had 4,357 of these links and Graphs had 24,399. So the same value lived in two places.</p></li>
+            <li class="ja__card reveal" data-stagger="1"><p class="ja__num t-metric-l" aria-hidden="true">0</p><h4 class="ja__ct"><span class="sr-only">0 </span>tokens used by Dropdown and Modal</h4><p class="ja__cd t-small">Both used typed hex values from a grey palette that was not in Julius, and none of the 62 Dropdown texts had a text style. If we changed the theme, they would not change.</p></li>
+          </ul>
+        </div>
+        <div class="ja__group">
+          <div class="ja__sev"><span class="ja__pill ja__pill--med">Medium</span><h3 class="ja__h3 t-h3">Slows every designer down</h3></div>
+          <ul class="ja__cards ja__cards--g2">
+            <li class="ja__card ja__card--n reveal"><p class="ja__num t-metric-l" aria-hidden="true">28</p><h4 class="ja__ct"><span class="sr-only">28 </span>text styles, all on Auto line height</h4><p class="ja__cd t-small">Line heights changed with the font. They did not match the pixel values developers use. Today all 28 use pixels.</p></li>
+            <li class="ja__card ja__card--n reveal" data-stagger="1"><p class="ja__num t-metric-l" aria-hidden="true">113</p><h4 class="ja__ct"><span class="sr-only">113 </span>text layers in Inter, in the archived copy</h4><p class="ja__cd t-small">Julius is Montserrat. Today no layer in the file uses Inter.</p></li>
+            <li class="ja__card reveal" data-stagger="2"><p class="ja__num t-metric-l" aria-hidden="true">5</p><h4 class="ja__ct"><span class="sr-only">5 </span>ways to name a state</h4><p class="ja__cd ja__cd--code t-small"><code class="ja__code">Click</code>, <code class="ja__code">Active</code>, <code class="ja__code">Complete</code>, <code class="ja__code">Sates</code>, <code class="ja__code">Property 1</code>. Same idea, five words. One was a typo.</p></li>
+          </ul>
+        </div>
+        <div class="ja__group">
+          <div class="ja__sev"><span class="ja__pill ja__pill--low">Low</span><h3 class="ja__h3 t-h3">Small, but visible for a designer</h3></div>
+          <ul class="ja__cards ja__cards--g3">
+            <li class="ja__card reveal"><p class="ja__num t-metric-l" aria-hidden="true">0</p><h4 class="ja__ct"><span class="sr-only">0 </span>spacing variables and effect styles</h4><p class="ja__cd t-small">The doc listed 16 spacing steps, but no variable held them. Shadows were typed by hand on each layer.</p></li>
+            <li class="ja__card ja__card--four reveal" data-stagger="1"><p class="ja__num t-metric-l">4</p><p class="ja__codes t-small"><code class="ja__code">Text</code>, <code class="ja__code">Text 2</code>, <code class="ja__code">Text 3</code>, <code class="ja__code">Text 4</code>. </p><h4 class="ja__ct">text properties on one Button</h4><p class="ja__cd t-small">The Tooltip had 17 booleans and the Scroller had 4. Nobody knew which one to use.</p></li>
+          </ul>
+        </div>
+        <div class="ja__plan">
+          <div class="ja__planh"><h3 class="ja__h3 t-h3">The plan</h3><p class="ja__p16 t-body">I turned the audit into three waves, so the team could ship while I worked.</p></div>
+          <ol class="ja__waves">
+            <li class="ja__wave"><span class="ja__step" aria-hidden="true">1</span><p><strong>Foundations first.</strong> Primitives, semantic tokens, text styles, spacing. Everything else depends on them.</p></li>
+            <li class="ja__wave"><span class="ja__step" aria-hidden="true">2</span><p><strong>What developers and users touch first.</strong> <span>Rebind every component, fix states and properties, rebuild Button, Dropdown, Modal.</span></p></li>
+            <li class="ja__wave"><span class="ja__step" aria-hidden="true">3</span><p><strong>The rest, if time allows.</strong> Descriptions, icons, chart palettes, small renames. Logged, never forgotten.</p></li>
+          </ol>
+        </div>
+      </div>
+      <div class="jcn">
+        <p class="kicker t-label"><span class="kicker__line" aria-hidden="true"></span>TOKENS</p>
+      <div class="jt" id="tokens">
+        <div class="jt__main">
+          <ul class="jt__cols"><li class="jt__col"><p class="jt__term">Primitives</p><p class="jt__val t-small">75 raw colours, ramps sorted from light to dark</p></li><li class="jt__col"><p class="jt__term">Color</p><p class="jt__val t-small">84 semantic tokens, Light and Dark</p></li><li class="jt__col"><p class="jt__term">Dimension</p><p class="jt__val t-small">26 space, radius, border and size tokens</p></li><li class="jt__col"><p class="jt__term">Chart Colors</p><p class="jt__val t-small">90 colours in 15 palettes</p></li><li class="jt__col"><p class="jt__term">Data Viz</p><p class="jt__val t-small">19 colours for countries and series</p></li><li class="jt__col"><p class="jt__term">Styles</p><p class="jt__val t-small">28 text, 8 shadow, 3 grid</p></li><li class="jt__col"><p class="jt__term">In total</p><p class="jt__val t-small">294 variables in 5 collections, plus 39 styles</p></li></ul>
+          <div class="jt__naming">
+            <div class="jt__head"><h2 class="ja__h2">Every colour got one name,<br> from Figma to code.</h2><p class="jt__lead t-body">Each layer has one job. Primitives hold the values. Semantic tokens say what a value is for. Components only use semantic tokens. Each semantic token has the same name in Figma and in CSS. A value with no token gets a ticket, not a hex.</p></div>
+            <ol class="jt__flow" aria-label="Token layers: primitive, semantic, code, component">
+              <li class="jt__layer jt__layer--1"><div class="jt__lc"><p class="jt__lab">PRIMITIVE</p><span class="jt__sw" aria-hidden="true"></span><p class="jt__mono">amber/500</p><p class="jt__micro">#FDBD00</p></div><span class="jt__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-4-4 4 4-4 4"/></svg></span></li>
+              <li class="jt__layer jt__layer--2"><div class="jt__lc"><p class="jt__lab">SEMANTIC</p><p class="jt__mono">color/interactive/<wbr>primary</p><p class="jt__micro">What it is for</p></div><span class="jt__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-4-4 4 4-4 4"/></svg></span></li>
+              <li class="jt__layer jt__layer--3"><div class="jt__lc"><p class="jt__lab">CODE</p><p class="jt__mono">var(--color-interactive-<wbr>primary)</p><p class="jt__micro">Code syntax in Figma</p></div><span class="jt__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-4-4 4 4-4 4"/></svg></span></li>
+              <li class="jt__layer jt__layer--4"><div class="jt__lc"><p class="jt__lab">COMPONENT</p><span class="jt__btn" aria-hidden="true">Button</span><p class="jt__micro">Primary, Default</p></div></li>
+            </ol>
+            <div class="jt__rule"><h3 class="jt__h4">The naming rule</h3><p class="jt__formula"><code>color</code><span aria-hidden="true">/</span><code>group</code><span aria-hidden="true">/</span><code>role-state</code></p></div>
+            <div class="jt__ba"><h3 class="jt__h4">Hand-typed colours became tokens.</h3>
+              <div class="jt__hr" aria-hidden="true"><span>WHERE</span><span>BEFORE</span><span>AFTER</span></div>
+              <ul class="jt__rows"><li class="jt__row"><p class="jt__where">Footer</p><div><span class="jt__chip jt__chip--old">#FBBA00</span></div><div><span class="jt__chip jt__chip--new">color/<wbr>brand/<wbr>amber</span></div></li><li class="jt__row"><p class="jt__where">Text and icons</p><div><span class="jt__chip jt__chip--old">#FFFFFF</span></div><div><span class="jt__chip jt__chip--new">color/<wbr>text/<wbr>inverse</span></div></li><li class="jt__row"><p class="jt__where">Borders</p><div><span class="jt__chip jt__chip--old">#C1C5CF</span></div><div><span class="jt__chip jt__chip--new">color/<wbr>border/<wbr>default</span></div></li></ul></div>
+          </div>
+        </div>
+      </div>
+      <div class="jr reveal" id="ramps">
+        <div class="jr__tabs" role="tablist" aria-label="Token views" data-tabs>
+          <span class="tabs__thumb" aria-hidden="true"></span>
+          <button class="jr__tab" role="tab" id="jr-t1" aria-selected="true" aria-controls="jr-p1" type="button">Colour ramps</button>
+          <button class="jr__tab" role="tab" type="button" id="jr-t2" aria-controls="jr-p2" aria-selected="false" tabindex="-1">Semantic tokens</button>
+          <button class="jr__tab" role="tab" type="button" id="jr-t3" aria-controls="jr-p3" aria-selected="false" tabindex="-1">Typography</button>
+          <button class="jr__tab" role="tab" type="button" id="jr-t4" aria-controls="jr-p4" aria-selected="false" tabindex="-1">Elevation</button>
+        </div>
+        <div class="jr__panel" role="tabpanel" id="jr-p1" aria-labelledby="jr-t1" tabindex="0">
+  <picture>
+    <source type="image/avif" srcset="assets/img/julius/tokens-ramps-798.avif 798w, assets/img/julius/tokens-ramps-1596.avif 1596w" sizes="(min-width:1080px) 798px, calc(100vw - 64px)">
+    <source type="image/webp" srcset="assets/img/julius/tokens-ramps-798.webp 798w, assets/img/julius/tokens-ramps-1596.webp 1596w" sizes="(min-width:1080px) 798px, calc(100vw - 64px)">
+    <img src="assets/img/julius/tokens-ramps-1596.webp" width="1596" height="1328" loading="lazy" decoding="async"
+         alt="Julius colour ramps: neutral, amber, green, red, teal and base, each swatch with its token name and hex value.">
+  </picture>
+</div>
+<div class="jr__panel" role="tabpanel" id="jr-p2" aria-labelledby="jr-t2" tabindex="0" hidden>
+  <picture>
+    <source type="image/avif" srcset="assets/img/julius/tokens-semantic-798.avif 798w, assets/img/julius/tokens-semantic-1596.avif 1596w" sizes="(min-width:1080px) 798px, calc(100vw - 64px)">
+    <source type="image/webp" srcset="assets/img/julius/tokens-semantic-798.webp 798w, assets/img/julius/tokens-semantic-1596.webp 1596w" sizes="(min-width:1080px) 798px, calc(100vw - 64px)">
+    <img src="assets/img/julius/tokens-semantic-1596.webp" width="1596" height="1328" loading="lazy" decoding="async"
+         alt="Semantic tokens table: each token name, its alias, its hex value and its contrast ratio.">
+  </picture>
+</div>
+<div class="jr__panel" role="tabpanel" id="jr-p3" aria-labelledby="jr-t3" tabindex="0" hidden>
+  <picture>
+    <source type="image/avif" srcset="assets/img/julius/tokens-typography-798.avif 798w, assets/img/julius/tokens-typography-1596.avif 1596w" sizes="(min-width:1080px) 798px, calc(100vw - 64px)">
+    <source type="image/webp" srcset="assets/img/julius/tokens-typography-798.webp 798w, assets/img/julius/tokens-typography-1596.webp 1596w" sizes="(min-width:1080px) 798px, calc(100vw - 64px)">
+    <img src="assets/img/julius/tokens-typography-1596.webp" width="1596" height="1328" loading="lazy" decoding="async"
+         alt="Julius type scale in Montserrat: five font weights, then each text style from display to body, with size and line height.">
+  </picture>
+</div>
+<div class="jr__panel" role="tabpanel" id="jr-p4" aria-labelledby="jr-t4" tabindex="0" hidden>
+  <picture>
+    <source type="image/avif" srcset="assets/img/julius/tokens-elevation-798.avif 798w, assets/img/julius/tokens-elevation-1596.avif 1596w" sizes="(min-width:1080px) 798px, calc(100vw - 64px)">
+    <source type="image/webp" srcset="assets/img/julius/tokens-elevation-798.webp 798w, assets/img/julius/tokens-elevation-1596.webp 1596w" sizes="(min-width:1080px) 798px, calc(100vw - 64px)">
+    <img src="assets/img/julius/tokens-elevation-1596.webp" width="1596" height="1328" loading="lazy" decoding="async"
+         alt="Julius elevation scale from level 0 to 16 plus inset, then a gallery of eight shadow styles with their values.">
+  </picture>
+</div>
+      </div>
+      <div class="jp" id="process">
+        <div class="jp__intro"><h2 class="ja__h2 reveal">Five words for one state became one vocabulary.</h2><div class="jp__lead reveal" data-stagger="1"><p>A developer reads property names, not pictures. So every component now uses the same words, in the same order, with the same meaning.</p><p>Five core states, seven at most. A component only gets the ones it needs, but it never gets a new word for an old idea.</p></div></div>
+        <ul class="jp__states" aria-label="The five button states">
+          <li class="jp__st jp__st--default">Default</li><li class="jp__st">Hover</li>
+          <li class="jp__st jp__st--pressed"><span>Pressed</span><small class="jp__note t-small">Was Click. Now one word everywhere.</small></li>
+          <li class="jp__st">Focus</li><li class="jp__st jp__st--disabled">Disabled</li>
+        </ul>
+        <div class="jp__tables">
+          <div class="jp__rename"><h3 class="jp__h3">What I renamed</h3>
+            <table class="jp__table"><thead><tr><th scope="col">Before</th><th scope="col">After</th><th scope="col">Where</th></tr></thead><tbody><tr><td><del>State = Click</del></td><td><strong>State = Pressed</strong></td><td>Button</td></tr><tr><td><del>State = Complete</del></td><td><strong>State = Success</strong></td><td>Button</td></tr><tr><td><del>Button = Quaternary</del></td><td><strong>Variant = Ghost</strong></td><td>Button</td></tr><tr><td><del>Show Icon left / Right</del></td><td><strong>Icon start / Icon end</strong></td><td>Button</td></tr><tr><td><del>Text, Text 2, Text 3, Text 4</del></td><td><strong>Label</strong></td><td>Button</td></tr><tr><td><del>Property 1</del></td><td><strong>Breakpoint, Active</strong></td><td>Tables</td></tr><tr><td><del>State = Yes / No</del></td><td><strong>Highlighted = True / False</strong></td><td>Charts</td></tr><tr><td><del>Colour, Sates</del></td><td><strong>Color, State</strong></td><td>All sets</td></tr></tbody></table></div>
+          <div class="jp__ba"><h3 class="jp__h3">One component, before and after</h3><ul class="jp__list"><li class="jp__li"><span class="jp__lab t-body">Text fields to edit a label</span><span class="jp__vals"><del>4</del><b>1</b></span></li><li class="jp__li"><span class="jp__lab t-body">Tertiary Hover height</span><span class="jp__vals"><del>42 px</del><b>40 px</b></span></li><li class="jp__li"><span class="jp__lab t-body">Store badges inside Button</span><span class="jp__vals"><span>8 variants</span><b>own set</b></span></li><li class="jp__li jp__li--stack"><span class="jp__lab t-body">Dark variants</span><span class="jp__vals"><span>Mixed in</span><b>62 marked deprecated</b></span></li><li class="jp__li"><span class="jp__lab t-body">Button variants after the merge</span><span class="jp__vals"><b>98 live, 58 deprecated</b></span></li></ul></div>
+        </div>
+      </div>
+      <div class="jm" id="state-matrix">
+        <div class="jm__table"><table><caption class="sr-only">Button variants in the five states</caption><thead><tr><td></td><th scope="col">Default</th><th scope="col">Hover</th><th scope="col">Pressed</th><th scope="col">Focus</th><th scope="col">Disabled</th></tr></thead><tbody><tr><th scope="row">Primary</th><td><span class="jb jb--primary jb--default">Export</span></td><td><span class="jb jb--primary jb--hover">Export</span></td><td><span class="jb jb--primary jb--pressed">Export</span></td><td><span class="jb jb--primary jb--focus">Export</span></td><td><span class="jb jb--primary jb--disabled">Export</span></td></tr><tr><th scope="row">Secondary</th><td><span class="jb jb--secondary jb--default">Export</span></td><td><span class="jb jb--secondary jb--hover">Export</span></td><td><span class="jb jb--secondary jb--pressed">Export</span></td><td><span class="jb jb--secondary jb--focus">Export</span></td><td><span class="jb jb--secondary jb--disabled">Export</span></td></tr><tr><th scope="row">Tertiary</th><td><span class="jb jb--tertiary jb--default">Export</span></td><td><span class="jb jb--tertiary jb--hover">Export</span></td><td><span class="jb jb--tertiary jb--pressed">Export</span></td><td><span class="jb jb--tertiary jb--focus">Export</span></td><td><span class="jb jb--tertiary jb--disabled">Export</span></td></tr><tr><th scope="row">Ghost</th><td><span class="jb jb--ghost jb--default">Export</span></td><td><span class="jb jb--ghost jb--hover">Export</span></td><td><span class="jb jb--ghost jb--pressed">Export</span></td><td><span class="jb jb--ghost jb--focus">Export</span></td><td><span class="jb jb--ghost jb--disabled">Export</span></td></tr><tr><th scope="row">Danger</th><td><span class="jb jb--danger jb--default">Export</span></td><td><span class="jb jb--danger jb--hover">Export</span></td><td><span class="jb jb--danger jb--pressed">Export</span></td><td><span class="jb jb--danger jb--focus">Export</span></td><td><span class="jb jb--danger jb--disabled">Export</span></td></tr></tbody></table></div>
+        <div class="jm__pic"><picture><source type="image/avif" srcset="assets/img/julius/state-matrix-690.avif 690w, assets/img/julius/state-matrix-1380.avif 1380w" sizes="(min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/julius/state-matrix-690.webp 690w, assets/img/julius/state-matrix-1380.webp 1380w" sizes="(min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><img src="assets/img/julius/state-matrix-1380.webp" width="1380" height="607" loading="lazy" decoding="async" alt="Button states matrix: Primary, Secondary, Tertiary, Ghost and Danger buttons, each shown in Default, Hover, Pressed, Focus and Disabled."></picture></div>
+      </div>
+      <div class="jrb" id="rebuilt">
+        <h2 class="ja__h2">Rebuilt, not repainted.</h2>
+        <div class="jrb__grid">
+          <article class="jrb__ex">
+            <div class="jrb__stage" role="img" aria-label="The rebuilt Dropdown, open, with Africa selected in a list of regions."><div class="jrb__in">
+              <div class="jrb__dd"><div class="jrb__lr"><span>Region</span><span class="jrb__reset">↺</span></div>
+              <div class="jrb__trig"><span>Africa</span><svg class="jrb__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg></div>
+              <div class="jrb__panel"><div class="jrb__item jrb__item--on"><span>Africa</span><svg class="jrb__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5"/></svg></div><div class="jrb__item"><span>Asia Pacific</span></div><div class="jrb__item jrb__item--hov"><span>Europe</span></div><div class="jrb__item"><span>Manganese Sulfate</span></div><div class="jrb__item"><span>Graphite (CSPG)</span></div></div></div>
+            </div></div>
+            <h3 class="jrb__t">Dropdown</h3>
+            <p class="jrb__d t-small">No token and no text style before. Now every colour is bound to a token and 49 of 49 texts use a style. A real chevron icon replaced the ▾ text character. Heights now 40 and 32.</p>
+          </article>
+          <article class="jrb__ex">
+            <div class="jrb__stage jrb__stage--c" role="img" aria-label="The rebuilt confirmation modal: Delete this watchlist, with Cancel and Delete buttons."><div class="jrb__in">
+              <div class="jrb__modal"><p class="jrb__mt">Delete this watchlist?</p><p class="jrb__mm">Your 12 saved prices will be removed.</p><div class="jrb__acts"><span class="jrb__btn jrb__btn--sec">Cancel</span><span class="jrb__btn jrb__btn--del">Delete</span></div></div>
+            </div></div>
+            <h3 class="jrb__t">Modal</h3>
+            <p class="jrb__d t-small">No token before. Now every colour is bound, none typed by hand, and 12 of 12 texts use a style. Cancel and Delete are real Button instances. Delete uses the Danger variant, with its own default, hover and pressed tokens.</p>
+          </article>
+          <article class="jrb__ex">
+            <div class="jrb__stage jrb__stage--c" role="img" aria-label="The rebuilt progress bar in four values: grey, amber, green and red."><div class="jrb__in jrb__in--bars">
+              <div class="jrb__bar"><i style="width:calc(80 * var(--u));background:var(--jul-placeholder)"></i></div><div class="jrb__bar"><i style="width:calc(240 * var(--u));background:var(--accent-amber)"></i></div><div class="jrb__bar"><i style="width:calc(320 * var(--u));background:var(--jul-success)"></i></div><div class="jrb__bar"><i style="width:calc(160 * var(--u));background:var(--jul-error)"></i></div>
+            </div></div>
+            <h3 class="jrb__t">Progress bar</h3>
+            <p class="jrb__d t-small">From 7 variants with gaps to 15 complete ones: three statuses, five values. Checkbox (15), Radio (10) and Toggle (10) have every state too.</p>
+          </article>
+        </div>
+      </div>
+      <div class="jn" id="component-pages"><h2 class="ja__h2 reveal">Every Figma component page answers the same five questions.</h2><p class="jn__lead">When to use it, how it is built, how it behaves, who it must work for, and what the developer needs.</p></div>
+      <div class="jr jr--usage reveal" id="usage">
+        <div class="jr__tabs" role="tablist" aria-label="Component page sections" data-tabs>
+          <span class="tabs__thumb" aria-hidden="true"></span>
+          <button class="jr__tab" role="tab" id="jq-t1" aria-selected="true" aria-controls="jq-p1" type="button">Usage</button>
+          <button class="jr__tab" role="tab" type="button" id="jq-t2" aria-controls="jq-p2" aria-selected="false" tabindex="-1">Anatomy</button>
+          <button class="jr__tab" role="tab" type="button" id="jq-t3" aria-controls="jq-p3" aria-selected="false" tabindex="-1">Behaviour</button>
+          <button class="jr__tab" role="tab" type="button" id="jq-t4" aria-controls="jq-p4" aria-selected="false" tabindex="-1">Accessibility</button>
+          <button class="jr__tab" role="tab" type="button" id="jq-t5" aria-controls="jq-p5" aria-selected="false" tabindex="-1">Dev notes</button>
+        </div>
+        <div class="jq" role="tabpanel" id="jq-p1" aria-labelledby="jq-t1" tabindex="0">
+          <div class="jq__ex"><div class="jq__stage" role="img" aria-label="Do example: a secondary Cancel button next to one primary Download report button."><svg class="jq__ic jq__ic--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="jq__btn jq__btn--sec">Cancel</span><span class="jq__btn jq__btn--pri">Download report</span></div><p class="jq__cap"><b class="jq__do">Do.</b> One Primary per view, for the main action. Put it last in the row.</p></div>
+          <div class="jq__ex"><div class="jq__stage" role="img" aria-label="Don't example: three primary buttons side by side, Cancel, Save and Download."><svg class="jq__ic jq__ic--no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span class="jq__btn jq__btn--pri">Cancel</span><span class="jq__btn jq__btn--pri">Save</span><span class="jq__btn jq__btn--pri">Download</span></div><p class="jq__cap"><b class="jq__dont">Don’t.</b> Three Primary buttons side by side. People cannot see which one matters.</p></div>
+        </div>
+        <div class="jq jq--anatomy" role="tabpanel" id="jq-p2" aria-labelledby="jq-t2" tabindex="0" hidden>
+          <picture class="jq__fig"><source type="image/avif" srcset="assets/img/julius/anatomy-button-245.avif 245w, assets/img/julius/anatomy-button-490.avif 490w" sizes="245px"><source type="image/webp" srcset="assets/img/julius/anatomy-button-245.webp 245w, assets/img/julius/anatomy-button-490.webp 490w" sizes="245px"><img src="assets/img/julius/anatomy-button-490.webp" width="245" height="188" alt="A primary button with four numbered parts: container, start icon, label and focus ring." loading="lazy" decoding="async"></picture>
+          <ol class="jq__parts">
+            <li><span class="jq__num" aria-hidden="true">1</span><p><b>Container.</b> Height 40, or 32 for Small. Padding space/400. Radius radius/md, 4 px.</p></li>
+            <li><span class="jq__num" aria-hidden="true">2</span><p><b>Icon start.</b> 16 px, optional. Gap space/200, 8 px.</p></li>
+            <li><span class="jq__num" aria-hidden="true">3</span><p><b>Label.</b> Text style Component/Button, Montserrat SemiBold 14.</p></li>
+            <li><span class="jq__num" aria-hidden="true">4</span><p><b>Focus ring.</b> 2 px border/focus, 2 px away from the edge.</p></li>
+          </ol>
+        </div>
+        <div class="jq jq--behaviour" role="tabpanel" id="jq-p3" aria-labelledby="jq-t3" tabindex="0" hidden>
+          <div class="jb" role="img" aria-label="Three button states. Focus: a visible ring on keyboard focus. Loading: the label stays and the click is blocked. Success: a brief confirmation, then back to Default.">
+            <div class="jb__col"><p class="jb__t">Focus</p><span class="jb__btn jb__btn--focus">Button</span><p class="jb__c">Visible ring on keyboard focus.</p></div>
+            <div class="jb__col"><p class="jb__t">Loading</p><span class="jb__btn jb-load"><svg class="jb__ic" viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true" focusable="false"><path d="M14.5581 4.55811C14.8022 4.31403 15.1978 4.31403 15.4419 4.55811C15.686 4.80218 15.686 5.19782 15.4419 5.44189L10.8838 10L15.4419 14.5581L15.485 14.6053C15.6853 14.8508 15.6707 15.2131 15.4419 15.4419C15.2131 15.6707 14.8508 15.6853 14.6053 15.485L14.5581 15.4419L10 10.8838L5.44189 15.4419C5.19782 15.686 4.80218 15.686 4.55811 15.4419C4.31403 15.1978 4.31403 14.8022 4.55811 14.5581L9.11621 10L4.55811 5.44189L4.51497 5.39469C4.31472 5.14921 4.32927 4.78694 4.55811 4.55811C4.78694 4.32927 5.14921 4.31472 5.39469 4.51497L5.44189 4.55811L10 9.11621L14.5581 4.55811Z" fill="currentColor"/></svg><span class="jb__l">Cancel</span></span><p class="jb__c">Label stays. Click is blocked.</p></div>
+            <div class="jb__col"><p class="jb__t">Success</p><span class="jb__btn jb__btn--ok"><svg class="jb__ic" viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true" focusable="false"><path d="M8.02571 1.26221C9.79225 0.863082 11.6355 1.00874 13.313 1.67643L13.6458 1.81722L13.7028 1.84652C13.9777 2.004 14.0941 2.3468 13.9624 2.64242C13.8306 2.93814 13.4976 3.08107 13.1966 2.98177L13.1372 2.95899L12.8507 2.83773C11.4075 2.26325 9.82153 2.13794 8.30159 2.48128C6.68025 2.84761 5.22061 3.72831 4.14062 4.99186C3.06063 6.25545 2.41813 7.83436 2.30876 9.493C2.19943 11.1515 2.62892 12.8008 3.53353 14.1952C4.43819 15.5895 5.76919 16.6545 7.32829 17.2306C8.88752 17.8067 10.5918 17.8631 12.1859 17.3918C13.7798 16.9204 15.1783 15.9463 16.1735 14.6151C17.1687 13.2839 17.7073 11.6669 17.7083 10.0049V9.23828C17.7083 8.89311 17.9882 8.61329 18.3333 8.61328C18.6785 8.61328 18.9583 8.8931 18.9583 9.23828V10.0049L18.951 10.367C18.8771 12.1708 18.2595 13.9134 17.1753 15.3638C16.0186 16.911 14.3924 18.0428 12.5399 18.5905C10.6874 19.1382 8.7074 19.0728 6.89534 18.4033C5.08329 17.7338 3.53596 16.4961 2.48454 14.8755C1.43331 13.255 0.934154 11.3382 1.0612 9.41081C1.1883 7.48323 1.93501 5.64818 3.1901 4.17969C4.44521 2.71122 6.14145 1.68795 8.02571 1.26221ZM17.8914 2.89144C18.1354 2.64746 18.5311 2.64756 18.7752 2.89144C19.0192 3.13541 19.0191 3.5311 18.7752 3.77523L10.4419 12.1167C10.3247 12.2339 10.1658 12.2998 10 12.2998C9.83424 12.2998 9.67532 12.2339 9.5581 12.1167L7.0581 9.6167L7.01497 9.5695C6.81481 9.32402 6.8293 8.96171 7.0581 8.73291C7.28692 8.5042 7.64924 8.48963 7.89469 8.68978L7.94189 8.73291L9.99918 10.7902L17.8914 2.89144Z" fill="currentColor"/></svg></span><p class="jb__c">Brief confirmation, then back to Default.</p></div>
+          </div>
+        </div>
+        <div class="jq jq--a11y" role="tabpanel" id="jq-p4" aria-labelledby="jq-t4" tabindex="0" hidden>
+          <dl class="jq__facts">
+            <div><dt>9.08:1</dt><dd>Label on Primary. Passes AA for normal text.</dd></div>
+            <div><dt>15.30:1</dt><dd>Focus ring against white. Visible on every surface we use.</dd></div>
+            <div><dt>40 px</dt><dd>Target height. Above the 24 px of WCAG 2.2, a target we aim for.</dd></div>
+            <div><dt>Keys</dt><dd>Enter and Space activate. Tab moves on. To confirm with the code.</dd></div>
+          </dl>
+        </div>
+        <div class="jq jq--dev" role="tabpanel" id="jq-p5" aria-labelledby="jq-t5" tabindex="0" hidden>
+          <pre class="jq__code"><code>&lt;!-- Figma: Variant=Primary, State=Default, Label="Export" --&gt;
+&lt;button class="btn" data-variant="primary"&gt;Export&lt;/button&gt;
+
+<span class="c-sel">.btn</span>[data-variant="primary"] {
+  background: var(<span class="c-tok">--color-interactive-primary</span>);
+  color: var(<span class="c-tok">--color-text-on-brand</span>);
+  height: 40px;
+  padding: 0 var(<span class="c-tok">--space-400</span>);
+  border-radius: var(<span class="c-tok">--radius-md</span>);
+}</code></pre>
+        </div>
+      </div>
+      <ul class="jd" id="coverage">
+        <li class="jd__m"><p class="jd__n t-metric-m">22 of 23</p><p class="jd__l t-small">component pages use the template. Tables is in progress. Foundations have their own usage rules.</p></li>
+        <li class="jd__m"><p class="jd__n t-metric-m">47 of 47</p><p class="jd__l t-small">public components have a two-line description you can read in the Assets panel.</p></li>
+        <li class="jd__m"><p class="jd__n t-metric-m">3</p><p class="jd__l t-small">statuses on every page header: Ready, In progress, Deprecated.</p></li>
+      </ul>
+      <p class="jo t-body">Old variants are not deleted. They are marked deprecated and stay until nothing uses them. Today 62 variants wait in that state.</p>
+      <div class="jz" id="zeroheight">
+        <div class="jz__head">
+          <p class="kicker t-label"><span class="kicker__line" aria-hidden="true"></span>ZEROHEIGHT</p>
+          <h2 class="ja__h2 reveal" data-stagger="1">Figma holds the components. <br>Zeroheight holds the guidance.</h2>
+          <p class="jn__lead">Julius has 47 components, one template, and one place to read about them. Developers and their AI agents use it to learn how to build what I designed.</p>
+        </div>
+        <ul class="jz__stats">
+          <li class="jz__stat reveal"><p class="jz__sn t-metric-m">23 of 23</p><p class="jz__sl t-small">components with a published page</p></li>
+          <li class="jz__stat reveal" data-stagger="1"><p class="jz__sn t-metric-m">7</p><p class="jz__sl t-small">tabs on every page, in the same order</p></li>
+          <li class="jz__stat reveal" data-stagger="2"><p class="jz__sn t-metric-m">62</p><p class="jz__sl t-small">old variants marked deprecated</p></li>
+          <li class="jz__stat reveal" data-stagger="3"><p class="jz__sn t-metric-m">2</p><p class="jz__sl t-small">readers: developers and AI agents</p></li>
+        </ul>
+        <div class="jz__blk" id="starting-point">
+          <div class="jz__hd"><p class="jz__k t-label">The starting point</p><h3 class="jz__h3 t-h3">A good library is not enough if nobody reads about it</h3><p class="jz__intro t-body">Before the pages existed, the answers lived in my head, the chat, and the Figma screens.</p></div>
+          <ul class="jz__cards">
+            <li class="jz__card reveal"><p class="jz__k t-label">The chat</p><h4 class="jz__ct">The same question, again</h4><p class="jz__cb t-small">Developers asked which variant, state or token to use. I answered the same things again and again.</p></li>
+            <li class="jz__card reveal" data-stagger="1"><p class="jz__k t-label">The screens</p><h4 class="jz__ct">Values copied by hand</h4><p class="jz__cb t-small">People copied values from finished screens. That is how hard-coded values reached the product.</p></li>
+            <li class="jz__card reveal" data-stagger="2"><p class="jz__k t-label">The old specs</p><h4 class="jz__ct">Nobody knew what was current</h4><p class="jz__cb t-small">A spec could be several versions behind. When people stop trusting a page, they stop opening it.</p></li>
+          </ul>
+        </div>
+        <div class="jz__blk" id="zh-process">
+          <div class="jz__hd"><p class="jz__k t-label">The process</p><h3 class="jz__h3 t-h3">Four steps from a Figma component to a page people use</h3><p class="jz__intro t-body">My rule: a developer should know how to use a component in under a minute, without asking me.</p></div>
+          <ol class="jz__steps">
+            <li class="jz__step reveal"><p class="jz__sno">01</p><h4 class="jz__ct">Sync from Figma</h4><p class="jz__cb t-small">Each page links to its component, so the page cannot drift.</p></li>
+            <li class="jz__step reveal" data-stagger="1"><p class="jz__sno">02</p><h4 class="jz__ct">Write on one template</h4><p class="jz__cb t-small">Same seven tabs, same order, for every component.</p></li>
+            <li class="jz__step reveal" data-stagger="2"><p class="jz__sno">03</p><h4 class="jz__ct">Review first</h4><p class="jz__cb t-small">A developer reads the page before it goes live. If they cannot build from it, it is not done.</p></li>
+            <li class="jz__step reveal" data-stagger="3"><p class="jz__sno">04</p><h4 class="jz__ct">Mark, do not delete</h4><p class="jz__cb t-small">Old variants stay visible as deprecated. Today that is 62.</p></li>
+          </ol>
+        </div>
+        <div class="jz__blk" id="component-page">
+          <div class="jz__hd"><p class="jz__k t-label">A component page</p><h3 class="jz__h3 t-h3">What a developer sees when they open Button</h3><p class="jz__intro jz__lead t-body">Each tab answers one question. The Design tab says what it is and where it lives in Figma. The Content tab shows how to write the label, with a Do and a Don’t for every rule.</p></div>
+          <div class="jz__shots">
+            <figure class="jz__shot reveal"><figcaption class="jz__cap">Zeroheight - Design</figcaption><div class="jz__win jz__win--d"><picture><source type="image/avif" srcset="assets/img/julius/zeroheight-button-design-530.avif 530w, assets/img/julius/zeroheight-button-design-1060.avif 1060w" sizes="(min-width:1080px) 526px, (min-width:640px) 331px, calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/julius/zeroheight-button-design-530.webp 530w, assets/img/julius/zeroheight-button-design-1060.webp 1060w" sizes="(min-width:1080px) 526px, (min-width:640px) 331px, calc(100vw - 48px)"><img src="assets/img/julius/zeroheight-button-design-1060.webp" width="1060" height="1535" loading="lazy" decoding="async" alt="The Design tab of the Button page in Zeroheight: description, Figma location, overview and anatomy of the button."></picture></div></figure>
+            <figure class="jz__shot reveal"><figcaption class="jz__cap">Zeroheight - Content</figcaption><div class="jz__win jz__win--c"><picture><source type="image/avif" srcset="assets/img/julius/zeroheight-button-content-530.avif 530w, assets/img/julius/zeroheight-button-content-1060.avif 1060w" sizes="(min-width:1080px) 526px, (min-width:640px) 331px, calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/julius/zeroheight-button-content-530.webp 530w, assets/img/julius/zeroheight-button-content-1060.webp 1060w" sizes="(min-width:1080px) 526px, (min-width:640px) 331px, calc(100vw - 48px)"><img src="assets/img/julius/zeroheight-button-content-1060.webp" width="1060" height="1239" loading="lazy" decoding="async" alt="The Content tab of the Button page in Zeroheight: label rules with a Do and a Don’t example for each."></picture></div></figure>
+          </div>
+        </div>
+        <div class="jz__blk" id="challenges">
+          <div class="jz__hd"><p class="jz__k t-label">The challenges</p><h3 class="jz__h3 t-h3">Building the pages was the easy part</h3><p class="jz__intro t-body">The hard problems came from people and habits, not from the tool.</p></div>
+          <ul class="jz__rows">
+            <li class="jz__row"><h4 class="jz__rn">The habit</h4><div class="jz__rc"><p class="jz__k t-label">What was hard</p><p class="jz__rb t-small">Developers asked in the chat or opened Figma. A new tool only wins if it is faster than that.</p></div><div class="jz__rc"><p class="jz__k t-label">What I did</p><p class="jz__rb t-small">I wrote each page for the moment of use. When someone asked in the chat, I answered with the page link.</p></div></li>
+            <li class="jz__row"><h4 class="jz__rn">The trust</h4><div class="jz__rc"><p class="jz__k t-label">What was hard</p><p class="jz__rb t-small">One out-of-date page teaches people to ignore all the others.</p></div><div class="jz__rc"><p class="jz__k t-label">What I did</p><p class="jz__rb t-small">Pages stay synced with Figma, changes go in the Changelog tab, and old variants are marked, not removed.</p></div></li>
+            <li class="jz__row"><h4 class="jz__rn">The second reader</h4><div class="jz__rc"><p class="jz__k t-label">What was hard</p><p class="jz__rb t-small">AI coding agents started to use the library. A vague page is fine for a person, but an agent gets it wrong</p></div><div class="jz__rc"><p class="jz__k t-label">What I did</p><p class="jz__rb t-small">I kept the same template on every page and used plain words. Humans and agents read the same pages. The agents read them through the Zeroheight MCP.</p></div></li>
+          </ul>
+        </div>
+        <div class="jz__two" id="one-source">
+          <div class="jz__txt"><p class="jz__k t-label">One source, both readers</p><h3 class="jz__h3 t-h3">The same page serves people and agents</h3><p class="jz__intro t-body">Figma syncs into Zeroheight. Developers read the published pages. AI agents such as Claude Code read the same pages through the Zeroheight MCP. There is one source to keep right.</p></div>
+          <picture><source type="image/avif" srcset="assets/img/julius/zeroheight-diagram-690.avif 690w, assets/img/julius/zeroheight-diagram-1380.avif 1380w" sizes="(min-width:1080px) 520px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/julius/zeroheight-diagram-690.webp 690w, assets/img/julius/zeroheight-diagram-1380.webp 1380w" sizes="(min-width:1080px) 520px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><img class="jz__diag reveal" src="assets/img/julius/zeroheight-diagram-1380.webp" width="1380" height="788" loading="lazy" decoding="async" alt="Diagram: Figma syncs into Zeroheight. Developers read the published pages, and AI agents read the same pages through the Zeroheight MCP."></picture>
+        </div>
+        <div class="jz__blk" id="changelog">
+          <div class="jz__hd"><p class="jz__k t-label">The changelog</p><h3 class="jz__h3 t-h3">Every change has a date and a reason</h3><p class="jz__intro jz__lead t-body">Each page has its own Changelog tab. One Release notes page lists what changed in the whole library, so developers see what to update without asking me.</p></div>
+          <figure class="jz__shot jz__shot--r reveal"><figcaption class="jz__cap">Zeroheight - Release notes</figcaption><div class="jz__win jz__win--r"><picture><source type="image/avif" srcset="assets/img/julius/zeroheight-release-notes-1080.avif 1080w, assets/img/julius/zeroheight-release-notes-2160.avif 2160w" sizes="(min-width:1080px) 1078px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/julius/zeroheight-release-notes-1080.webp 1080w, assets/img/julius/zeroheight-release-notes-2160.webp 2160w" sizes="(min-width:1080px) 1078px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><img src="assets/img/julius/zeroheight-release-notes-2160.webp" width="2160" height="2106" loading="lazy" decoding="async" alt="The Release notes page in Zeroheight, with versions 2.2, 2.1 and 2.0, each listing what changed and the pages that were updated."></picture></div></figure>
+          <p class="jz__note">Julius release notes page in Zeroheight. Mock-up of the layout.</p>
+        </div>
+        <div class="jz__blk" id="handoff">
+          <div class="jz__hd"><p class="jz__k t-label">Handoff and upkeep</p><h3 class="jz__h3 t-h3">What a developer gets, and how the file stays clean</h3><p class="jz__intro t-body">The names a developer reads, the checklist every component passes, and the rules that keep the file clean.</p></div>
+          <ul class="jz__rows jz__rows--h">
+            <li class="jz__row"><h4 class="jz__rn">Name to variable</h4><div class="jz__rc"><p class="jz__k t-label">What it is</p><p class="jz__rb t-small">A token name that matches the CSS variable, so there is nothing to translate.</p></div><div class="jz__rc"><p class="jz__k t-label">In the file</p><p class="jz__rb t-small">color/text/primary becomes var(--color-text-primary). 294 of 294 variables carry their CSS name.</p></div></li>
+            <li class="jz__row"><h4 class="jz__rn">Definition of done</h4><div class="jz__rc"><p class="jz__k t-label">What it is</p><p class="jz__rb t-small">A checklist every component passes before a developer uses it.</p></div><div class="jz__rc"><p class="jz__k t-label">In the file</p><p class="jz__rb t-small">47 of 47 components with a two-line description and on colour tokens. 22 of 23 pages on the template, Tables in progress. A developer reads the page before it goes live.</p></div></li>
+            <li class="jz__row"><h4 class="jz__rn">How Julius stays clean</h4><div class="jz__rc"><p class="jz__k t-label">What it is</p><p class="jz__rb t-small">Five rules I follow on every change.</p></div><div class="jz__rc"><p class="jz__k t-label">In the file</p><p class="jz__rb t-small">Count again after every change. Never create a state by copying another. Stop if a variant moves more than 2 px. Every change goes in the Changelog tab. A developer reads before it goes live.</p></div></li>
+          </ul>
+        </div>
+        <div class="jz__blk" id="what-changed">
+          <div class="jz__hd"><p class="jz__k t-label">What changed</p><h3 class="jz__h3 t-h3">Developers started sharing a link instead of asking</h3><p class="jz__intro t-body">Today they read the published pages, not my Figma file.</p></div>
+          <ul class="jz__stats jz__stats--r">
+            <li class="jz__stat reveal"><p class="jz__sn t-metric-m">34 pages</p><p class="jz__sl t-small">in the Julius docs, for components and foundations</p></li>
+            <li class="jz__stat reveal" data-stagger="1"><p class="jz__sn t-metric-m">1 place</p><p class="jz__sl t-small">to look up a variant, a state or a token</p></li>
+            <li class="jz__stat reveal" data-stagger="2"><p class="jz__sn t-metric-m">1 page</p><p class="jz__sl t-small">is enough to build a component, with no question to me</p></li>
+          </ul>
+        </div>
+      </div>
+      </div>
+      <div class="jsb" id="storyblok">
+        <div class="jsb__top">
+        <div class="jsb__intro">
+          <h2 class="jsb__h">Built for WCAG 2.1 AA. <br>Measured, not guessed.</h2>
+          <p class="jsb__lead">Every ratio below comes from the token values, not from a screenshot. WCAG 2.2 criteria are good practice we aim for. What is still open is written down.</p>
+        </div>
+        <div class="jsb__tw">
+          <table class="jsb__tbl">
+            <caption class="sr-only">Contrast ratio of 15 token pairs</caption>
+            <colgroup><col><col class="jsb__c2"><col class="jsb__c3"></colgroup>
+            <thead><tr><th scope="col">Pair, on color/bg/surface unless noted</th><th scope="col" class="jsb__ratio">Ratio</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-23252c)" aria-hidden="true"></span><code>text/primary</code></td><td class="jsb__ratio">15.30</td><td class="jsb__res jsb__res--pass">Pass</td></tr>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-23252c)" aria-hidden="true"></span><code>text/on-brand on interactive/primary</code></td><td class="jsb__ratio">9.08</td><td class="jsb__res jsb__res--pass">Pass</td></tr>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-505257)" aria-hidden="true"></span><code>text/secondary</code></td><td class="jsb__ratio">7.82</td><td class="jsb__res jsb__res--pass">Pass</td></tr>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-0d4dc4)" aria-hidden="true"></span><code>status/info/text on its background</code></td><td class="jsb__ratio">6.57</td><td class="jsb__res jsb__res--pass">Pass</td></tr>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-a34a00)" aria-hidden="true"></span><code>status/warning/text on its background</code></td><td class="jsb__ratio">5.41</td><td class="jsb__res jsb__res--pass">Pass</td></tr>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-12733c)" aria-hidden="true"></span><code>status/success/text on its background</code></td><td class="jsb__ratio">5.19</td><td class="jsb__res jsb__res--pass">Pass</td></tr>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-b61816)" aria-hidden="true"></span><code>status/error/text on its background</code></td><td class="jsb__ratio">4.93</td><td class="jsb__res jsb__res--pass">Pass</td></tr>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-72747b)" aria-hidden="true"></span><code>text/tertiary and text/placeholder</code></td><td class="jsb__ratio">4.67</td><td class="jsb__res jsb__res--pass">Pass</td></tr>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-23252c)" aria-hidden="true"></span><code>border/focus, the focus ring</code></td><td class="jsb__ratio">15.30</td><td class="jsb__res jsb__res--pass">Pass</td></tr>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-d90c34)" aria-hidden="true"></span><code>status/error/icon</code></td><td class="jsb__ratio">5.18</td><td class="jsb__res jsb__res--pass">Pass</td></tr>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-c75b25)" aria-hidden="true"></span><code>status/warning/icon</code></td><td class="jsb__ratio">4.24</td><td class="jsb__res jsb__res--pass">Pass</td></tr>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-1885e9)" aria-hidden="true"></span><code>status/info/border</code></td><td class="jsb__ratio">3.77</td><td class="jsb__res jsb__res--pass">Pass</td></tr>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-878a93)" aria-hidden="true"></span><code>border/control, field borders</code></td><td class="jsb__ratio">3.45</td><td class="jsb__res jsb__res--pass">Pass</td></tr>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-a3a5ae)" aria-hidden="true"></span><code>text/disabled</code></td><td class="jsb__ratio">2.46</td><td class="jsb__res jsb__res--bad">Exempt, disabled</td></tr>
+            <tr><td class="jsb__pair"><span class="jsb__sw" style="--sw:var(--jul-sw-fdbd00)" aria-hidden="true"></span><code>border/brand, the amber border</code></td><td class="jsb__ratio">1.69</td><td class="jsb__res jsb__res--bad">Never alone</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="jsb__cols">
+          <div class="jsb__col">
+            <div class="jsb__stage jsb__stage--f"><span class="jsb__btn">Button</span></div>
+            <h3 class="jsb__ch t-h3">Focus you can always see</h3>
+            <p class="jsb__cp t-body">One ring for every control: 2 px of border/focus, 2 px away. 15.30:1 on white.</p>
+          </div>
+          <div class="jsb__col">
+            <div class="jsb__stage jsb__stage--t"><span class="jsb__t jsb__t--40">40</span><span class="jsb__t jsb__t--32">32</span><span class="jsb__dot"><span>12</span></span></div>
+            <h3 class="jsb__ch t-h3">Targets of 24 px or more</h3>
+            <p class="jsb__cp t-body">WCAG 2.2 asks for targets of at least 24 by 24 px (2.5.8). Controls are 40 and 32 px high. The Scroller dots are still 12 px, so their click zone must grow to 24 px.</p>
+          </div>
+          <div class="jsb__col">
+            <ul class="jsb__stage jsb__stage--o">
+              <li>Dark ratios: simulated in Figma, to confirm in the product.</li>
+              <li>Keyboard behaviour, to confirm in code</li>
+              <li>Disabled buttons: show a reason or hide</li>
+              <li>Scroller dots, 12 px to 24 px</li>
+            </ul>
+            <h3 class="jsb__ch t-h3">Still open, and written down</h3>
+            <p class="jsb__cp t-body">The Accessibility page in Figma lists these items with an “In progress” status. Nothing is hidden.</p>
+          </div>
+        </div>
+        </div>
+        <div class="jsb__own">
+          <h2 class="jsb__h">AI did the counting. <br>I made the calls.</h2>
+          <p class="jsb__lead jsb__lead--own">I used Claude, connected to Figma, for the slow part: reading thousands of layers, checking values and applying changes in bulk. I set the rules before each run, and I checked every change in screenshots after it.</p>
+          <div class="jsb__ai">
+            <div class="jsb__tabs" role="tablist" aria-label="AI work" data-tabs>
+              <span class="tabs__thumb" aria-hidden="true"></span>
+              <button type="button" role="tab" id="jsb-t1" aria-selected="true" aria-controls="jsb-p1" class="jsb__tab">What it did</button>
+              <button type="button" role="tab" id="jsb-t2" aria-selected="false" aria-controls="jsb-p2" tabindex="-1" class="jsb__tab">The rules I gave it</button>
+              <button type="button" role="tab" id="jsb-t3" aria-selected="false" aria-controls="jsb-p3" tabindex="-1" class="jsb__tab">Where it was wrong</button>
+            </div>
+            <div class="jsb__card" role="tabpanel" id="jsb-p1" aria-labelledby="jsb-t1" tabindex="0">
+              <table class="jsb__ait">
+                <thead><tr><th scope="col">Task</th><th scope="col">What AI did</th><th scope="col">What I decided</th><th scope="col">Result</th></tr></thead>
+                <tbody>
+              <tr><th scope="row">Audit</th><td class="jsb__d1">Listed every variable, style and property name on 31 pages.</td><td class="jsb__d2">Which problems matter, in which order. The 52 decisions.</td><td class="jsb__d3">The counts in the audit</td></tr>
+              <tr><th scope="row">Bindings</th><td class="jsb__d1">Found fills tied to the remote library and raw hex values, then counted again after each change.</td><td class="jsb__d2">The semantic token for each colour, page by page.</td><td class="jsb__d3">≈45,000 → 0<br>144 → 0</td></tr>
+              <tr><th scope="row">Contrast</th><td class="jsb__d1">Computed the ratio of each token pair, then ran a Dark simulation.</td><td class="jsb__d2">The new values in the ramps and the Dark table.</td><td class="jsb__d3">15 pairs<br>222 texts fixed</td></tr>
+              <tr><th scope="row">Bulk changes</th><td class="jsb__d1">Renamed properties, linked about 190 texts to styles, replaced 80+ Inter and Roboto layers.</td><td class="jsb__d2">The naming rule, and a stop rule: if a variant moves more than 2 px, undo.</td><td class="jsb__d3">55 components, one vocabulary</td></tr>
+              <tr><th scope="row">Writing</th><td class="jsb__d1">Drafted the two-line descriptions and the first version of the doc cards.</td><td class="jsb__d2">I read and corrected each card before it went in the file.</td><td class="jsb__d3">48 descriptions<br>22 of 23 doc pages</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="jsb__card" role="tabpanel" id="jsb-p2" aria-labelledby="jsb-t2" tabindex="0" hidden>
+              <table class="jsb__ait jsb__ait--two">
+                <caption class="sr-only">The rules I gave the AI</caption>
+                <tbody>
+                  <tr><th scope="row">Use my table</th><td>Map each old colour to a semantic token with my table. If there is no match, stop and list it.</td></tr>
+                  <tr><th scope="row">Stop at 2 px</th><td>If a variant moves more than 2 px after a change, undo it.</td></tr>
+                  <tr><th scope="row">No cloned states</th><td>Never create a state by copying another one.</td></tr>
+                  <tr><th scope="row">Recount</th><td>Count again after every change.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="jsb__card" role="tabpanel" id="jsb-p3" aria-labelledby="jsb-t3" tabindex="0" hidden>
+              <table class="jsb__ait jsb__ait--two">
+                <caption class="sr-only">Where AI was wrong, and what I did</caption>
+                <tbody>
+                  <tr><th scope="row"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M14.5581 4.55811C14.8022 4.31403 15.1978 4.31403 15.4419 4.55811C15.686 4.80218 15.686 5.19782 15.4419 5.44189L10.8838 10L15.4419 14.5581L15.485 14.6053C15.6853 14.8508 15.6707 15.2131 15.4419 15.4419C15.2131 15.6707 14.8508 15.6853 14.6053 15.485L14.5581 15.4419L10 10.8838L5.44189 15.4419C5.19782 15.686 4.80218 15.686 4.55811 15.4419C4.31403 15.1978 4.31403 14.8022 4.55811 14.5581L9.11621 10L4.55811 5.44189L4.51497 5.39469C4.31472 5.14921 4.32927 4.78694 4.55811 4.55811C4.78694 4.32927 5.14921 4.31472 5.39469 4.51497L5.44189 4.55811L10 9.11621L14.5581 4.55811Z" fill="currentColor"/></svg>16 tooltips on the wrong token</th><td>A matching rule took their dark fill for the overlay colour. It showed in a capture check, and they went back to bg/inverse.</td></tr>
+                  <tr><th scope="row"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M14.5581 4.55811C14.8022 4.31403 15.1978 4.31403 15.4419 4.55811C15.686 4.80218 15.686 5.19782 15.4419 5.44189L10.8838 10L15.4419 14.5581L15.485 14.6053C15.6853 14.8508 15.6707 15.2131 15.4419 15.4419C15.2131 15.6707 14.8508 15.6853 14.6053 15.485L14.5581 15.4419L10 10.8838L5.44189 15.4419C5.19782 15.686 4.80218 15.686 4.55811 15.4419C4.31403 15.1978 4.31403 14.8022 4.55811 14.5581L9.11621 10L4.55811 5.44189L4.51497 5.39469C4.31472 5.14921 4.32927 4.78694 4.55811 4.55811C4.78694 4.32927 5.14921 4.31472 5.39469 4.51497L5.44189 4.55811L10 9.11621L14.5581 4.55811Z" fill="currentColor"/></svg>A moved Loader arc.</th><td>The arc moved after a gap fix. I spotted it later and fixed it.</td></tr>
+                  <tr><th scope="row"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M14.5581 4.55811C14.8022 4.31403 15.1978 4.31403 15.4419 4.55811C15.686 4.80218 15.686 5.19782 15.4419 5.44189L10.8838 10L15.4419 14.5581L15.485 14.6053C15.6853 14.8508 15.6707 15.2131 15.4419 15.4419C15.2131 15.6707 14.8508 15.6853 14.6053 15.485L14.5581 15.4419L10 10.8838L5.44189 15.4419C5.19782 15.686 4.80218 15.686 4.55811 15.4419C4.31403 15.1978 4.31403 14.8022 4.55811 14.5581L9.11621 10L4.55811 5.44189L4.51497 5.39469C4.31472 5.14921 4.32927 4.78694 4.55811 4.55811C4.78694 4.32927 5.14921 4.31472 5.39469 4.51497L5.44189 4.55811L10 9.11621L14.5581 4.55811Z" fill="currentColor"/></svg>Near matches.</th><td>About 170 colours were linked by exact or closest value. The close ones are on my review list, like a dark blue on the cover linked to the overlay.</td></tr>
+                  <tr><th scope="row"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M14.5581 4.55811C14.8022 4.31403 15.1978 4.31403 15.4419 4.55811C15.686 4.80218 15.686 5.19782 15.4419 5.44189L10.8838 10L15.4419 14.5581L15.485 14.6053C15.6853 14.8508 15.6707 15.2131 15.4419 15.4419C15.2131 15.6707 14.8508 15.6853 14.6053 15.485L14.5581 15.4419L10 10.8838L5.44189 15.4419C5.19782 15.686 4.80218 15.686 4.55811 15.4419C4.31403 15.1978 4.31403 14.8022 4.55811 14.5581L9.11621 10L4.55811 5.44189L4.51497 5.39469C4.31472 5.14921 4.32927 4.78694 4.55811 4.55811C4.78694 4.32927 5.14921 4.31472 5.39469 4.51497L5.44189 4.55811L10 9.11621L14.5581 4.55811Z" fill="currentColor"/></svg>Old words left behind.</th><td>The Button doc cards still say Clicked in three places after the rename. I found it while building this page.</td></tr>
+                  <tr><th scope="row"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M14.5581 4.55811C14.8022 4.31403 15.1978 4.31403 15.4419 4.55811C15.686 4.80218 15.686 5.19782 15.4419 5.44189L10.8838 10L15.4419 14.5581L15.485 14.6053C15.6853 14.8508 15.6707 15.2131 15.4419 15.4419C15.2131 15.6707 14.8508 15.6853 14.6053 15.485L14.5581 15.4419L10 10.8838L5.44189 15.4419C5.19782 15.686 4.80218 15.686 4.55811 15.4419C4.31403 15.1978 4.31403 14.8022 4.55811 14.5581L9.11621 10L4.55811 5.44189L4.51497 5.39469C4.31472 5.14921 4.32927 4.78694 4.55811 4.55811C4.78694 4.32927 5.14921 4.31472 5.39469 4.51497L5.44189 4.55811L10 9.11621L14.5581 4.55811Z" fill="currentColor"/></svg>Rules guessed from names.</th><td>Some “not for” lines in the descriptions came from property names, not from a product spec. They are marked to validate.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="jz__blk" id="hard-calls">
+          <div class="jz__hd"><p class="jz__k t-label">The hard calls</p><h3 class="jz__h3 t-h3">Four decisions I would make again</h3><p class="jz__intro t-body">A decision, what it cost, and why I made it anyway.</p></div>
+          <ul class="jz__rows jz__rows--h">
+            <li class="jz__row"><h4 class="jz__rn">The amber stays, never alone</h4><div class="jz__rc"><p class="jz__k t-label">What it costs</p><p class="jz__rb t-small">1.69:1 on white, so it never carries meaning by itself.</p></div><div class="jz__rc"><p class="jz__k t-label">Why</p><p class="jz__rb t-small">It is the brand. I changed how it is used, not the colour.</p></div></li>
+            <li class="jz__row"><h4 class="jz__rn">Mark, do not delete</h4><div class="jz__rc"><p class="jz__k t-label">What it costs</p><p class="jz__rb t-small">62 old variants stay in the file.</p></div><div class="jz__rc"><p class="jz__k t-label">Why</p><p class="jz__rb t-small">A page that loses a variant teaches people to stop trusting pages.</p></div></li>
+            <li class="jz__row"><h4 class="jz__rn">A missing state, not a copied one</h4><div class="jz__rc"><p class="jz__k t-label">What it costs</p><p class="jz__rb t-small">Some components show an open gap, written on the Accessibility page.</p></div><div class="jz__rc"><p class="jz__k t-label">Why</p><p class="jz__rb t-small">A state copied from another one only looks finished.</p></div></li>
+            <li class="jz__row"><h4 class="jz__rn">Dark values ready, Dark ratios not published</h4><div class="jz__rc"><p class="jz__k t-label">What it costs</p><p class="jz__rb t-small">No dark contrast claim yet.</p></div><div class="jz__rc"><p class="jz__k t-label">Why</p><p class="jz__rb t-small">A ratio not measured on final values is a guess.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="jrs" id="results" aria-labelledby="results-h">
+    <div class="jrs__in">
+      <header class="jrs__head">
+        <h2 class="jrs__h2 reveal" id="results-h">Where Julius stands, <br>and what is still open.</h2>
+        <p class="jrs__lead">The file is in its final clean-up. Here is what is done and measured, and what comes next.</p>
+      </header>
+      <ul class="jrs__metrics" aria-label="Measured in the file">
+        <li class="jrs__m reveal"><p class="jrs__mn t-metric-l">0</p><p class="jrs__ml t-small">links to the old outside library. Charts and Graphs alone had 28,756 of them when I started.</p></li>
+        <li class="jrs__m reveal" data-stagger="1"><p class="jrs__mn t-metric-l">0</p><p class="jrs__ml t-small">colours typed by hand in components. Dropdown and Modal had no token at all when I started.</p></li>
+        <li class="jrs__m reveal" data-stagger="2"><p class="jrs__mn t-metric-l">22</p><p class="jrs__ml t-small">of 23 component pages on the doc template</p></li>
+        <li class="jrs__m reveal" data-stagger="3"><p class="jrs__mn t-metric-l">3 of 3</p><p class="jrs__ml t-small">products on one library</p></li>
+      </ul>
+      <div class="jrs__two">
+        <div class="jrs__changed">
+          <h3 class="jrs__h3 t-h3">What changed in the file</h3>
+          <ul class="jrs__rows">
+            <li><span>Yellows for the brand colour</span><b>5 → 1</b></li>
+            <li><span>Words for one state</span><b>5 → 1</b></li>
+            <li><span>Text fields to edit a Button label</span><b>4 → 1</b></li>
+            <li><span>Danger button type</span><b>Added</b></li>
+          </ul>
+          <p class="jrs__note t-small">Developers now share a page link instead of asking in the chat. I measured the file, not the team, so I show no team numbers.</p>
+        </div>
+        <div class="jrs__next">
+          <h3 class="jrs__h3 t-h3">Next</h3>
+          <ol class="jrs__list">
+            <li>Charts and Tables to Ready, with empty and partial data states</li>
+            <li>Scroller dots to a 24 px click zone</li>
+            <li>Keyboard and ARIA checks with the developers, in code</li>
+            <li>Dark mode checked page by page in the product</li>
+            <li>Delete the deprecated variants once nothing uses them</li>
+            <li>Update the Button doc cards to the new names</li>
+          </ol>
+        </div>
+      </div>
+      <div class="jrs__les">
+        <h3 class="jrs__h3 t-h3">What I learned</h3>
+        <ul class="jrs__lessons">
+            <li><strong>Count before you fix.</strong> A number is harder to argue with than a screenshot. “Five yellows” needed no slide.</li>
+            <li><strong>Name things for the code.</strong> When Figma and CSS use the same word, a whole class of handoff questions disappears.</li>
+            <li><strong>Write down what is not done.</strong> An open list with a status builds more trust than a page that says everything passes.</li>
+            <li><strong>A fake state is a lie.</strong> A missing state is honest. A state copied from another one only looks finished.</li>
+        </ul>
+      </div>
+      <div class="jrs__les">
+        <h3 class="jrs__h3 t-h3">What I would do differently</h3>
+        <ul class="jrs__lessons jr__lessons--d">
+            <li><strong>Involve the developers earlier.</strong> They opened Figma and asked in the chat. I would have them read the doc pages from the first version.</li>
+            <li><strong>Capture before and after each batch.</strong> I saw the tooltip errors late. I would take a capture around every bulk change.</li>
+            <li><strong>Exact matches first, then review.</strong> Some colours were linked by closest value, not exact value. I would start with exact matches and have the close ones reviewed.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="block more-sec more-sec--jul" id="more-projects" aria-labelledby="more-h">
+    <div class="block__inner more">
+      <p class="kicker t-label"><span class="kicker__line" aria-hidden="true"></span>MORE</p>
+      <h2 class="case-title reveal" data-stagger="1" id="more-h">Want to see more?</h2>
+      <p class="more__lead t-body">A few more projects worth exploring. Each one is a different challenge, a different product, but the same attention to craft. From design systems to marketing websites, here is another look at how I work and what I bring to a product.</p>
+      <div class="more__projects">
+<article class="pc pc--blue" aria-labelledby="more-blue-t">
+        <div class="pc__body">
+          <div class="pc__text">
+            <p class="pc__label">Panaseer · Cybersecurity, SaaS · 2025</p>
+            <h3 class="pc__title" id="more-blue-t"><a class="pc__link" href="remediation.html">How I moved the Monday Excel report into Panaseer</a></h3>
+            <p class="pc__desc"><span class="pc__long">Only designer, 8 weeks. One workflow to give security gaps an owner and a deadline. Weekly reporting went from 2h+ to under 20 minutes per analyst.</span><span class="pc__short">8 weeks, one workflow to give security gaps an owner and a deadline.</span></p>
+            <p class="pc__result"><b>60%</b> of our 30 enterprise customers still used it after 6 months.</p>
+          </div>
+          <div class="pc__actions"><button type="button" class="pc-btn pc-btn--dark" data-video-open><svg class="pc-btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg><span>Just the highlights</span></button><a class="pc-btn pc-btn--light" href="remediation.html"><span>Open the full story</span></a></div>
+        </div>
+        <div class="pc__panel pc__panel--rem" role="img" aria-label="Chart: device missing from ServiceNow rises from 0 to 100 percent between 1 July and 1 August 2025, target reached.">
+          <div class="rp" aria-hidden="true">
+            <div class="rp__head">
+              <div class="rp__metric"><p class="rp__label">Device missing from ServiceNow</p><p class="rp__value">100%</p></div>
+              <p class="rp__pill">Target reached</p>
+            </div>
+            <div class="rp__chart">
+              <svg class="panel rp__plot" aria-hidden="true" focusable="false" overflow="visible" viewBox="0 0 522 202" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#rp-clip0_0_46)"><path d="M12 190H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 145.5H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 101H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 56.5H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 12H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 190C66.73 158.21 107.77 52.26 230.9 28.95C354.03 5.64 354.03 126.43 395.08 122.19C436.12 117.95 477.17 31.07 510 12V190H12Z" fill="url(#rp-paint0_linear_0_46)"/><path class="tl" d="M12 190L13.88 189.33M510 12L508.12 12.67M18.57 187.65L22.32 186.31M27.01 184.64L30.76 183.3M35.45 181.62L39.2 180.28M43.89 178.6L47.64 177.26M52.33 175.59L56.08 174.25M60.77 172.57L64.52 171.23M69.21 169.55L72.96 168.21M77.65 166.53L81.4 165.19M86.09 163.52L89.84 162.18M94.53 160.5L98.28 159.16M102.97 157.48L106.72 156.14M111.41 154.47L115.16 153.13M119.85 151.45L123.6 150.11M128.29 148.43L132.04 147.09M136.73 145.42L140.49 144.07M145.18 142.4L148.93 141.06M153.62 139.38L157.37 138.04M162.06 136.37L165.81 135.02M170.5 133.35L174.25 132.01M178.94 130.33L182.69 128.99M187.38 127.31L191.13 125.97M195.82 124.3L199.57 122.96M204.26 121.28L208.01 119.94M212.7 118.26L216.45 116.92M221.14 115.25L224.89 113.91M229.58 112.23L233.33 110.89M238.02 109.21L241.77 107.87M246.46 106.2L250.22 104.86M254.9 103.18L258.65 101.84M263.35 100.16L267.1 98.82M271.79 97.14L275.54 95.8M280.23 94.13L283.98 92.79M288.67 91.11L292.42 89.77M297.11 88.09L300.86 86.75M305.55 85.08L309.3 83.74M313.99 82.06L317.74 80.72M322.43 79.04L326.18 77.7M330.87 76.03L334.62 74.69M339.31 73.01L343.06 71.67M347.75 69.99L351.5 68.65M356.19 66.98L359.94 65.63M364.63 63.96L368.38 62.62M373.07 60.94L376.82 59.6M381.51 57.92L385.27 56.58M389.95 54.91L393.71 53.57M398.4 51.89L402.15 50.55M406.84 48.87L410.59 47.53M415.28 45.86L419.03 44.52M423.72 42.84L427.47 41.5M432.16 39.82L435.91 38.48M440.6 36.81L444.35 35.47M449.04 33.79L452.79 32.45M457.48 30.77L461.23 29.43M465.92 27.76L469.67 26.41M474.36 24.74L478.11 23.4M482.8 21.72L486.55 20.38M491.24 18.7L494.99 17.36M499.68 15.69L503.44 14.35" stroke-width="1.5" stroke="#080E3C" stroke-opacity="0.55"/><path class="draw" pathLength="1" d="M12 190C66.73 158.21 107.77 52.26 230.9 28.95C354.03 5.64 354.03 126.43 395.08 122.19C436.12 117.95 477.17 31.07 510 12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#080E3C"/><path d="M522 12C522 18.63 516.63 24 510 24C503.37 24 498 18.63 498 12C498 5.37 503.37 0 510 0C516.63 0 522 5.37 522 12Z" stroke="#080E3C" stroke-opacity="0.4"/><path d="M510 18C513.31 18 516 15.31 516 12C516 8.69 513.31 6 510 6C506.69 6 504 8.69 504 12C504 15.31 506.69 18 510 18Z" fill="#080E3C"/></g><defs><linearGradient id="rp-paint0_linear_0_46" x1="12" y1="12" x2="12" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#080E3C" stop-opacity="0.28"/><stop offset="1" stop-color="#080E3C" stop-opacity="0"/></linearGradient><clipPath id="rp-clip0_0_46"><rect width="522" height="202" fill="white"/></clipPath></defs></svg>
+              <span class="rp__y rp__y1">100%</span><span class="rp__y rp__y2">75%</span><span class="rp__y rp__y3">50%</span><span class="rp__y rp__y4">25%</span><span class="rp__y rp__y5">0%</span>
+              <span class="rp__x rp__x1">1 Jul</span><span class="rp__x rp__x2">1 Aug 2025</span>
+            </div>
+          </div>
+        </div>
+        <div class="pc__video" role="region" aria-label="Remediation Objectives, highlights video" hidden
+             data-src-d="assets/video/remediation-card-desktop.mp4" data-poster-d="assets/video/remediation-card-desktop.jpg"
+             data-src-t="assets/video/remediation-card-tablet.mp4" data-poster-t="assets/video/remediation-card-tablet.jpg"
+             data-src-m="assets/video/remediation-card-mobile.mp4" data-poster-m="assets/video/remediation-card-mobile.jpg">
+          <video class="pc__video-el" playsinline preload="none" disablepictureinpicture></video>
+          <button type="button" class="pc__video-toggle" aria-label="Pause video">
+            <span class="pc__video-play" aria-hidden="true"><svg class="pc__video-play-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg></span>
+          </button>
+          <button type="button" class="pc-btn pc-btn--light pc__video-close" aria-label="Close the video"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="pc__video-line" aria-hidden="true"><i></i></div>
+        </div>
+      </article>
+<article class="pc pc--green" aria-labelledby="more-green-t">
+        <div class="pc__body">
+          <div class="pc__text">
+            <p class="pc__label">BMI · Market intelligence, SaaS · 2025</p>
+            <h3 class="pc__title" id="more-green-t"><a class="pc__link" href="bmi.html">How I redesigned BMI’s front door for critical data</a></h3>
+            <p class="pc__desc"><span class="pc__long">Six months of UI work for the price agency of the battery supply chain: new navigation, app page and Market Compass.</span><span class="pc__short">Six months of UI work for the price agency of the battery supply chain.</span></p>
+            <p class="pc__result"><b>−22% bounce rate</b> and <b>+38% time on site</b> in the 90 days after the releases.</p>
+          </div>
+          <div class="pc__actions"><button type="button" class="pc-btn pc-btn--dark" data-video-open><svg class="pc-btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg><span>Just the highlights</span></button><a class="pc-btn pc-btn--light" href="bmi.html"><span>Open the full story</span></a></div>
+        </div>
+        <div class="pc__panel pc__panel--sk" role="img" aria-label="Chart: a supply chain flow from lithium producers, to cathode producers, to battery producers, to EV and BESS producers, shown as 11 companies.">
+          <picture>
+            <source media="(min-width: 1200px)" srcset="assets/work/bmi-sankey-desktop.svg" width="547" height="478">
+            <source media="(min-width: 768px)" srcset="assets/work/bmi-sankey-tablet.svg" width="704" height="380">
+            <img class="flows" src="assets/work/bmi-sankey-mobile.svg" alt="" width="352" height="215" decoding="async">
+          </picture>
+        </div>
+        <div class="pc__video" role="region" aria-label="BMI, highlights video" hidden
+             data-src-d="assets/video/bmi-card-desktop.mp4" data-poster-d="assets/video/bmi-card-desktop.jpg"
+             data-src-t="assets/video/bmi-card-tablet.mp4" data-poster-t="assets/video/bmi-card-tablet.jpg"
+             data-src-m="assets/video/bmi-card-mobile.mp4" data-poster-m="assets/video/bmi-card-mobile.jpg">
+          <video class="pc__video-el" playsinline preload="none" disablepictureinpicture></video>
+          <button type="button" class="pc__video-toggle" aria-label="Pause video">
+            <span class="pc__video-play" aria-hidden="true"><svg class="pc__video-play-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg></span>
+          </button>
+          <button type="button" class="pc-btn pc-btn--light pc__video-close" aria-label="Close the video"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="pc__video-line" aria-hidden="true"><i></i></div>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <h2 class="site-footer__title">Let’s build something great.</h2>
+  <p class="site-footer__sub">Open to full-time roles in B2B, B2C, B2B2C and anywhere in between.</p>
+  <p class="site-footer__mail"><a href="mailto:clement.blindron@gmail.com">write to me at clement.blindron@gmail.com</a></p>
+  <div class="site-footer__bar">
+    <div class="site-footer__legal">
+      <p>© 2026 Clément Blindron. Designed and built in Barcelona.</p>
+    </div>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="https://www.linkedin.com/in/clement-blindron/" rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/menu.js" defer></script>
+<script src="js/pc-cards.js" defer></script>
+<script src="js/reveal.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/preload.js" defer></script>
+<script src="js/dots-grid.js" defer></script>
+<script src="js/tabs.js" defer></script>
+</body>
+</html>

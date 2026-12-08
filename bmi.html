@@ -1,1434 +1,701 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Benchmark Mineral Intelligence · Clément Blindron</title>
-  <meta name="description" content="Case study: UI design for the world's leading mineral price reporting and intelligence platform — from design system to marketing website." />
-  <meta name="author" content="Clément Blindron" />
-  <meta property="og:title" content="Benchmark Mineral Intelligence · Clément Blindron" />
-  <meta property="og:description" content="A full UI design story from components to product." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
-  <style>
-    /* ===== RESET ===== */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { overflow-x: hidden; } /* prevent horizontal scrollbar from panel overflow */
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; color: #1a1a1a; background: #fff; -webkit-font-smoothing: antialiased; }
-    a { text-decoration: none; color: inherit; }
-    img { display: block; max-width: 100%; }
-    button { border: none; background: none; cursor: pointer; font-family: inherit; }
-
-    /* ===== TOKENS ===== */
-    :root {
-      --pad-l: 100px;
-      --pad-r: 100px;
-      --pad-t: 32px;
-      --pad-m: 24px;
-      --py: 48px;
-      --max: 1080px;
-      --border: #e4ddd0;
-      --grey: #8a8580;
-      --gold: #cea864;
-    }
-
-    /* ===== SHARED ===== */
-    .inner { max-width: var(--max); width: 100%; min-width: 1000px; }
-    .slabel {
-      display: flex; align-items: center; gap: 8px;
-    }
-    .slabel::before {
-      content: ''; width: 20px; height: 1.5px;
-      background: var(--grey); flex-shrink: 0;
-    }
-    .slabel span {
-      font-size: 11px; font-weight: 700;
-      letter-spacing: 1.1px; color: var(--grey); text-transform: uppercase;
-    }
-    .sheading {
-      font-size: 32px; font-weight: 800;
-      line-height: 1.2; letter-spacing: -0.48px; color: #1a1a1a;
-    }
-    .sbody { font-size: 16px; font-weight: 400; line-height: 1.7; color: #444; max-width: 800px; }
-    .stop { display: flex; flex-direction: column; gap: 16px; }
-
-    /* ===== HEADER ===== */
-    .site-header {
-      position: sticky; top: 0; z-index: 100;
-      background: #fff; border-bottom: 1px solid var(--border);
-      height: 68px;
-      display: flex; align-items: center; justify-content: center;
-      padding: 18px 100px;
-    }
-    .site-header .inner {
-      display: flex; align-items: center; justify-content: space-between;
-      width: 100%; max-width: 1080px;
-    }
-    .logo {
-      display: flex; align-items: center; gap: 4px;
-      font-size: 16px; font-weight: 700; letter-spacing: -0.32px; color: #111110;
-    }
-    @keyframes dot-pulse {
-      0%   { box-shadow: 0 0 0 0   rgba(62, 207, 142, 0.55); }
-      65%  { box-shadow: 0 0 0 6px rgba(62, 207, 142, 0.00); }
-      100% { box-shadow: 0 0 0 0   rgba(62, 207, 142, 0.00); }
-    }
-    .logo-dot { width: 9px; height: 9px; border-radius: 50%; display: block; flex-shrink: 0; animation: dot-pulse 2s ease-out infinite; }
-    .btn-talk {
-      display: flex; align-items: center; gap: 4px;
-      background: #111110; color: #fff;
-      font-size: 13px; font-weight: 600;
-      height: 40px; padding: 8px 16px;
-      border-radius: 48px; white-space: nowrap;
-      text-decoration: none;
-      transition: opacity 0.2s;
-    }
-    .btn-talk:hover { opacity: 0.85; }
-    .btn-talk img { width: 16px; height: 16px; }
-
-    /* ===== HERO 1 ===== */
-    .hero1 {
-      background: #13151d;
-      padding: 48px var(--pad-r) 0 var(--pad-l);
-      display: flex; align-items: flex-start; justify-content: center;
-    }
-    .hero1 .inner {
-      display: flex; align-items: center;
-      justify-content: space-between; gap: 40px;
-    }
-    .h1-text { display: flex; flex-direction: column; gap: 4px; }
-    .h1-eyebrow {
-      font-size: 14px; font-weight: 400;
-      letter-spacing: 0.56px; color: rgba(255,255,255,.45);
-    }
-    .h1-title {
-      font-size: 48px; font-weight: 700; line-height: normal;
-      color: #fff; max-width: 559px;
-    }
-    .h1-subtitle {
-      font-size: 16px; font-weight: 400; line-height: 1.7;
-      color: rgba(255,255,255,.6); max-width: 559px;
-    }
-    .h1-thumb {
-      border: 1px solid #f4f4f4;
-      border-radius: 16px 16px 0 0;
-      width: 374px; height: 232px;
-      overflow: hidden; flex-shrink: 0; align-self: flex-end;
-    }
-    .h1-thumb img {
-      width: 103.89%; height: 100.43%;
-      margin-left: -1.94%; margin-top: -0.43%;
-      max-width: none; object-fit: cover;
-    }
-
-    /* ===== META ===== */
-    .hero-meta {
-      background: #f8f8f8;
-      border-bottom: 1px solid #e5e5e5;
-      padding: 24px 180px 24px 140px;
-      display: flex; justify-content: center;
-    }
-    .hero-meta .inner {
-      display: flex; justify-content: space-between; align-items: center;
-      max-width: 1080px; min-width: 1000px; flex: 1 0 0;
-    }
-    .meta-col {
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .meta-col--team { width: 244px; }
-    .meta-item {
-      display: flex; flex-direction: column; gap: 4px;
-    }
-    .meta-label {
-      font-size: 11px; font-weight: 400;
-      letter-spacing: 0.88px; color: #888;
-    }
-    .meta-value {
-      font-size: 13px; font-weight: 700; color: #1a1a1a;
-    }
-
-    /* ===== HERO 2 ===== */
-    .hero2 {
-      background: #fff;
-      padding: var(--py) var(--pad-r) var(--py) var(--pad-l);
-      display: flex; justify-content: center;
-    }
-    .hero2 .inner {
-      display: flex; align-items: center;
-      justify-content: space-between; gap: 40px;
-    }
-    .h2-left { display: flex; flex-direction: column; gap: 16px; max-width: 588px; }
-    .h2-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 16px; width: 374px; height: 374px; flex-shrink: 0;
-    }
-    .h2-grid img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* ===== HERO 3 ===== */
-    .hero3 {
-      background: #f7f5f0;
-      padding: var(--py) var(--pad-r) var(--py) var(--pad-l);
-      display: flex; justify-content: center;
-    }
-    .hero3 .inner { display: flex; flex-direction: column; gap: 48px; }
-    .toggle-row { display: flex; justify-content: flex-end; padding-right: 509px; }
-    .toggle-pill {
-      display: inline-flex; align-items: center; gap: 16px;
-      border: 2px solid #000; border-radius: 32px; padding: 2px;
-      position: relative; cursor: pointer; overflow: hidden;
-    }
-    .toggle-bg {
-      position: absolute; left: 2px; top: 2px;
-      background: #1d1d1d; height: 35px; width: 75px;
-      border-radius: 32px; transition: transform .2s ease;
-    }
-    .toggle-bg.right { transform: translateX(91px); }
-    .toggle-opt {
-      position: relative; z-index: 1;
-      font-size: 16px; font-weight: 600;
-      width: 75px; text-align: center; line-height: 35px;
-      transition: color .2s ease;
-    }
-    .toggle-opt.on { color: #fff; }
-    .toggle-opt.off { color: #13151d; }
-    .screens-clip { overflow: visible; width: 100%; }
-    /* picture elements inside screen-boxes must be layout-transparent */
-    .screen-box picture, .screen-box--gif picture { display: contents; }
-    .screens-track {
-      display: flex; gap: 24px;
-      transition: transform .3s ease;
-    }
-    .screens-track.after { transform: translateX(calc(-1060px - 24px)); }
-    .screen-box {
-      border: 2px solid #000; border-radius: 16px;
-      overflow: hidden; flex-shrink: 0; width: 1060px;
-      height: 509px; position: relative;
-    }
-    .screen-box img { width: 100%; height: 509px; object-fit: cover; }
-    .screen-box--gif { position: relative; }
-    .screen-box--gif img {
-      position: absolute; width: 100%; height: 115.19%;
-      left: 0; top: -0.03%; max-width: none; object-fit: unset;
-    }
-
-    /* ===== HERO 4 ===== */
-    .hero4 {
-      background: #fff;
-      padding: var(--py) var(--pad-r) var(--py) var(--pad-l);
-      display: flex; justify-content: center;
-    }
-    .hero4 .inner { display: flex; flex-direction: column; gap: 48px; }
-    .hero4 .sheading { max-width: 519px; }
-    /* Browser simulation */
-    .browser-wrap { display: flex; flex-direction: column; gap: 13px; }
-    .browser-frame {
-      border: 2px solid #000; border-radius: 12px;
-      background: #242424;
-      width: 1080px; height: 777px;
-      overflow-y: auto; overflow-x: hidden;
-      position: relative;
-    }
-    .browser-chrome {
-      position: sticky; top: 0; z-index: 10;
-      background: #242424; height: 36px;
-      display: flex; align-items: center;
-      padding: 7px 10px; gap: 0;
-    }
-    .b-dot { width: 10px; height: 10px; border-radius: 5px; flex-shrink: 0; }
-    .b-dot.r { background: #ff5f57; margin-right: 4px; margin-left: 4px; }
-    .b-dot.a { background: #febc2e; margin-right: 4px; }
-    .b-dot.g { background: #28c840; margin-right: 8px; }
-    .b-url {
-      background: #1a1a1a; border-radius: 5px;
-      height: 22px; flex: 1;
-      display: flex; align-items: center; padding: 0 10px;
-    }
-    .b-url span {
-      font-size: 11px; color: #fff;
-      font-family: 'Inter', sans-serif; white-space: nowrap;
-    }
-    /* BMI site inside browser */
-    .bmi-site { background: #fff; width: 1080px; min-height: 1708px; }
-    .bmi-header-wrap { position: relative; height: 76.5px; overflow: hidden; }
-    .bmi-header-img { position: absolute; width: 100%; height: 101.38%; left: 0; top: 0; max-width: none; }
-    .bmi-hero-zone {
-      position: relative; height: 362px; overflow: hidden;
-    }
-    .bmi-bg {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover; max-width: none;
-    }
-    .bmi-hero-text {
-      position: absolute; top: 91px; left: 129px; width: 324px;
-    }
-    .bmi-hero-text h2 {
-      font-family: 'Montserrat', sans-serif; font-weight: 700;
-      font-size: 27px; color: #fafbff; line-height: normal; margin-bottom: 12px;
-    }
-    .bmi-hero-text p {
-      font-family: 'Montserrat', sans-serif; font-weight: 400;
-      font-size: 12px; color: #fafbff; line-height: 1.5;
-      margin-bottom: 12px; width: 304px;
-    }
-    .bmi-cta {
-      display: inline-flex; align-items: center; justify-content: center;
-      background: #fcbd00; color: #000;
-      font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700;
-      padding: 7.5px 10.5px; border-radius: 4px; white-space: nowrap;
-    }
-    .bmi-iphone-hero {
-      position: absolute; right: 155px; top: 55px;
-      width: 278px; height: 597px; pointer-events: none;
-    }
-    .bmi-iphone-hero img { width: 100%; height: 100%; object-fit: contain; }
-    .bmi-provides {
-      display: flex; gap: 18px; padding: 48px 48px 0;
-    }
-    .bmi-prov-text {
-      width: 358px; flex-shrink: 0;
-      display: flex; flex-direction: column; gap: 24px;
-    }
-    .bmi-prov-text h3 {
-      font-family: 'Montserrat', sans-serif; font-weight: 700;
-      font-size: 22.5px; color: #25262a;
-    }
-    .bmi-pitem { display: flex; flex-direction: column; gap: 12px; }
-    .bmi-pitem h4 {
-      font-family: 'Montserrat', sans-serif; font-weight: 700;
-      font-size: 15px; color: #25262a;
-    }
-    .bmi-pitem p {
-      font-family: 'Montserrat', sans-serif; font-weight: 400;
-      font-size: 12px; color: #25262a; line-height: 1.4;
-    }
-    .bmi-stores { display: flex; gap: 24px; align-items: center; }
-    .bmi-stores img { height: 45px; width: auto; }
-    .bmi-photos { display: flex; gap: 18px; flex: 1; }
-    .bmi-pc { display: flex; flex-direction: column; gap: 18px; }
-    .bmi-pc.w { width: 358px; }
-    .bmi-pc.n { width: 232px; }
-    .bmi-photo { border-radius: 9px; overflow: hidden; }
-    .bmi-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .bmi-photo.tall { height: 240px; }
-    .bmi-photo.short { height: 125px; }
-    .bmi-photo.sq  { height: 102px; }
-    .bmi-photo.rot { height: 263px; }
-    .bmi-fcards { display: flex; gap: 18px; padding: 48px 48px 48px; }
-    .bmi-fc {
-      background: #fff; border-radius: 9px;
-      box-shadow: 0.75px 0.75px 1.5px #fff, 1.5px 1.5px 6px rgba(0,0,0,.25);
-      padding: 18px; width: 358px; flex-shrink: 0;
-    }
-    .bmi-fc-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .bmi-fc-num {
-      width: 21px; height: 21px; position: relative; flex-shrink: 0;
-    }
-    .bmi-fc-num img { width: 100%; height: 100%; }
-    .bmi-fc-num span {
-      position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      font-family: 'Montserrat', sans-serif; font-size: 9px;
-      font-weight: 700; color: #fff;
-    }
-    .bmi-fc-title {
-      font-family: 'Montserrat', sans-serif; font-weight: 700;
-      font-size: 12px; color: #25262a;
-    }
-    .bmi-fc-desc {
-      font-family: 'Montserrat', sans-serif; font-weight: 400;
-      font-size: 12px; color: #25262a;
-      height: 60px; margin-bottom: 18px;
-    }
-    .bmi-fc-phones {
-      display: flex; align-items: center; justify-content: center;
-    }
-    .bmi-phone-stack {
-      position: relative; display: flex; align-items: center; justify-content: center;
-    }
-    .bmi-phone-item {
-      width: 197px; height: 379px; flex-shrink: 0;
-      position: relative;
-    }
-    .bmi-phone-item.stacked {
-      margin-left: -135px;
-    }
-    .bmi-phone-item .pframe {
-      position: absolute; inset: 0;
-      overflow: hidden;
-    }
-    .bmi-phone-item .pframe img {
-      width: 100%; height: 100%; object-fit: cover;
-    }
-    .bmi-phone-item .pscreen {
-      position: absolute;
-      top: 10px; left: 16px;
-      width: 165px; height: 356px;
-      overflow: hidden; border-radius: 38px;
-    }
-    .bmi-phone-item .pscreen img {
-      width: 100%; height: 100%; object-fit: cover;
-    }
-    .bmi-screenshot { width: 100%; }
-    .bmi-screenshot img { width: 100%; height: 217px; object-fit: cover; }
-    .browser-caption {
-      font-size: 12px; font-style: italic; font-weight: 300;
-      line-height: 1.55; text-align: center; color: #000;
-    }
-    /* Feature cards (tablet/mobile) */
-    .app-feat-section {
-      display: none; flex-direction: column; gap: 16px;
-      padding: 0 16px;
-    }
-    .app-feat-section h3 {
-      font-family: 'Montserrat', sans-serif; font-weight: 700;
-      font-size: 20px; color: #25262a;
-    }
-    .feat-carousel {
-      display: flex; gap: 16px;
-      overflow-x: auto; padding: 16px;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      width: 100%; min-width: 0;
-    }
-    .feat-carousel::-webkit-scrollbar { display: none; }
-    .feat-card {
-      background: #fff; border-radius: 12px;
-      border: 1px solid #cecece;
-      padding: 16px 24px; width: 290px; flex-shrink: 0;
-      display: flex; flex-direction: column; gap: 24px;
-      scroll-snap-align: start;
-    }
-    .feat-card-top { display: flex; flex-direction: column; gap: 16px; }
-    .feat-num-row { display: flex; align-items: center; gap: 16px; }
-    .feat-num {
-      width: 28px; height: 28px; position: relative; flex-shrink: 0;
-    }
-    .feat-num img { width: 100%; height: 100%; }
-    .feat-num span {
-      position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      font-family: 'Montserrat', sans-serif; font-size: 12px;
-      font-weight: 700; color: #fff;
-    }
-    .feat-title {
-      font-family: 'Montserrat', sans-serif; font-weight: 700;
-      font-size: 16px; color: #25262a; flex: 1;
-    }
-    .feat-desc {
-      font-family: 'Montserrat', sans-serif; font-weight: 400;
-      font-size: 16px; color: #25262a;
-    }
-    .feat-card-bottom { display: flex; align-items: center; justify-content: center; }
-    .feat-iphone {
-      width: 193px; height: 371px; position: relative;
-    }
-    .feat-iphone img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    /* Legacy (unused) fi-frame / fi-screen kept for reference */
-    .feat-iphone .fi-frame {
-      position: absolute; inset: 0; overflow: hidden;
-    }
-    .feat-iphone .fi-frame img { width: 100%; height: 100%; object-fit: cover; }
-    .feat-iphone .fi-screen {
-      position: absolute;
-      top: 9px; left: 16px;
-      width: 162px; height: 350px;
-      overflow: hidden; border-radius: 36px;
-    }
-    .feat-iphone .fi-screen img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* ===== HERO 5 ===== */
-    .hero5 {
-      background: #f7f5f0;
-      padding: var(--py) var(--pad-r) var(--py) var(--pad-l);
-      display: flex; justify-content: center;
-      overflow: visible; /* panels break out to full viewport width */
-    }
-    .hero5 .inner { display: flex; flex-direction: column; gap: 24px; }
-    .btn-julius {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: #111110; color: #fff;
-      font-size: 13px; font-weight: 600;
-      padding: 8px 8px 8px 18px; border-radius: 48px;
-      white-space: nowrap; cursor: pointer; width: fit-content;
-    }
-    .btn-julius .jicon { display: flex; align-items: center; padding: 6px 10px; }
-    .btn-julius .jicon-wrap { width: 16px; height: 24px; position: relative; overflow: hidden; flex-shrink: 0; }
-    .btn-julius .jicon-wrap img { position: absolute; width: 276.92%; height: 186.21%; left: -88.21%; top: -43.1%; max-width: none; }
-    /* Tab system */
-    .ds-tabs { display: flex; flex-direction: column; gap: 24px; }
-    .ds-tabbar {
-      display: flex; justify-content: flex-end;
-      padding-right: 406px;
-    }
-    .ds-pill {
-      display: inline-flex; align-items: center;
-      border: 2px solid #000; border-radius: 30px;
-      padding: 2px; position: relative; gap: 0;
-    }
-    .ds-pill-bg {
-      position: absolute; left: 2px; top: 2px;
-      background: #1d1d1d; height: 35px;
-      border-radius: 32px;
-      transition: transform .2s ease, width .2s ease;
-    }
-    .ds-tab {
-      font-size: 16px; font-weight: 600;
-      height: 35px; display: flex; align-items: center; justify-content: center;
-      position: relative; z-index: 1;
-      transition: color .2s ease; white-space: nowrap; cursor: pointer;
-    }
-    .ds-tab[data-t="thumbnails"]     { width: 115px; }
-    .ds-tab[data-t="documentations"] { width: 148px; }
-    .ds-tab[data-t="statistics"]     { width: 97px; }
-    .ds-tab.on  { color: #fff; }
-    .ds-tab.off { color: #13151d; }
-    .ds-panels { overflow: visible; }
-    .ds-track {
-      display: flex; gap: 48px;
-      transition: transform .35s cubic-bezier(.4,0,.2,1);
-      will-change: transform;
-    }
-    .ds-panel { width: 780px; flex-shrink: 0; border-radius: 20px; }
-    .ds-panel img { width: 780px; height: 557px; object-fit: cover; display: block; border-radius: 20px; }
-    .ds-panel-doc {
-      width: 780px; flex-shrink: 0;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .ds-panel-doc > img { width: 100%; height: auto; display: block; border-radius: 20px; }
-    .ds-panel-doc p {
-      font-size: 12px; font-style: italic; font-weight: 300;
-      line-height: 1.55; color: #000;
-    }
-    /* Stacked (tablet/mobile) */
-    .ds-stacked { display: none; flex-direction: column; gap: 36px; }
-    .ds-stacked .full img { width: 100%; aspect-ratio: 2160/1542; object-fit: cover; display: block; }
-    .ds-stacked .full:last-child img { border: 1px solid #dfdfdf; }
-    .ds-doc-wrap { display: flex; flex-direction: column; gap: 8px; }
-    .ds-doc-wrap img { width: 100%; height: auto; }
-    .ds-doc-wrap p {
-      font-size: 12px; font-style: italic; font-weight: 300;
-      line-height: 1.55; color: #000;
-    }
-
-    /* ===== HERO 6 ===== */
-    .hero6 {
-      background: #201e26;
-      padding: var(--py) var(--pad-r) var(--py) var(--pad-l);
-      display: flex; justify-content: center;
-    }
-    .hero6 .inner { display: flex; flex-direction: column; gap: 24px; }
-    .hero6 .sheading { color: #fff; }
-    .hero6 .sbody { color: #fff; }
-    .hero6 .slabel span { color: var(--grey); }
-    .h6-gif {
-      width: 100%; aspect-ratio: 1080/657;
-      position: relative; overflow: hidden;
-    }
-    .h6-gif img {
-      position: absolute;
-      width: 133.61%; height: 100.04%;
-      left: -16.81%; top: 0; max-width: none;
-    }
-
-    /* ===== HERO 7 ===== */
-    .hero7 {
-      background: #fff;
-      padding: var(--py) 180px var(--py) var(--pad-l);
-      display: flex; justify-content: center;
-    }
-    .hero7 .inner { display: flex; flex-direction: column; gap: 48px; }
-    .h7-cards { display: flex; gap: 17px; }
-    .result-card {
-      flex: 1 0 0; min-width: 258px; max-width: 360px;
-      border: 1px solid #e6e6e6; border-radius: 12px;
-      padding: 24px 16px;
-      display: flex; flex-direction: column; gap: 8px;
-      align-items: center; text-align: center; overflow: hidden;
-    }
-    .res-stat { font-size: 32px; font-weight: 800; line-height: 1; color: var(--gold); white-space: nowrap; }
-    .res-label { font-size: 15px; font-weight: 700; color: #1a1a1a; white-space: nowrap; }
-    .res-desc { font-size: 12px; font-weight: 400; line-height: 1.55; color: #737373; }
-
-    /* ===== FOOTER ===== */
-    .site-footer {
-      background: #fff; border-top: 1px solid var(--border);
-      padding: 18px 100px;
-      display: flex; justify-content: center;
-    }
-    .site-footer .inner {
-      display: flex; align-items: center; justify-content: space-between;
-      width: 100%; max-width: 1080px;
-    }
-    .footer-copy { font-size: 12px; color: #b4aea6; white-space: nowrap; }
-    .footer-li { font-size: 12px; color: #8a8580; text-decoration: underline; white-space: nowrap; }
-
-    /* ===== ≤1024px — header padding narrows ===== */
-    @media (max-width: 1024px) {
-      .site-header { padding: 18px 32px; }
-    }
-
-    /* ===== TABLET (≤768px) ===== */
-    @media (max-width: 768px) {
-      .inner { min-width: unset; }
-      .sbody { max-width: 100%; }
-      .hero4 .sheading { max-width: 100%; }
-      .site-header { padding: 18px var(--pad-t); }
-      /* Meta — hidden at tablet and below per Figma */
-      .hero-meta { display: none; }
-      /* Hero 1 — thumbnail intentionally bleeds off right edge (Figma design) */
-      .hero1 { padding: 56px var(--pad-t) 0; overflow-x: hidden; }
-      .hero1 .inner { flex-direction: row; gap: 36px; align-items: flex-start; }
-      .h1-text { width: 356px; }
-      .h1-thumb { margin-top: 16px; }
-      .h1-title { font-size: 40px; max-width: 100%; }
-      .h1-subtitle { max-width: 100%; }
-      /* Hero 2 */
-      .hero2 { padding: var(--py) var(--pad-t); }
-      .hero2 .inner { flex-direction: column; align-items: flex-start; gap: 48px; }
-      .h2-left { max-width: 100%; }
-      .h2-grid { align-self: center; }
-      /* Hero 3 */
-      .hero3 { padding: var(--py) var(--pad-t); }
-      .toggle-row { justify-content: center; padding-right: 0; }
-      .screens-track.after { transform: translateX(calc(-688px - 24px)); }
-      .screen-box { width: 688px; height: 331px; }
-      .screen-box img { height: 331px; }
-      .screen-box--gif img { height: 115.19%; }
-      /* Hero 4 */
-      .hero4 { padding: var(--py) var(--pad-t); }
-      .browser-wrap { display: none; }
-      .app-feat-section { display: flex; }
-      /* Hero 5 */
-      .hero5 { padding: var(--py) var(--pad-t); }
-      .ds-tabs { display: none; }
-      .ds-stacked { display: flex; }
-      .ds-stacked .full img { border-radius: 20px; }
-      .ds-doc-wrap img { border-radius: 20px; }
-      /* Hero 6 */
-      .hero6 { padding: var(--py) var(--pad-t); }
-      /* Hero 7 — cards bleed to viewport edges for horizontal scroll */
-      .hero7 { padding: var(--py) var(--pad-t); overflow-x: hidden; }
-      .h7-cards {
-        width: auto;
-        margin: 0 calc(-1 * var(--pad-t));
-        padding: 0 var(--pad-t) 16px;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-      }
-      .h7-cards::-webkit-scrollbar { display: none; }
-      .result-card { flex: 0 0 258px; }
-      /* Footer */
-      .site-footer { padding: 18px var(--pad-t); }
-      .site-footer .inner { flex-direction: column; gap: 16px; align-items: center; }
-    }
-
-    /* ===== MOBILE (≤402px) ===== */
-    @media (max-width: 402px) {
-      .site-header { padding: 18px var(--pad-m); }
-      /* Hero 1 */
-      .hero1 { padding: 56px var(--pad-m) 0; }
-      .hero1 .inner { flex-direction: column; gap: 4px; }
-      .h1-text { width: 100%; }
-      .h1-thumb { align-self: flex-start; width: 100%; }
-      .h1-title { font-size: 40px; }
-      /* Hero 2 */
-      .hero2 { padding: var(--py) var(--pad-m); }
-      .h2-grid { width: 100%; height: auto; max-width: 371px; aspect-ratio: 1; }
-      /* Hero 3 */
-      .hero3 { padding: var(--py) var(--pad-m); }
-      .screens-track.after { transform: translateX(calc(-364px - 24px)); }
-      .screen-box { width: 364px; height: 175px; border-width: 0.687px; border-radius: 5.494px; }
-      .screen-box img { height: 175px; border-radius: 5.494px; }
-      .screen-box--gif img { height: 115.19%; border-radius: 5.494px; }
-      /* Hero 4 */
-      .hero4 { padding: var(--py) var(--pad-m); }
-      .app-feat-section { padding: 0; }
-      /* Hero 5 */
-      .hero5 { padding: var(--py) var(--pad-m); }
-      .ds-stacked .full img { border-radius: 12px; }
-      .ds-doc-wrap img { border-radius: 12px; }
-      /* Hero 6 */
-      .hero6 { padding: var(--py) var(--pad-m); }
-      .h6-gif { height: 278px; width: 100%; aspect-ratio: unset; }
-      .h6-gif img { width: 151.47%; height: 100.04%; left: -25.74%; top: -0.04%; }
-      /* Hero 7 */
-      .hero7 { padding: var(--py) var(--pad-m); }
-      .h7-cards {
-        margin: 0 calc(-1 * var(--pad-m));
-        padding: 0 var(--pad-m) 16px;
-      }
-      /* Footer */
-      .site-footer { padding: 18px var(--pad-m); }
-    }
-
-    /* ── HERO 8 — WANT TO SEE MORE ─────────────────────────── */
-    .hero8 {
-      background: #ffffff;
-      padding: 48px 130px 48px 120px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .hero8__content {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      width: 100%;
-      max-width: 1080px;
-      min-width: 1000px;
-    }
-    .hero8__heading {
-      font-size: 32px;
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.48px;
-      color: #1a1a1a;
-      margin: 0;
-    }
-    .hero8__body {
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.7;
-      color: #444444;
-      width: 800px;
-      margin: 0;
-    }
-    .hero8__cards {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 48px 32px;
-      width: 1176px;
-      align-content: center;
-      align-items: center;
-    }
-    /* Cards — fully scoped to override style.css responsive rules */
-    .hero8 .project-card {
-      display: flex;
-      flex-direction: column;
-      width: 360px;
-      min-width: 360px;
-      max-width: 360px;
-      min-height: 482px;
-      max-height: 482px;
-      border: 2px solid #e4ddd0;
-      border-radius: 16px;
-      background: #ffffff;
-      overflow: hidden;
-      text-decoration: none;
-      flex-shrink: 0;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .hero8 .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(17, 17, 16, 0.08);
-    }
-    .hero8 .project-card__thumb {
-      width: 100%;
-      height: 231px;
-      position: relative;
-      overflow: hidden;
-      flex-shrink: 0;
-      border-radius: 16px 16px 0 0;
-    }
-    .hero8 .project-card:last-child .project-card__thumb {
-      height: 232px;
-    }
-    .hero8 .project-card__thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .hero8 .project-card__thumb--zoom-rem img {
-      position: absolute;
-      width: 109.51%;
-      height: 133.43%;
-      max-width: none;
-      left: -4.76%;
-      top: -22.51%;
-    }
-    .hero8 .project-card__body {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 0 20px 20px;
-    }
-    .hero8 .project-card__tag {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: #b4aea6;
-      margin-top: 16px;
-    }
-    .hero8 .project-card__company {
-      font-size: 12px;
-      font-weight: 400;
-      color: #8a8580;
-    }
-    .hero8 .project-card__title {
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.38px;
-      line-height: 1.2;
-      color: #111110;
-    }
-    .hero8 .project-card__desc {
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.65;
-      color: #8a8580;
-    }
-    .hero8 .project-card__cta {
-      padding-top: 8px;
-    }
-    .hero8 .btn-see-case {
-      display: inline-flex;
-      align-items: center;
-      height: 40px;
-      padding: 8px 16px;
-      background: #111110;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 48px;
-      transition: opacity 0.2s;
-    }
-    .hero8 .btn-see-case:hover { opacity: 0.85; }
-
-    /* Hero 8 — tablet ≤768px */
-    @media (max-width: 768px) {
-      .hero8 { padding: 48px 32px; overflow-x: hidden; }
-      .hero8__content { min-width: unset; }
-      .hero8__body { width: 100%; }
-      .hero8__cards {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        gap: 32px;
-        width: auto;
-        margin-left: -32px;
-        margin-right: -32px;
-        padding: 0 32px 8px;
-      }
-      .hero8__cards::-webkit-scrollbar { display: none; }
-    }
-
-    /* Hero 8 — mobile ≤402px */
-    @media (max-width: 402px) {
-      .hero8 { padding: 48px 24px; overflow-x: visible; }
-      .hero8__body { width: 100%; }
-      .hero8__cards {
-        flex-direction: column;
-        flex-wrap: nowrap;
-        overflow-x: visible;
-        gap: 48px;
-        margin-left: 0;
-        margin-right: 0;
-        padding: 0;
-      }
-      .hero8 .project-card { width: 100%; min-width: 0; max-width: 360px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I redesigned Benchmark’s front door for critical data | Clément Blindron</title>
+<meta name="description" content="Six months of UI work for the price agency of the battery supply chain: new navigation, app page and Market Compass.">
+<link rel="canonical" href="https://designbyclem.com/bmi.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Clément Blindron">
+<meta property="og:title" content="How I redesigned Benchmark’s front door for critical data">
+<meta property="og:description" content="Six months of UI work for the price agency of the battery supply chain: new navigation, app page and Market Compass.">
+<meta property="og:url" content="https://designbyclem.com/bmi.html">
+<meta property="og:image" content="https://designbyclem.com/assets/img/og/bmi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Benchmark’s front door for critical data, by Clément Blindron">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How I redesigned Benchmark’s front door for critical data">
+<meta name="twitter:description" content="Six months of UI work for the price agency of the battery supply chain: new navigation, app page and Market Compass.">
+<meta name="twitter:image" content="https://designbyclem.com/assets/img/og/bmi.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#E9FAC0">
+<script>(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){d.classList.add('js');setTimeout(function(){if(!window.__reveal)d.classList.remove('js')},3000)}})(document.documentElement)</script>
+<link rel="preload" href="assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/case-shared.css">
+<link rel="stylesheet" href="css/case.css">
+<link rel="stylesheet" href="css/bmi-shared.css">
+<link rel="stylesheet" href="css/bmi.css">
+<link rel="stylesheet" href="css/work.css">
+<link rel="stylesheet" href="css/more-projects.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/explorer.css">
 </head>
-<body>
-
-<!-- ========== HEADER ========== -->
+<body class="bmi">
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="inner">
-    <a href="index.html" class="logo">
-      clem
-      <img class="logo-dot" src="./assets/bb812529-b02b-4815-a7a5-4ec8e4bef838.svg" alt="" />
-    </a>
-    <a href="mailto:clement.blindron@gmail.com" class="btn-talk">
-      Let's talk&nbsp;
-      <img src="./assets/349dc878-f32c-4fcf-86f8-975a71416065.svg" alt="" aria-hidden="true" />
-    </a>
+  <div class="site-header__bar">
+    <a class="logo" href="index.html" aria-label="clem, Clément Blindron home">clem<span class="logo__dot" aria-hidden="true"></span></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span class="menu-button__line"></span><span class="menu-button__line"></span>
+    </button>
+  </div>
+  <div class="site-header__drawer" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="index.html#work">Work</a></li>
+        <li><a class="nav__link" href="index.html#about">About</a></li>
+        <li><a class="nav__link" href="index.html#process">Experience</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
-<!-- ========== HERO 1 ========== -->
-<section class="hero1">
-  <div class="inner">
-    <div class="h1-text">
-      <p class="h1-eyebrow">UI / Product Design · B2B SaaS · Benchmark Mineral Intelligence · Market Intelligence</p>
-      <h1 class="h1-title">Design That Sets the Standard</h1>
-      <p class="h1-subtitle">Making complex mineral data feel clear, trustworthy, and human. A full UI design story from components to product.</p>
+<main id="main">
+  <section class="case-hero case-hero--light" aria-labelledby="case-title">
+    <div class="case-hero__content">
+      <div class="case-hero__text">
+        <p class="case-hero__crumb">UI / Product Design · B2B SaaS · Benchmark Mineral Intelligence · Market Intelligence</p>
+        <h1 class="case-hero__title" id="case-title">How I redesigned Benchmark’s front door for critical data</h1>
+        <p class="case-hero__sub t-body">Six months of UI work for the price agency of the battery supply chain: new navigation, app page and Market Compass.</p>
+      </div>
+      <div class="case-hero__thumb"><picture><source media="(min-width: 1080px)" srcset="assets/bmi/hero-sankey-desktop.svg" width="367" height="284"><source media="(min-width: 640px)" srcset="assets/bmi/hero-sankey-tablet.svg" width="312" height="241"><img src="assets/bmi/hero-sankey-mobile.svg" width="354" height="274" alt="Chart: a supply chain flow from lithium producers, to cathode producers, to battery producers, to EV and BESS producers, shown as 11 companies." decoding="async" fetchpriority="high"></picture></div>
     </div>
-    <div class="h1-thumb">
-      <img src="./assets/c705df12-a7e2-47bb-9c94-a8f64aa71239.png" alt="BMI Website UI" />
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ========== META ========== -->
-<section class="hero-meta">
-  <div class="inner">
-    <div class="meta-col">
-      <div class="meta-item">
-        <span class="meta-label">My Role</span>
-        <span class="meta-value">Product Designer · UI Focused</span>
+  <section class="meta" aria-label="Project facts">
+    <div class="meta__content">
+      <div class="meta__col">
+        <div class="meta__item meta__item--role"><p class="meta__label">My role</p><p class="meta__value">UI-focused Product Designer</p><p class="meta__detail t-small">Julius, app page, Market Compass, Marketing pages and Handoff</p></div>
+        <div class="meta__item meta__item--platform"><p class="meta__label">Platform</p><p class="meta__value">B2B SaaS · Web app</p><p class="meta__detail t-small">Marketing website, mobile app</p></div>
       </div>
-      <div class="meta-item">
-        <span class="meta-label">Timeline</span>
-        <span class="meta-value">6 months</span>
-      </div>
-    </div>
-    <div class="meta-col">
-      <div class="meta-item">
-        <span class="meta-label">Platform</span>
-        <span class="meta-value">B2B SaaS · Web App · Marketing website · Mobile App</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Methods</span>
-        <span class="meta-value">Discovery · Prototyping · Testing</span>
+      <div class="meta__col">
+        <div class="meta__item meta__item--timeline"><p class="meta__label">Timeline</p><p class="meta__value">6 months</p></div>
+        <div class="meta__item meta__item--team"><p class="meta__label">Team</p><p class="meta__value">Product managers, Product Marketing Manager, in-house and outsourced developers</p></div>
+        <div class="meta__item meta__item--methods"><p class="meta__label">Methods</p><p class="meta__value">Discovery · Prototyping · Testing</p></div>
       </div>
     </div>
-    <div class="meta-col meta-col--team">
-      <div class="meta-item">
-        <span class="meta-label">Team</span>
-        <span class="meta-value">· Product managers<br>· Out sourced development team<br>· Data Analysts · Journalists</span>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ========== HERO 2 ========== -->
-<section class="hero2">
-  <div class="inner">
-    <div class="h2-left">
-      <div class="slabel"><span>OVERVIEW</span></div>
-      <h2 class="sheading">The data was world-class. The experience to match it, wasn't.</h2>
-      <p class="sbody">Benchmark Mineral Intelligence is the world's leading price reporting agency and market intelligence platform for the lithium-ion battery and critical minerals supply chain. Used by EV manufacturers, battery producers, mining companies, and global investors, BMI sets the price benchmarks that move markets.</p>
-      <p class="sbody">But as the platform scaled, the product experience hadn't kept pace. Data was scattered across inconsistent interfaces, the visual language lacked cohesion, and the design had no shared foundation to build from. Analysts trusted the data, but the product didn't always feel like it deserved that trust.</p>
+  <section class="block" id="in-short" aria-labelledby="in-short-k">
+    <div class="block__inner">
+      <p class="kicker t-label" id="in-short-k"><span class="kicker__line" aria-hidden="true"></span>IN SHORT</p>
+      <p class="in-short__text">Benchmark had world-class data, but the product was hard to navigate and costly to extend. As the UI-focused Product Designer, I strengthened and documented the <span class="hl">Julius Design System</span>, redesigned the main navigation, improved the mobile app page, and designed a new way to understand mineral markets, from mine to grid. The marketing pages were then built in Storyblok. In the 90 days after the releases, the team tracked <span class="hl">+38% time on site</span> on market pages with the Compass, and <span class="hl">−22% bounce rate</span> on market pages. The releases came one after another, so I cannot split the effect by feature.</p>
     </div>
-    <div class="h2-grid">
-      <picture>
-        <source media="(max-width:402px)" srcset="./assets/8145c8c8-4b13-45e3-bb89-27544e71450c.png" />
-        <source media="(max-width:768px)" srcset="./assets/3bf645fa-c59b-4cec-b0b3-64c52a4e2507.png" />
-        <img src="./assets/9c69f078-707c-40b8-8c8d-2db224550af1.png" alt="Technology" />
-      </picture>
-      <picture>
-        <source media="(max-width:402px)" srcset="./assets/15fdb406-c1a5-4742-a904-74a353d68309.png" />
-        <source media="(max-width:768px)" srcset="./assets/03dd8444-48c3-40b6-8a1a-6d53e53be77c.png" />
-        <img src="./assets/991759e5-ab09-4242-892f-22576e5343a1.png" alt="Battery Recycling" />
-      </picture>
-      <picture>
-        <source media="(max-width:402px)" srcset="./assets/9baa215f-2b94-4130-a649-b46fe2f39ef8.png" />
-        <source media="(max-width:768px)" srcset="./assets/6bf1812c-a056-4708-b7b4-304e70e4fd26.png" />
-        <img src="./assets/fdb43e0a-3831-445e-8732-5c07dc437e18.png" alt="Demand" />
-      </picture>
-      <picture>
-        <source media="(max-width:402px)" srcset="./assets/27a4c0e7-9c46-4850-934f-9ee16097f08e.png" />
-        <source media="(max-width:768px)" srcset="./assets/3df89e69-a8d0-4def-a3dc-31a718b4d74e.png" />
-        <img src="./assets/9e5bb640-5ad6-4f4d-a47f-3905211aa176.png" alt="Raw Materials" />
-      </picture>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ========== HERO 3 ========== -->
-<section class="hero3">
-  <div class="inner">
-    <div class="stop">
-      <div class="slabel"><span>MEGA MENU</span></div>
-      <h2 class="sheading">Mega Menu: Less guessing, more finding.</h2>
-      <p class="sbody">Our old menu was minimal, perhaps too minimal. With a growing product suite spanning markets, data tools, events, and publications, a simple dropdown was no longer enough.</p>
-      <p class="sbody">Enter the mega menu. A deliberate, organised layout that groups related content visually and contextually. Users can now see the full scope of Benchmark's offering at a glance, and navigate to exactly the right place, without the trial and error.</p>
+  <section class="block" id="overview" aria-labelledby="ov-h">
+    <div class="block__inner ov">
+      <div class="ov__left">
+        <div class="ov__head">
+          <p class="kicker t-label"><span class="kicker__line" aria-hidden="true"></span>OVERVIEW</p>
+          <h2 class="case-title reveal" id="ov-h">The data was world-class. <br>The experience to match it, wasn’t.</h2>
+        </div>
+        <p class="ov__body t-body">Benchmark Mineral Intelligence describes itself as the world’s leading price reporting agency and market intelligence platform for the lithium-ion battery and critical minerals supply chain. Used by EV manufacturers, battery producers, mining companies and global investors, BMI sets the price benchmarks that move markets.</p>
+        <p class="ov__body t-body">But as the platform scaled, the product experience did not keep pace. Data was scattered across inconsistent interfaces, the visual language lacked cohesion, and the design had no shared foundation to build from. Analysts trusted the data, but the product did not always feel like it deserved that trust.</p>
+        <p class="ov__body t-body">It also mattered for the business. Benchmark sells monthly subscriptions to its markets and services, and also runs events. A clearer product helps visitors understand each market, helps current customers stay, and helps win new subscriptions.</p>
+      </div>
+      <ul class="cats" aria-label="Market categories">
+          <li class="cat reveal"><picture><source type="image/avif" srcset="assets/img/bmi/ill-raw-materials-342.avif 342w" sizes="(min-width:1080px) 171px, (min-width:640px) 241px, 158px"><source type="image/webp" srcset="assets/img/bmi/ill-raw-materials-342.webp 342w" sizes="(min-width:1080px) 171px, (min-width:640px) 241px, 158px"><img class="cat__img" src="assets/img/bmi/ill-raw-materials-342.webp" width="342" height="346" alt="" loading="lazy" decoding="async"></picture><p class="cat__name">Raw materials</p><p class="cat__text t-small">Mines, brines and refining.</p></li>
+          <li class="cat reveal" data-stagger="1"><picture><source type="image/avif" srcset="assets/img/bmi/ill-new-technology-342.avif 342w" sizes="(min-width:1080px) 171px, (min-width:640px) 241px, 158px"><source type="image/webp" srcset="assets/img/bmi/ill-new-technology-342.webp 342w" sizes="(min-width:1080px) 171px, (min-width:640px) 241px, 158px"><img class="cat__img" src="assets/img/bmi/ill-new-technology-342.webp" width="342" height="346" alt="" loading="lazy" decoding="async"></picture><p class="cat__name">New technology</p><p class="cat__text t-small">Cells and chemistries.</p></li>
+          <li class="cat reveal" data-stagger="2"><picture><source type="image/avif" srcset="assets/img/bmi/ill-demand-342.avif 342w" sizes="(min-width:1080px) 171px, (min-width:640px) 241px, 158px"><source type="image/webp" srcset="assets/img/bmi/ill-demand-342.webp 342w" sizes="(min-width:1080px) 171px, (min-width:640px) 241px, 158px"><img class="cat__img" src="assets/img/bmi/ill-demand-342.webp" width="342" height="346" alt="" loading="lazy" decoding="async"></picture><p class="cat__name">Demand</p><p class="cat__text t-small">EVs and energy storage.</p></li>
+          <li class="cat reveal" data-stagger="3"><picture><source type="image/avif" srcset="assets/img/bmi/ill-battery-recycling-342.avif 342w" sizes="(min-width:1080px) 171px, (min-width:640px) 241px, 158px"><source type="image/webp" srcset="assets/img/bmi/ill-battery-recycling-342.webp 342w" sizes="(min-width:1080px) 171px, (min-width:640px) 241px, 158px"><img class="cat__img" src="assets/img/bmi/ill-battery-recycling-342.webp" width="342" height="346" alt="" loading="lazy" decoding="async"></picture><p class="cat__name">Battery recycling</p><p class="cat__text t-small">Closing the loop.</p></li>
+      </ul>
     </div>
-    <!-- Toggle + screens -->
-    <div>
-      <div class="toggle-row">
-        <div class="toggle-pill" role="group" aria-label="Before/After toggle">
-          <div class="toggle-bg" id="h3-bg"></div>
-          <button class="toggle-opt on"  id="h3-before" onclick="setH3('before')">Before</button>
-          <button class="toggle-opt off" id="h3-after"  onclick="setH3('after')">After</button>
+  </section>
+
+  <section class="block wiw" id="what-i-did" aria-labelledby="wiw-h">
+    <div class="block__inner">
+      <div class="wiw__intro">
+        <h2 class="case-title reveal" id="wiw-h">What I worked on.</h2>
+        <p class="wiw__lead">Six parts of one product. Pick one, or read in order.</p>
+      </div>
+      <ul class="wiw__grid">
+        <li class="chap reveal"><div class="chap__body"><h3 class="chap__title t-h3">Julius 2.0</h3><p class="chap__text t-body">The design system behind every screen.</p></div><a class="chap__link" href="#julius"><span>Go to section</span><svg viewBox="0 0 15 15" aria-hidden="true" focusable="false"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> : Julius 2.0</span></a></li>
+        <li class="chap reveal" data-stagger="1"><div class="chap__body"><h3 class="chap__title t-h3">Mega menu</h3><p class="chap__text t-body">New navigation with a preview panel, before clicking.</p></div><a class="chap__link" href="#mega-menu"><span>Go to section</span><svg viewBox="0 0 15 15" aria-hidden="true" focusable="false"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> : Mega menu</span></a></li>
+        <li class="chap reveal" data-stagger="2"><div class="chap__body"><h3 class="chap__title t-h3">Storyblok build</h3><p class="chap__text t-body">Figma components turned into blocks marketing can use.</p></div><a class="chap__link" href="#storyblok"><span>Go to section</span><svg viewBox="0 0 15 15" aria-hidden="true" focusable="false"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> : Storyblok build</span></a></li>
+        <li class="chap reveal" data-stagger="3"><div class="chap__body"><h3 class="chap__title t-h3">Work with marketing</h3><p class="chap__text t-body">Words, pictures and answers for the dev team, ready before launch.</p></div><a class="chap__link" href="#marketing"><span>Go to section</span><svg viewBox="0 0 15 15" aria-hidden="true" focusable="false"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> : Work with marketing</span></a></li>
+        <li class="chap reveal" data-stagger="3"><div class="chap__body"><h3 class="chap__title t-h3">App launch page</h3><p class="chap__text t-body">The Benchmark Mobile app page improved to show what the app does.</p></div><a class="chap__link" href="#app-launch"><span>Go to section</span><svg viewBox="0 0 15 15" aria-hidden="true" focusable="false"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> : App launch page</span></a></li>
+        <li class="chap chap--loose reveal" data-stagger="3"><div class="chap__body"><h3 class="chap__title t-h3">Market Compass</h3><p class="chap__text t-body">Move between markets without going back to the top.</p></div><a class="chap__link" href="#compass"><span>Go to section</span><svg viewBox="0 0 15 15" aria-hidden="true" focusable="false"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> : Market Compass</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="julius" aria-labelledby="jul-h">
+    <div class="block__inner jul">
+      <div class="jul__main">
+        <div class="jul__intro">
+          <p class="kicker t-label"><span class="kicker__line" aria-hidden="true"></span>JULIUS 2.0</p>
+          <h2 class="case-title reveal" id="jul-h">One language for design and code.</h2>
+          <p class="jul__lead t-title">Consistent. Scalable. Clean. Easy. <span>So the right way to build is also the easiest way.</span></p>
+        </div>
+        <ul class="nums" aria-label="Julius 2.0 in numbers">
+          <li class="ncard reveal"><div class="ncard__row"><span class="ncard__num t-metric-l">40+</span></div><p class="ncard__title">Component inconsistencies</p><p class="ncard__text t-body">Found in the old design system versions and in the live platform. More than 10 fonts did not follow the design system.</p></li>
+          <li class="ncard reveal" data-stagger="1"><div class="ncard__row"><span class="ncard__num t-metric-l">5</span><span class="ncard__dot" aria-hidden="true"></span></div><p class="ncard__title">Yellows that looked like #FDBD00</p><p class="ncard__text t-body">Different values for what should be one color. Colors were not used as defined, in Figma and in the products.</p></li>
+          <li class="ncard reveal" data-stagger="2"><div class="ncard__row"><span class="ncard__num t-metric-l">47</span><span class="ncard__of t-h3">of 47</span></div><p class="ncard__title">UI components on color tokens</p><p class="ncard__text t-body">Every fill and stroke is bound to a token. No raw hex values.</p></li>
+          <li class="ncard reveal" data-stagger="3"><div class="ncard__row"><span class="ncard__num t-metric-l">3</span><span class="ncard__of t-h3">of 3</span></div><p class="ncard__title">Products on Julius</p><p class="ncard__text t-body">The SaaS platform, the marketing website and Source use the same components and tokens.</p></li>
+        </ul>
+        <div class="cover"><picture><source type="image/avif" srcset="assets/img/bmi/julius-thumbnails-540.avif 540w, assets/img/bmi/julius-thumbnails-1080.avif 1080w, assets/img/bmi/julius-thumbnails-2160.avif 2160w" sizes="(min-width:1080px) 1080px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/julius-thumbnails-540.webp 540w, assets/img/bmi/julius-thumbnails-1080.webp 1080w, assets/img/bmi/julius-thumbnails-2160.webp 2160w" sizes="(min-width:1080px) 1080px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><img src="assets/img/bmi/julius-thumbnails-1080.webp" width="1080" height="771" alt="Julius Design System, version 2.0: cover board with an interface sketch of buttons, inputs and toggles on a dark background." loading="lazy" decoding="async"></picture></div>
+        <div class="feat">
+          <div class="feat__img"><picture><source type="image/avif" srcset="assets/img/bmi/julius-stats-cards-540.avif 540w, assets/img/bmi/julius-stats-cards-1080.avif 1080w, assets/img/bmi/julius-stats-cards-2160.avif 2160w" sizes="(min-width:1080px) 1080px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/julius-stats-cards-540.webp 540w, assets/img/bmi/julius-stats-cards-1080.webp 1080w, assets/img/bmi/julius-stats-cards-2160.webp 2160w" sizes="(min-width:1080px) 1080px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><img src="assets/img/bmi/julius-stats-cards-1080.webp" width="2160" height="1542" alt="Julius statistics board: cards with the main numbers of the design system, such as components, variables and linked products." loading="lazy" decoding="async"></picture></div>
         </div>
       </div>
-      <div class="screens-clip" style="margin-top:24px;">
-        <div class="screens-track" id="h3-track">
-          <div class="screen-box">
-            <picture>
-              <source media="(max-width: 402px)" srcset="./assets/139b4a94-ad97-4334-b690-ea90025b623e.gif" />
-              <img src="./assets/2217dba7-ec0d-4c0a-9ac5-61b60eabea7d.gif" alt="Before — old navigation" />
-            </picture>
-          </div>
-          <div class="screen-box screen-box--gif">
-            <picture>
-              <source media="(max-width: 402px)" srcset="./assets/3f8dc928-7a5d-4379-8f9e-c5b2dc3601ad.gif" type="image/gif" />
-              <img src="./assets/1ebfb794-8ba9-4e29-bac8-cc1779234e57.gif" alt="After — mega menu" />
-            </picture>
-          </div>
+      <div class="sum">
+        <p class="sum__lead">BMI’s design system had grown without one clear rule.</p>
+        <ul class="sum__cols">
+          <li class="sum__col"><h3>Audit</h3><p>I audited the old versions and the live platform: 40+ component inconsistencies, 5 different yellows for one brand color, more than 10 fonts off the system.</p></li>
+          <li class="sum__col"><h3>Rebuild</h3><p>Julius is now one library. All 47 UI components use color tokens, with no raw values left.</p></li>
+          <li class="sum__col"><h3>Result</h3><p>The SaaS platform, the marketing website and Source run on the same components and tokens. Handoff needed fewer review rounds.</p></li>
+        </ul>
+        <ul class="lk" aria-label="Go further">
+          <li class="lk__i"><a href="julius.html"><span class="lk__ic lk__ic--julius" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="20" fill="#E3E3FF"/><g fill="#AAAAFA"><circle cx="10" cy="9" r="3"/><circle cx="20" cy="9" r="3"/><circle cx="30" cy="9" r="3"/><circle cx="10" cy="20" r="3"/><circle cx="30" cy="20" r="3"/><circle cx="10" cy="30" r="3"/><circle cx="19" cy="29" r="3"/><circle cx="29" cy="29" r="3"/></g><circle cx="20" cy="20" r="3" fill="#213A8F"/></svg></span><span class="lk__t"><span class="lk__row"><b>Open full case study</b><svg class="lk__end" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span><span class="lk__h t-small">Audit, rebuild and handoff.<br class="lk__br"> Opens on this site.</span></span></a></li>
+          <li class="lk__i lk__i--fig"><a href="https://www.figma.com/design/Yepmp7si23vB6nMTGmC1tw/Julius-2.0-Design-System?node-id=7-41675&amp;t=xQteXkb6VANYSWP3-1" target="_blank" rel="noopener"><span class="lk__ic lk__ic--figma" aria-hidden="true"><svg viewBox="0 0 12 18" focusable="false"><path fill="#FF3737" d="M0 3a3 3 0 0 1 3-3h3v6H3a3 3 0 0 1-3-3Z"/><path fill="#FF7237" d="M6 0h3a3 3 0 0 1 0 6H6V0Z"/><path fill="#874FFF" d="M0 9a3 3 0 0 1 3-3h3v6H3a3 3 0 0 1-3-3Z"/><circle cx="9" cy="9" r="3" fill="#00B6FF"/><path fill="#24CB71" d="M0 15a3 3 0 0 1 3-3h3v3a3 3 0 0 1-6 0Z"/></svg></span><span class="lk__t"><span class="lk__row"><b>Open in Figma</b><svg class="lk__end" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span><span class="lk__h t-small">The Julius 2.0 library.<br class="lk__br"> Opens in a new tab.</span></span></a></li>
+        </ul>
+      </div>
+      <article class="mcard" aria-label="Metric: Julius 2.0">
+        <div class="mcard__top"><p class="mcard__name">Julius 2.0</p><span class="mcard__tag">Team estimate</span></div>
+        <div class="mcard__main">
+          <div class="mcard__row"><span class="mcard__num t-metric-l">−20%</span><span class="mcard__unit">about</span></div>
+          <p class="mcard__label">Delivery time to external developers</p>
+          <p class="mcard__desc t-body">Ready components make handoff faster. Fewer visual fixes during review, noticed by the team.</p>
+        </div>
+        <div class="mcard__detail"><dl class="jstat"><div><dt>UI components</dt><dd>47</dd></div><div><dt>Variables</dt><dd>294</dd></div><div><dt>States per component, at most</dt><dd>7</dd></div><div><dt>WCAG level</dt><dd>2.1 AA</dd></div></dl></div>
+        <dl class="mcard__how">
+          <div><dt>Source</dt><dd>Estimate from the team</dd></div><div><dt>Period</dt><dd>90 days after the Julius 2.0 release</dd></div><div><dt>Method</dt><dd>Team estimate, not tracked time.</dd></div><div><dt>Scope</dt><dd>Pages and components handed to external developers</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="mega-menu" aria-labelledby="mm-h">
+    <div class="block__inner mm">
+      <div class="mmh">
+        <div class="mmh__head">
+          <p class="kicker t-label"><span class="kicker__line" aria-hidden="true"></span>MEGA MENU</p>
+          <h2 class="case-title reveal" id="mm-h">Less guessing, more finding.</h2>
+        </div>
+        <div class="mmh__row">
+          <p class="mm__lead t-body">The offer kept growing: markets, data tools, events, publications. The old menu was not built for that much content.</p>
+          <ul class="mets" aria-label="The old menu in numbers">
+            <li class="met reveal"><span class="met__num t-metric-l">26</span><span class="met__txt">Elements with no explanation or help</span></li>
+            <li class="met reveal" data-stagger="1"><span class="met__num t-metric-l">7</span><span class="met__txt">Elements in the header with 3 different behaviours</span></li>
+            <li class="met reveal" data-stagger="2"><span class="met__num t-metric-l">3</span><span class="met__txt">Mega menu attached to the same header</span></li>
+          </ul>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== HERO 4 ========== -->
-<section class="hero4">
-  <div class="inner">
-    <div class="stop">
-      <div class="slabel"><span>THE APP</span></div>
-      <h2 class="sheading">The market in your pocket, introducing the Benchmark app</h2>
-      <p class="sbody">For an organisation that runs events worldwide and serves a global audience of analysts, executives, and policymakers, being mobile-ready isn't a nice-to-have. It's essential. Benchmark's users don't sit still, and neither should their access to the market.</p>
-      <p class="sbody">This work covered two fronts: developing new features within the app, and designing the launch presentation page that introduces it to the world. The goal was to create a page that does justice to the product, clearly communicating that this isn't just a companion app, but a full intelligence hub. Prices, news, events, analysis, everything Benchmark delivers, now in your pocket.</p>
-    </div>
-
-    <!-- Desktop: browser simulation -->
-    <div class="browser-wrap">
-      <div class="browser-frame">
-        <div class="browser-chrome">
-          <div class="b-dot r"></div>
-          <div class="b-dot a"></div>
-          <div class="b-dot g"></div>
-          <div class="b-url"><span>benchmarkminerals.com/tools</span></div>
+      <div class="step">
+        <div class="mmh__it">
+          <h3 class="mmh__t t-title">From audit to decision</h3>
+          <p><b>Five</b> steps, from the first content audit to the menu we shipped. What I tried, what I read, what blocked us and why I chose this design.</p>
         </div>
-        <div class="bmi-site">
-          <!-- BMI site header bar -->
-          <div class="bmi-header-wrap">
-            <img class="bmi-header-img" src="./assets/6528b669-811b-409a-833f-fe3cf6b766de.png" alt="BMI Header" />
-          </div>
-          <!-- BMI hero zone: composite background + text overlay -->
-          <div class="bmi-hero-zone">
-            <img class="bmi-bg" src="./assets/c5b49ee2-8f6f-48b6-a5dd-57d1d955ec87.png" alt="" />
-            <div class="bmi-hero-text">
-              <h2>The Benchmark App</h2>
-              <p>Designed to place our innovative products and services at your fingertips, empowering you with the latest data and insights across the lithium ion and energy transition supply chain.</p>
-              <span class="bmi-cta">Send me the link</span>
-            </div>
-          </div>
-          <!-- Our App provides -->
-          <div class="bmi-provides">
-            <div class="bmi-prov-text">
-              <h3>Our App provides</h3>
-              <div class="bmi-pitem">
-                <h4>Access to Latest Prices</h4>
-                <p>Be the first to receive the latest lithium ion and energy transition supply chain prices from markets worldwide.</p>
-              </div>
-              <div class="bmi-pitem">
-                <h4>Comprehensive Market Insights</h4>
-                <p>Leverage detailed news and analysis to make informed decisions, backed by data from industry experts.</p>
-              </div>
-              <div class="bmi-pitem">
-                <h4>Insights Personalised Experience</h4>
-                <p>Personalise your app based on the markets and topics that matter most to you.</p>
-              </div>
-              <div class="bmi-pitem">
-                <p style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;color:#25262a;">Download The Benchmark App</p>
-                <div class="bmi-stores">
-                  <img src="./assets/97db5d6e-801e-46ed-9263-740395476fa1.png" alt="App Store" />
-                  <img src="./assets/5d29ba88-c84a-4a34-a698-27c7bcc639ff.png" alt="Google Play" />
-                </div>
-              </div>
-            </div>
-            <div class="bmi-photos">
-              <div class="bmi-pc w">
-                <div class="bmi-photo tall"><img src="./assets/7257f3c5-ac36-4097-8be9-5fd5450710b9.jpg" alt="Trading workplace" /></div>
-                <div class="bmi-photo short"><img src="./assets/ab88c945-5e20-4b73-87e7-9b354d7e6c2a.jpg" alt="Analyst" /></div>
-              </div>
-              <div class="bmi-pc n">
-                <div class="bmi-photo sq"><img src="./assets/9dd6ab78-76fa-42e7-bbcc-58adbcfb3160.jpg" alt="Mining" /></div>
-                <div class="bmi-photo rot"><img src="./assets/fbce1f22-1a56-4a1b-ac99-05399791f6e7.jpg" alt="Supply chain" /></div>
-              </div>
-            </div>
-          </div>
-          <!-- Feature cards -->
-          <div class="bmi-fcards">
-            <!-- Card 1 -->
-            <div class="bmi-fc">
-              <div class="bmi-fc-header">
-                <div class="bmi-fc-num">
-                  <img src="./assets/1951ace6-98a8-4c02-b890-8c3f0ef14cd8.svg" alt="" />
-                  <span>1</span>
-                </div>
-                <span class="bmi-fc-title">Interactive price graphs</span>
-              </div>
-              <p class="bmi-fc-desc">Visualise historical and latest price assessments with dynamic graphs and charts that allow you to track trends and spot opportunities.</p>
-              <div class="bmi-fc-phones">
-                <div class="bmi-phone-item">
-                  <img src="./assets/c5fa608d-b82e-44ef-bd6e-19cb0fb778e2.png" alt="Prices" style="width:100%;height:100%;object-fit:cover;" />
-                </div>
-              </div>
-            </div>
-            <!-- Card 2 -->
-            <div class="bmi-fc">
-              <div class="bmi-fc-header">
-                <div class="bmi-fc-num">
-                  <img src="./assets/1951ace6-98a8-4c02-b890-8c3f0ef14cd8.svg" alt="" />
-                  <span>2</span>
-                </div>
-                <span class="bmi-fc-title">Latest News and Analysis</span>
-              </div>
-              <p class="bmi-fc-desc">Stay informed with the latest articles and reports from top sources in the lithium-ion battery industry, all curated in one convenient place.</p>
-              <div class="bmi-fc-phones">
-                <div class="bmi-phone-item">
-                  <img src="./assets/76fee6fc-c4ab-4e47-bc15-4c7c8a2585b1.png" alt="News" style="width:100%;height:100%;object-fit:cover;" />
-                </div>
-              </div>
-            </div>
-            <!-- Card 3 -->
-            <div class="bmi-fc">
-              <div class="bmi-fc-header">
-                <div class="bmi-fc-num">
-                  <img src="./assets/1951ace6-98a8-4c02-b890-8c3f0ef14cd8.svg" alt="" />
-                  <span>3</span>
-                </div>
-                <span class="bmi-fc-title">Upcoming Events</span>
-              </div>
-              <p class="bmi-fc-desc">Discover and register for key industry conferences, webinars, and networking events that can help you stay connected and informed.</p>
-              <div class="bmi-fc-phones">
-                <div class="bmi-phone-item">
-                  <img src="./assets/fe7c401a-b325-4f24-afcc-e0159b4ffbd1.png" alt="Events" style="width:100%;height:100%;object-fit:cover;" />
-                </div>
-              </div>
-            </div>
-            <!-- Card 4 -->
-            <div class="bmi-fc">
-              <div class="bmi-fc-header">
-                <div class="bmi-fc-num">
-                  <img src="./assets/1951ace6-98a8-4c02-b890-8c3f0ef14cd8.svg" alt="" />
-                  <span>4</span>
-                </div>
-                <span class="bmi-fc-title">Stay up to date</span>
-              </div>
-              <p class="bmi-fc-desc">Opt in to receive push notifications directly to your mobile phone ensuring you stay up to date with the latest news, analysis, price assessments and events.</p>
-              <div class="bmi-fc-phones">
-                <div class="bmi-phone-item">
-                  <img src="./assets/09a1723a-925d-450e-86b8-7f8f4a2bc639.png" alt="Notifications" style="width:100%;height:100%;object-fit:cover;" />
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Screenshot footer inside browser -->
-          <div class="bmi-screenshot">
-            <img src="./assets/6c30f940-8165-4e38-9966-205805689408.png" alt="BMI Header screenshot" />
-          </div>
+        <div class="step">
+          <div class="sh"><p class="slabel t-label"><img src="assets/img/bmi/icon-mm-1.svg" width="16" height="16" alt="">Research</p><h4 class="sh__title t-title">Map the content first</h4><p class="sh__text t-body">I listed every link in the old header and its dropdowns, then grouped them with the product team. I also looked at how other market intelligence sites organise a large offer.</p></div>
+          <div class="shot"><picture><source type="image/avif" srcset="assets/img/bmi/mm-research-1076.avif 1076w, assets/img/bmi/mm-research-2152.avif 2152w" sizes="(min-width:1080px) 1076px, (min-width:640px) calc(100vw - 68px), calc(100vw - 52px)"><source type="image/webp" srcset="assets/img/bmi/mm-research-1076.webp 1076w, assets/img/bmi/mm-research-2152.webp 2152w" sizes="(min-width:1080px) 1076px, (min-width:640px) calc(100vw - 68px), calc(100vw - 52px)"><img src="assets/img/bmi/mm-research-1076.webp" width="1076" height="687" alt="Screenshot of the content audit: every link of the old header and its dropdowns, grouped." loading="lazy" decoding="async"></picture></div>
         </div>
       </div>
-      <p class="browser-caption">Mobile App Launch Page, Scrollable Preview</p>
+      <div class="sh mm-t"><p class="slabel t-label"><img src="assets/img/bmi/icon-mm-2.svg" width="16" height="16" alt="">What I tried</p><h4 class="sh__title t-title">Four directions, one kept</h4><p class="sh__text t-body">At the time, I built quick HTML prototypes to test these directions in-house. The screens below are rebuilt for this portfolio, with the real content of the site.</p></div>
+      <ul class="xgrid mm-b">
+        <li class="xcard"><div class="xcard__head"><h4 class="xcard__name">A. All groups in columns</h4><span class="xcard__tag t-label">✕ REJECTED</span></div><div class="xcard__wf"><picture><source type="image/avif" srcset="assets/img/bmi/mm-wf-a-491.avif 488w, assets/img/bmi/mm-wf-a-981.avif 976w" sizes="(min-width:1080px) 498px, (min-width:640px) 303px, 305px"><source type="image/webp" srcset="assets/img/bmi/mm-wf-a-491.webp 488w, assets/img/bmi/mm-wf-a-981.webp 976w" sizes="(min-width:1080px) 498px, (min-width:640px) 303px, 305px"><img src="assets/img/bmi/mm-wf-a-981.webp" width="976" height="482" alt="Wireframe A: every group of links shown at once in wide columns." loading="lazy" decoding="async"></picture></div><p class="xcard__txt"><b>Idea:</b> show every group at once, in wide columns, so nothing is hidden. <b>Rejected:</b> eight groups of links read as a wall of text. It is hard to see where to start.</p></li>
+        <li class="xcard"><div class="xcard__head"><h4 class="xcard__name">B. Search first</h4><span class="xcard__tag t-label">✕ REJECTED</span></div><div class="xcard__wf"><picture><source type="image/avif" srcset="assets/img/bmi/mm-wf-b-491.avif 488w, assets/img/bmi/mm-wf-b-981.avif 976w" sizes="(min-width:1080px) 498px, (min-width:640px) 303px, 305px"><source type="image/webp" srcset="assets/img/bmi/mm-wf-b-491.webp 488w, assets/img/bmi/mm-wf-b-981.webp 976w" sizes="(min-width:1080px) 498px, (min-width:640px) 303px, 305px"><img src="assets/img/bmi/mm-wf-b-981.webp" width="976" height="482" alt="Wireframe B: a large search field on top with results grouped by type." loading="lazy" decoding="async"></picture></div><p class="xcard__txt"><b>Idea:</b> a large search field on top, with results grouped by type: markets, services and tools. <b>Rejected:</b> great if you know the name of what you want. Weak when you explore, and it hides how the offer is organised.</p></li>
+        <li class="xcard"><div class="xcard__head"><h4 class="xcard__name">C. No navigation bar, everything in the mega menu</h4><span class="xcard__tag t-label">✕ REJECTED</span></div><div class="xcard__wf xcard__wf--c"><picture><source type="image/avif" srcset="assets/img/bmi/mm-wf-c-491.avif 491w, assets/img/bmi/mm-wf-c-981.avif 982w" sizes="(min-width:1080px) 498px, (min-width:640px) 303px, 305px"><source type="image/webp" srcset="assets/img/bmi/mm-wf-c-491.webp 491w, assets/img/bmi/mm-wf-c-981.webp 982w" sizes="(min-width:1080px) 498px, (min-width:640px) 303px, 305px"><img src="assets/img/bmi/mm-wf-c-981.webp" width="982" height="486" alt="Wireframe C: no navigation bar, one large mega menu holding every element." loading="lazy" decoding="async"></picture></div><p class="xcard__txt"><b>Idea:</b> remove the top navigation bar. One large mega menu holds every element, for example Markets, Services, Tools, Plans, Events and Newsletters. <b>Rejected:</b> the main links are hidden behind one button, so people cannot see the offer at a glance, and every visit needs an extra click.</p></li>
+        <li class="xcard xcard--kept"><div class="xcard__head"><h4 class="xcard__name">D. Grouped list with a preview</h4><span class="xcard__tag t-label">✓ KEPT</span></div><div class="xcard__wf xcard__wf--d"><picture><source type="image/avif" srcset="assets/img/bmi/mm-wf-d-491.avif 488w, assets/img/bmi/mm-wf-d-981.avif 975w" sizes="(min-width:1080px) 498px, (min-width:640px) 303px, 305px"><source type="image/webp" srcset="assets/img/bmi/mm-wf-d-491.webp 488w, assets/img/bmi/mm-wf-d-981.webp 975w" sizes="(min-width:1080px) 498px, (min-width:640px) 303px, 305px"><img src="assets/img/bmi/mm-wf-d-981.webp" width="975" height="474" alt="Wireframe D: groups on the left, items in the middle, an image on the right." loading="lazy" decoding="async"></picture></div><p class="xcard__txt"><b>Idea:</b> groups on the left, items in the middle, an image on the right. One pattern for Markets, Services and Tools. <b>Kept:</b> the whole offer is visible at once. Short group labels help scanning, and the preview helps people understand a market before they click.</p></li>
+      </ul>
+      <div class="sh mm-y"><p class="slabel t-label"><img src="assets/img/bmi/icon-mm-3.svg" width="16" height="16" alt="">Inspiration</p><h4 class="sh__title t-title">References that shaped the choices</h4><p class="refs t-body"><a href="https://www.nngroup.com/articles/mega-menus-work-well/" target="_blank" rel="noopener">Nielsen Norman Group</a> says mega menus work with big clear panels, short group labels and a short hover delay. <a href="https://baymard.com/blog/dropdown-menu-flickering-issue" target="_blank" rel="noopener">Baymard Institute</a> adds that a delay of about 300 to 500 ms stops menus from opening by accident. <a href="https://www.smashingmagazine.com/2021/05/frustrating-design-patterns-mega-dropdown-hover-menus/" target="_blank" rel="noopener">Smashing Magazine</a> reminds us that hover does not exist on touch, so open on click and keep keyboard access. <a href="https://blog.logrocket.com/ux-design/mega-menu-design-examples" target="_blank" rel="noopener">LogRocket</a> and <a href="https://webstacks.com/blog/navigation-redesign-for-b2b-websites" target="_blank" rel="noopener">Webstacks</a> both group by user intent, with clear headings and plain labels, and Webstacks keeps top-level items to about five to seven. <a href="https://www.fastmarkets.com" target="_blank" rel="noopener">Fastmarkets</a>, a peer in price reporting, shows markets, products, platform and events as separate groups.</p></div>
+      <div class="blk mm-y"><p class="slabel t-label"><img src="assets/img/bmi/icon-mm-4.svg" width="16" height="16" alt="">Blockers</p><h4 class="sh__title t-title">What slowed us down</h4>
+        <ul class="blk__list"><li>The list of markets changed while we were designing.</li><li>Some pages had no obvious home and needed a decision from product.</li><li>Hover previews do not exist on touch, so mobile needed its own pattern.</li><li>Build time with the external team was limited, so the first version had to be simple.</li></ul></div>
+      <div class="sh mm-y"><p class="slabel t-label"><img src="assets/img/bmi/icon-mm-5.svg" width="16" height="16" alt="">Decision</p><h4 class="sh__title t-title">A list to choose, a preview to understand</h4><p class="sh__text t-body">Every menu has the same three parts. On the left, a grouped list. In the middle, the items (Markets) or a short description with a Learn more button (Services, Tools). On the right, an image. The open group is yellow, and the arrow flips up while a menu is open.</p></div>
+      <div class="ba mm-y" data-state="before">
+        <div class="ba__ctrl">
+          <div class="seg" role="group" aria-label="Compare the menu before and after"><span class="seg__thumb" aria-hidden="true"></span>
+            <button type="button" class="seg__btn" data-state="before" aria-pressed="true">Before</button><button type="button" class="seg__btn" data-state="after" aria-pressed="false">After</button></div>
+          <div class="ba__stage">
+            <video class="ba__img ba__img--before" width="1920" height="1080" muted loop playsinline preload="none" poster="assets/video/mm-before-poster.jpg" aria-label="The old Benchmark header: a main bar, a second bar of links and three dropdowns with three different layouts."><source src="assets/video/mm-before.mp4" type="video/mp4"></video>
+            <button type="button" class="ba__ctl" hidden>Play video</button>
+            <video class="ba__img ba__img--after" width="1920" height="1080" muted loop playsinline preload="none" poster="assets/video/mm-after-poster.jpg" aria-label="The new header with one dark mega menu panel: grouped list, items and an image."><source src="assets/video/mm-after.mp4" type="video/mp4"></video>
+          </div>
+        </div>
+        <div class="ba__sum">
+          <div class="ba__col ba__col--before"><p class="ba__lab t-label">BEFORE</p><p>A main bar plus a second bar of links, and three dropdowns with three different layouts. 26 links in the dropdowns, names only, with no description and no image.</p></div>
+          <div class="ba__col ba__col--after"><p class="ba__lab t-label">AFTER</p><p>One panel pattern for every menu: a grouped list, the items, and an image. Services and Tools add a short description and a Learn more button.</p></div>
+        </div>
+      </div>
+      <div class="chg mm-t"><h3 class="chg__h">What changed</h3><table><caption class="sr-only">What changed in the menu, before and after</caption><thead class="sr-only"><tr><th scope="col">Area</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Content</th><td>Markets: 17 links under Upstream, Midstream and Downstream. Services: 4 links. Tools: 5 links.</td><td>Markets: 8 groups, and 13 raw materials with Zinc, Uranium and Boron added. Services: 6 links. Tools: 5 links, with a new AI Connector.</td></tr><tr><th scope="row">Labels</th><td>Price Assessments, Bespoke Studies, Life Cycle Assessments Consultancy, Benchmark App.</td><td>Prices, Consultancy, Mobile App. New entries: Intelligence, Expert Witness, Find Your Sector.</td></tr><tr><th scope="row">Structure</th><td>A stream view for Markets, two headed groups for Services, a flat list for Tools.</td><td>One pattern for all: group list, items, image. Services groups: Subscription, Bespoke Services, Industries.</td></tr><tr><th scope="row">Layout</th><td>White floating panels under each title, with a small yellow triangle as the only marker.</td><td>A dark panel under the header. Arrows flip when a menu is open, and the open group is filled in yellow.</td></tr><tr><th scope="row">Images and icons</th><td>No image and no icon.</td><td>A brand illustration for Markets, a photo for Services and Tools, and an arrow on every market button.</td></tr><tr><th scope="row">Help for the user</th><td>Names only, with no hint of what is behind a link.</td><td>A short description and a Learn more button for Services and Tools. Market buttons look clickable, and the active group stands out.</td></tr></tbody></table></div>
+      <div class="mob mm-mob">
+        <div class="mob__head"><h3>Hover becomes a drill-down.</h3><p>On touch, the hover preview becomes a drill-down. Three taps go from the menu to a mineral. Same structure as desktop, one level per screen. Back goes up one level, and Contact Us stays at the bottom.</p></div>
+        <div class="mob__stage"><div class="mob__row">
+          <figure class="phone reveal"><div class="phone__screen"><picture><source type="image/avif" srcset="assets/img/bmi/mm-screen-1-235.avif 235w, assets/img/bmi/mm-screen-1-470.avif 470w" sizes="(min-width:1080px) 233px, (min-width:640px) 152px, 233px"><source type="image/webp" srcset="assets/img/bmi/mm-screen-1-235.webp 235w, assets/img/bmi/mm-screen-1-470.webp 470w" sizes="(min-width:1080px) 233px, (min-width:640px) 152px, 233px"><img src="assets/img/bmi/mm-screen-1-470.webp" width="470" height="898" alt="Mobile menu, level 1 of 3." loading="lazy" decoding="async"></picture><div class="phone__status" aria-hidden="true"><span>9:41</span><span>5G</span></div></div><span class="phone__island" aria-hidden="true"></span></figure>
+          <p class="mob__arrow" aria-hidden="true"><span>→</span><span>Tap<br>Markets</span></p>
+          <figure class="phone reveal"><div class="phone__screen"><picture><source type="image/avif" srcset="assets/img/bmi/mm-screen-1-235.avif 235w, assets/img/bmi/mm-screen-1-470.avif 470w" sizes="(min-width:1080px) 233px, (min-width:640px) 152px, 233px"><source type="image/webp" srcset="assets/img/bmi/mm-screen-1-235.webp 235w, assets/img/bmi/mm-screen-1-470.webp 470w" sizes="(min-width:1080px) 233px, (min-width:640px) 152px, 233px"><img src="assets/img/bmi/mm-screen-1-470.webp" width="470" height="898" alt="Mobile menu, level 2 of 3, after tapping Markets." loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/img/bmi/mm-screen-2-235.avif 235w, assets/img/bmi/mm-screen-2-470.avif 470w" sizes="(min-width:1080px) 233px, (min-width:640px) 152px, 233px"><source type="image/webp" srcset="assets/img/bmi/mm-screen-2-235.webp 235w, assets/img/bmi/mm-screen-2-470.webp 470w" sizes="(min-width:1080px) 233px, (min-width:640px) 152px, 233px"><img src="assets/img/bmi/mm-screen-2-470.webp" width="470" height="898" alt="" loading="lazy" decoding="async"></picture><div class="phone__status" aria-hidden="true"><span>9:41</span><span>5G</span></div></div><span class="phone__island" aria-hidden="true"></span></figure>
+          <p class="mob__arrow" aria-hidden="true"><span>→</span><span>Tap Raw<br>Materials</span></p>
+          <figure class="phone reveal"><div class="phone__screen"><picture><source type="image/avif" srcset="assets/img/bmi/mm-screen-3-235.avif 235w, assets/img/bmi/mm-screen-3-470.avif 470w" sizes="(min-width:1080px) 233px, (min-width:640px) 152px, 233px"><source type="image/webp" srcset="assets/img/bmi/mm-screen-3-235.webp 235w, assets/img/bmi/mm-screen-3-470.webp 470w" sizes="(min-width:1080px) 233px, (min-width:640px) 152px, 233px"><img src="assets/img/bmi/mm-screen-3-470.webp" width="470" height="898" alt="Mobile menu, level 3 of 3, after tapping Raw Materials." loading="lazy" decoding="async"></picture><div class="phone__status" aria-hidden="true"><span>9:41</span><span>5G</span></div></div><span class="phone__island" aria-hidden="true"></span></figure>
+        </div></div>
+      </div>
+      <article class="mcard mcard--mm" aria-label="Metric: Mega menu">
+        <div class="mcard__top"><p class="mcard__name">Mega menu</p><span class="mcard__tag mcard__tag--dark">Measured</span></div>
+        <div class="mcard__main">
+          <div class="mcard__row"><span class="mcard__num t-metric-l">−22%</span></div>
+          <p class="mcard__label">Bounce rate on market pages</p>
+          <p class="mcard__desc t-body">Three menu layouts became one single model. Bounce rate fell on market pages, observed after launch.</p>
+        </div>
+        <div class="mcard__detail"><div class="vcols" role="img" aria-label="Bounce rate before 54%, after 42%"><div class="vcol"><b>54%</b><i style="--h:100px"></i><span>Before</span></div><div class="vcol"><b>42%</b><i class="g" style="--h:78px"></i><span>After</span></div></div><p class="dcap">Bounce rate, market pages. The change is relative.</p></div>
+        <dl class="mcard__how">
+          <div><dt>Source</dt><dd>Woopra</dd></div><div><dt>Period</dt><dd>90 days before and 90 days after launch</dd></div><div><dt>Method</dt><dd>Before and after comparison, market pages only. No control group.</dd></div><div><dt>Scope</dt><dd>Market pages</dd></div>
+        </dl>
+      </article>
     </div>
+  </section>
 
-    <!-- Tablet/Mobile: feature cards carousel -->
-    <div class="app-feat-section">
-      <h3>The Benchmark App features</h3>
-      <div class="feat-carousel">
-        <!-- Card 1 -->
-        <div class="feat-card">
-          <div class="feat-card-top">
-            <div class="feat-num-row">
-              <div class="feat-num">
-                <img src="./assets/6bfdaed7-d118-47e5-b7bf-ac5da9ea4c8d.svg" alt="" />
-                <span>1</span>
-              </div>
-              <span class="feat-title">Interactive price graphs</span>
-            </div>
-            <p class="feat-desc">Visualise historical and latest price assessments with dynamic graphs and charts that allow you to track trends and spot opportunities.</p>
-          </div>
-          <div class="feat-card-bottom">
-            <div class="feat-iphone">
-              <img src="./assets/219b1a97-d721-4eb2-b654-ed69d3ce0d27.png" alt="Prices" />
-            </div>
-          </div>
+  <section class="block" id="storyblok" aria-labelledby="sb-h">
+    <div class="block__inner sbk">
+      <div class="sbk__hero">
+        <div class="sbk__copy">
+          <div><p class="kick0 t-label">STORYBLOK BUILD</p><h2 class="case-title reveal" id="sb-h">Designed in Figma. Built in Storyblok.</h2></div>
+          <p class="sbk__lead">Most of the new website was designed in Figma, then built as 20 reusable blocks in Storyblok. The goal: a clean build, and a team that owns its pages.</p>
         </div>
-        <!-- Card 2 -->
-        <div class="feat-card">
-          <div class="feat-card-top">
-            <div class="feat-num-row">
-              <div class="feat-num">
-                <img src="./assets/6bfdaed7-d118-47e5-b7bf-ac5da9ea4c8d.svg" alt="" />
-                <span>2</span>
-              </div>
-              <span class="feat-title">Latest News and Analysis</span>
-            </div>
-            <p class="feat-desc">Stay informed with the latest articles and reports from top sources in the lithium-ion battery industry, all curated in one convenient place.</p>
-          </div>
-          <div class="feat-card-bottom">
-            <div class="feat-iphone">
-              <img src="./assets/71ffcc8f-78ea-4a84-8927-3a6f5b27468a.png" alt="News" />
-            </div>
-          </div>
+      </div>
+      <ol class="pl" aria-label="From design to live page">
+        <li class="pn"><img class="pn__ico" src="assets/img/bmi/sb-pipe-1.svg" width="28" height="28" alt=""><h3 class="pn__t">Figma component</h3><p class="pn__d">Variants, spacing and states, built with Julius 2.0.</p><ul class="pn__chips"><li>Hero</li><li>Feature row</li><li>Price card</li><li>Market Compass</li></ul></li>
+        <li class="pl__arrow-wrap" aria-hidden="true"><img class="pl__arrow" src="assets/img/bmi/sb-arrow.svg" width="22" height="22" alt=""></li>
+        <li class="pn"><img class="pn__ico" src="assets/img/bmi/sb-pipe-2.svg" width="28" height="28" alt=""><h3 class="pn__t">Storyblok block</h3><p class="pn__d">The same component, with fields marketing can fill in.</p><ul class="pn__chips"><li>Header</li><li>Subheader</li><li>Display Icon</li><li>Body</li><li>Background Image</li><li>Image</li></ul></li>
+        <li class="pl__arrow-wrap" aria-hidden="true"><img class="pl__arrow" src="assets/img/bmi/sb-arrow.svg" width="22" height="22" alt=""></li>
+        <li class="pn"><img class="pn__ico" src="assets/img/bmi/sb-pipe-3.svg" width="28" height="28" alt=""><h3 class="pn__t">Live page</h3><p class="pn__d">Pages assembled from blocks, without a new build.</p><ul class="pn__chips"><li>Markets</li><li>App</li><li>Events</li></ul></li>
+      </ol>
+      <div class="bw">
+        <div><h3 class="bw__h">Why Storyblok</h3>
+          <ul class="bnf">
+            <li><img src="assets/img/bmi/sb-ben-1.svg" width="24" height="24" alt=""><h4>Edit without the dev queue</h4><p>Marketing changes pages in a visual editor, without waiting for a developer.</p></li>
+            <li><img src="assets/img/bmi/sb-ben-2.svg" width="24" height="24" alt=""><h4>Build once, reuse everywhere</h4><p>Pages are made of reusable blocks. A new page is assembly, not a new build.</p></li>
+            <li><img src="assets/img/bmi/sb-ben-3.svg" width="24" height="24" alt=""><h4>Developers keep control</h4><p>They define the components and the content model, and own the front end.</p></li>
+            <li><img src="assets/img/bmi/sb-ben-4.svg" width="24" height="24" alt=""><h4>Full ownership</h4><p>The team owns the whole content cycle, from idea to live page.</p></li>
+          </ul></div>
+        <div><h3 class="bw__h wl__head">The hard part</h3>
+          <ul class="wl">
+            <li><h4>Design for blocks, not pages</h4><p>Some layouts were too free for a block system. I simplified them into variants with clear fields.</p></li>
+            <li><h4>Workshops with developers</h4><p>2 short sessions to agree three things: the block list, the fields in each block, and the names used in Figma and in code.</p></li>
+            <li><h4>Workshops with Marketing, Analyst and Product teams</h4><p>3 sessions to show how to build a page from blocks, using real pages as examples, change elements, apply consistency and learn how to use Storyblok in general</p></li>
+            <li><h4>Time spent</h4><p>About 2 weeks from the first page (made of blocks) to launch.</p></li>
+          </ul></div>
+      </div>
+      <div class="tl">
+        <div class="tl__head"><h3 class="mm__intro-title">From 2 weeks to 5 days.</h3><p>One block, then a full page, then changes that go live fast.</p></div>
+        <ol class="tl__steps">
+          <li class="tl__step"><picture><source type="image/avif" srcset="assets/img/bmi/sb-step-1-345.avif 345w, assets/img/bmi/sb-step-1-690.avif 690w" sizes="(min-width:1080px) 344px, (min-width:640px) 214px, calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/sb-step-1-345.webp 345w, assets/img/bmi/sb-step-1-690.webp 690w" sizes="(min-width:1080px) 344px, (min-width:640px) 214px, calc(100vw - 48px)"><img src="assets/img/bmi/sb-step-1-690.webp" width="690" height="461" alt="Step 1 illustration: a single Hero block." loading="lazy" decoding="async"></picture><div class="tl__txt"><p class="tl__n">Step 1</p><h4 class="tl__t t-title">First component</h4><p class="tl__d t-body">The first Figma component, built on Storyblok.</p></div></li>
+          <li class="tl__step"><picture><source type="image/avif" srcset="assets/img/bmi/sb-step-2-345.avif 345w, assets/img/bmi/sb-step-2-690.avif 690w" sizes="(min-width:1080px) 344px, (min-width:640px) 214px, calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/sb-step-2-345.webp 345w, assets/img/bmi/sb-step-2-690.webp 690w" sizes="(min-width:1080px) 344px, (min-width:640px) 214px, calc(100vw - 48px)"><img src="assets/img/bmi/sb-step-2-690.webp" width="690" height="461" alt="Step 2 illustration: a page made of Hero, Feature row, Market Compass and Price card blocks." loading="lazy" decoding="async"></picture><div class="tl__txt"><p class="tl__n">Step 2</p><h4 class="tl__t t-title">First full page live</h4><p class="tl__d t-body">The first page made only of blocks goes live.</p></div></li>
+          <li class="tl__step"><picture><source type="image/avif" srcset="assets/img/bmi/sb-step-3-345.avif 345w, assets/img/bmi/sb-step-3-690.avif 690w" sizes="(min-width:1080px) 344px, (min-width:640px) 214px, calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/sb-step-3-345.webp 345w, assets/img/bmi/sb-step-3-690.webp 690w" sizes="(min-width:1080px) 344px, (min-width:640px) 214px, calc(100vw - 48px)"><img src="assets/img/bmi/sb-step-3-690.webp" width="690" height="461" alt="Step 3 illustration: the same stack of blocks, with the Feature row block highlighted." loading="lazy" decoding="async"></picture><div class="tl__txt"><p class="tl__n">Step 3</p><h4 class="tl__t t-title">Typical change after launch</h4><p class="tl__d t-body">From brief to a live change, averaged.</p></div></li>
+        </ol>
+        <div class="band"><picture><source type="image/avif" srcset="assets/img/bmi/sb-band-days-1080.avif 1080w, assets/img/bmi/sb-band-days-2160.avif 2160w" sizes="(min-width:1080px) 1080px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/sb-band-days-1080.webp 1080w, assets/img/bmi/sb-band-days-2160.webp 2160w" sizes="(min-width:1080px) 1080px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><img src="assets/img/bmi/sb-band-days-2160.webp" width="2160" height="316" alt="Brief to live, step 3 in days: before, 2 weeks. Now, 5 days." loading="lazy" decoding="async"></picture></div>
+        <div class="bandm"><p class="bandm__lab"><span>Step 3 in days</span><span>Brief to live</span></p>
+          <p class="bandm__row bandm__row--before"><span>Before</span><span>2 weeks</span></p>
+          <div class="bandm__img" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/bmi/sb-band-days-1080.avif 1080w, assets/img/bmi/sb-band-days-2160.avif 2160w" sizes="(min-width:1080px) 1080px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/sb-band-days-1080.webp 1080w, assets/img/bmi/sb-band-days-2160.webp 2160w" sizes="(min-width:1080px) 1080px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><img src="assets/img/bmi/sb-band-days-2160.webp" width="2160" height="316" alt="" loading="lazy" decoding="async"></picture></div>
+          <p class="bandm__row"><span>Now</span><span>5 days</span></p></div>
+      </div>
+      <div class="own">
+        <div class="own__h"><p class="kick0 t-label">STORYBLOK BUILD</p><h3 class="own__title">Who did what.</h3></div>
+        <p class="own__p">The new pages also use the Storyblok templates our UI team designed and the in-house developers built. Storyblok is used for the marketing part of the website only.</p>
+        <div class="own__t"><table class="tbl"><caption class="sr-only">Who did what in the Storyblok build</caption><thead><tr><th scope="col"><span class="sr-only">Number</span></th><th scope="col">STEP</th><th scope="col">WHO</th></tr></thead><tbody><tr><td class="num">01</td><th scope="row" class="stp">Designed the templates in Figma</th><td><span class="pill">UX/UI design team, with me</span></td></tr><tr><td class="num">02</td><th scope="row" class="stp">Built the schemas, components and front end in Storyblok</th><td><span class="who">In-house developers</span></td></tr><tr><td class="num">03</td><th scope="row" class="stp">Created the pages</th><td><span class="who">Marketing team and market analysts</span></td></tr><tr><td class="num">04</td><th scope="row" class="stp">Reviewed the pages before launch</th><td><span class="pill">UX/UI designers, including me</span></td></tr></tbody></table></div>
+      </div>
+      <figure class="proof reveal"><div class="proof__img"><picture><source type="image/avif" srcset="assets/img/bmi/sb-editor-1080.avif 1080w, assets/img/bmi/sb-editor-2160.avif 2160w" sizes="(min-width:1080px) 1078px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/sb-editor-1080.webp 1080w, assets/img/bmi/sb-editor-2160.webp 2160w" sizes="(min-width:1080px) 1078px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><img src="assets/img/bmi/sb-editor-2160.webp" width="2160" height="1194" alt="Screenshot of the Lithium page open in the Storyblok visual editor, with the block settings panel on the right." loading="lazy" decoding="async"></picture></div><figcaption>The Lithium page in the Storyblok visual editor.</figcaption></figure>
+      <article class="mcard mcard--sb" aria-label="Metric: Storyblok">
+        <div class="mcard__top"><p class="mcard__name">Storyblok</p><span class="mcard__tag">Counted</span></div>
+        <div class="mcard__main">
+          <div class="mcard__row"><span class="mcard__num t-metric-l">20</span><span class="mcard__unit">about</span></div>
+          <p class="mcard__label">Reusable block templates</p>
+          <p class="mcard__desc t-body">In the library. Marketing picks the ones each page needs.</p>
         </div>
-        <!-- Card 3 -->
-        <div class="feat-card">
-          <div class="feat-card-top">
-            <div class="feat-num-row">
-              <div class="feat-num">
-                <img src="./assets/6bfdaed7-d118-47e5-b7bf-ac5da9ea4c8d.svg" alt="" />
-                <span>3</span>
-              </div>
-              <span class="feat-title">Upcoming Events</span>
+        <div class="mcard__detail"><div class="dcells"><div class="prow"><span class="t">Before: 2 weeks</span><div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="prow"><span class="t">Now: 5 days</span><div class="cells g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div><p class="dcap">One square is one day, from brief to live change.</p></div>
+        <dl class="mcard__how">
+          <div><dt>Source</dt><dd>Storyblok template count</dd></div><div><dt>Period</dt><dd>Over the 6 months</dd></div><div><dt>Method</dt><dd>Templates counted in Storyblok. Days: average from brief to live change.</dd></div><div><dt>Scope</dt><dd>Marketing pages</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="marketing" aria-labelledby="mkt-h">
+    <div class="block__inner mkt">
+      <div class="mkt__flow">
+        <div class="mkt__head"><p class="kick0 t-label">WORK WITH MARKETING</p><h2 class="case-title reveal" id="mkt-h">Agreeing on words and pictures.</h2></div>
+        <p class="mkt__lead">Product marketing owned the message. I owned the layout. We needed a simple loop so the page did not change every day.</p>
+        <ol class="flow" aria-hidden="true"><li class="flow__n"><span class="flow__ico"><img src="assets/img/bmi/mkt-step-1.svg" width="20" height="20" alt=""></span><span class="flow__line" aria-hidden="true"></span></li><li class="flow__n"><span class="flow__ico"><img src="assets/img/bmi/mkt-step-2.svg" width="20" height="20" alt=""></span><span class="flow__line" aria-hidden="true"></span></li><li class="flow__n"><span class="flow__ico"><img src="assets/img/bmi/mkt-step-3.svg" width="20" height="20" alt=""></span><span class="flow__line" aria-hidden="true"></span></li><li class="flow__n"><span class="flow__ico"><img src="assets/img/bmi/mkt-step-4.svg" width="20" height="20" alt=""></span><span class="flow__line" aria-hidden="true"></span></li></ol>
+        <ol class="stages"><li><h3>Brief</h3><p>The PMM shares the goal, the audience and the key claims.</p></li><li><h3>Draft</h3><p>I lay out the page in mid fidelity with their real copy.</p></li><li><h3>Review</h3><p>One Figma page, comments only, one round at a time.</p></li><li><h3>Sign off</h3><p>Copy approved by PMM, images by marketing, then handoff to developers.</p></li></ol>
+      </div>
+      <div class="ans">
+        <div class="ans__txt"><h3 class="ans__h">Answers ready before the questions</h3>
+          <p>For the new mineral market pages, I anticipated the questions the outsourced dev team could ask me, and prepared the answers in advance. Each market, like lithium, has three tabs: Overview, Prices and Supply Chain Data.</p>
+          <p>The new pages also use the Storyblok templates our UI team designed and the in-house developers built. Marketing, product and market analyst teams can change them directly.</p></div>
+        <div class="prev">
+          <div class="mk" data-mk>
+            <div class="seg mk__seg" role="tablist" aria-label="Lithium page tabs"><span class="seg__thumb" aria-hidden="true"></span><button type="button" class="seg__btn mk__tab" role="tab" id="mk-t1" aria-controls="mk-p1" aria-selected="true" tabindex="0">Overview</button><button type="button" class="seg__btn mk__tab" role="tab" id="mk-t2" aria-controls="mk-p2" aria-selected="false" tabindex="-1">Prices</button><button type="button" class="seg__btn mk__tab" role="tab" id="mk-t3" aria-controls="mk-p3" aria-selected="false" tabindex="-1">Supply Chain Data</button></div>
+            <div class="mk__frame">
+              <div class="mk__bar" aria-hidden="true"><i></i><i></i><i></i><span>benchmarkminerals.com/lithium</span></div>
+              <div class="mk__view" tabindex="0" role="region" aria-label="Scrollable screenshot of the Lithium page"><div class="mk__panel" role="tabpanel" id="mk-p1" aria-labelledby="mk-t1"><picture><source type="image/avif" srcset="assets/img/bmi/mkt-overview-715.avif 715w, assets/img/bmi/mkt-overview-1430.avif 1430w" sizes="(min-width:1080px) 712px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/mkt-overview-715.webp 715w, assets/img/bmi/mkt-overview-1430.webp 1430w" sizes="(min-width:1080px) 712px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><img src="assets/img/bmi/mkt-overview-1430.webp" width="1430" height="6507" alt="Long screenshot of the Lithium page, Overview tab, on benchmarkminerals.com: hero, what is included in the service, the supply chain diagram, trusted-by logos and the price spotlight." loading="lazy" decoding="async"></picture></div><div class="mk__panel" role="tabpanel" id="mk-p2" aria-labelledby="mk-t2" hidden><picture><source type="image/avif" srcset="assets/img/bmi/mkt-prices-712.avif 712w, assets/img/bmi/mkt-prices-1424.avif 1424w" sizes="(min-width:640px) 0px, 0px"><source type="image/webp" srcset="assets/img/bmi/mkt-prices-712.webp 712w, assets/img/bmi/mkt-prices-1424.webp 1424w" sizes="(min-width:640px) 0px, 0px"><img src="assets/img/bmi/mkt-prices-1424.webp" width="1424" height="6387" alt="Long screenshot of the Lithium page, Prices tab." loading="lazy" decoding="async"></picture></div><div class="mk__panel" role="tabpanel" id="mk-p3" aria-labelledby="mk-t3" hidden><picture><source type="image/avif" srcset="assets/img/bmi/mkt-supply-712.avif 712w, assets/img/bmi/mkt-supply-1424.avif 1424w" sizes="(min-width:640px) 0px, 0px"><source type="image/webp" srcset="assets/img/bmi/mkt-supply-712.webp 712w, assets/img/bmi/mkt-supply-1424.webp 1424w" sizes="(min-width:640px) 0px, 0px"><img src="assets/img/bmi/mkt-supply-1424.webp" width="1424" height="5835" alt="Long screenshot of the Lithium page, Supply Chain Data tab." loading="lazy" decoding="async"></picture></div></div>
             </div>
-            <p class="feat-desc">Discover and register for key industry conferences, webinars, and networking events that can help you stay connected and informed.</p>
           </div>
-          <div class="feat-card-bottom">
-            <div class="feat-iphone">
-              <img src="./assets/9a73c78b-8d82-4ded-a1a4-00b214a1fd9d.png" alt="Events" />
-            </div>
-          </div>
-        </div>
-        <!-- Card 4 -->
-        <div class="feat-card">
-          <div class="feat-card-top">
-            <div class="feat-num-row">
-              <div class="feat-num">
-                <img src="./assets/6bfdaed7-d118-47e5-b7bf-ac5da9ea4c8d.svg" alt="" />
-                <span>4</span>
-              </div>
-              <span class="feat-title">Stay up to date</span>
-            </div>
-            <p class="feat-desc">Opt in to receive push notifications directly to your mobile phone ensuring you stay up to date with the latest news, analysis, price assessments and events across the industry.</p>
-          </div>
-          <div class="feat-card-bottom">
-            <div class="feat-iphone">
-              <img src="./assets/d8342c14-93df-4714-9538-75335a300a41.png" alt="Notifications" />
-            </div>
+          <p class="hint hint--screen"><img src="assets/img/bmi/scroll-arrow.svg" width="16" height="13" alt="">Scroll inside the screen</p>
+          <div class="dev">
+            <div class="ph" aria-hidden="true"><div class="ph__screen"><div class="ph__status"><span>9:41</span><span>5G</span></div><div class="ph__in"><picture><source type="image/avif" srcset="assets/img/bmi/mkt-phone-1.avif"><source type="image/webp" srcset="assets/img/bmi/mkt-phone-1.webp"><img class="ph__tile" src="assets/img/bmi/mkt-phone-1.webp" width="490" height="3494" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/img/bmi/mkt-phone-2.avif"><source type="image/webp" srcset="assets/img/bmi/mkt-phone-2.webp"><img class="ph__tile" src="assets/img/bmi/mkt-phone-2.webp" width="490" height="3494" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/img/bmi/mkt-phone-3.avif"><source type="image/webp" srcset="assets/img/bmi/mkt-phone-3.webp"><img class="ph__tile" src="assets/img/bmi/mkt-phone-3.webp" width="490" height="3494" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/img/bmi/mkt-phone-4.avif"><source type="image/webp" srcset="assets/img/bmi/mkt-phone-4.webp"><img class="ph__tile" src="assets/img/bmi/mkt-phone-4.webp" width="490" height="3494" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/img/bmi/mkt-phone-5.avif"><source type="image/webp" srcset="assets/img/bmi/mkt-phone-5.webp"><img class="ph__tile" src="assets/img/bmi/mkt-phone-5.webp" width="490" height="3494" alt="" loading="lazy" decoding="async"></picture></div></div><span class="ph__notch"></span></div>
+            <p class="hint"><img src="assets/img/bmi/scroll-arrow.svg" width="16" height="13" alt="">Scroll inside the phone</p>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ========== HERO 5 ========== -->
-<section class="hero5">
-  <div class="inner">
-    <div class="stop">
-      <div class="slabel"><span>THE DESIGN SYSTEM</span></div>
-      <h2 class="sheading">Julius 2.0,<br>Consistency as a foundation</h2>
-      <p class="sbody">Good design systems do more than organise components. They encode decisions, communicate intent, and make the right way to build things also the easiest way. Julius 2.0 was built with exactly that in mind.</p>
-      <p class="sbody">Structured around four principles, Consistent, Scalable, Clean, and Easy, the system covers everything from typography and colour tokens to complex UI patterns. Fully documented and ready to use, it gives design and development a shared language that keeps Benchmark's product aligned across every touchpoint.</p>
-      <a href="https://www.figma.com/design/Yepmp7si23vB6nMTGmC1tw/Julius-2.0-Design-System?node-id=7-41675&t=AcFAFss5QlgtEQVo-1" class="btn-julius" target="_blank" rel="noopener">
-        Check Julius 2.0
-        <span class="jicon">
-          <div class="jicon-wrap">
-            <picture>
-              <source media="(max-width:402px)" srcset="./assets/092b27c1-450c-4ce4-a078-ed7d671425c7.png" />
-              <source media="(max-width:768px)" srcset="./assets/278e48f6-284f-4925-9388-836cf2bcaad7.png" />
-              <img src="./assets/13c2c70e-d862-4a20-94d3-4869305882f7.png" alt="Figma" />
-            </picture>
+  <section class="block" id="app-launch" aria-labelledby="app-h">
+    <div class="block__inner app">
+      <div class="app__intro"><div class="app__head"><p class="kick0 t-label">APP LAUNCH PAGE</p><h2 class="case-title reveal" id="app-h">The market in your pocket.</h2></div>
+        <p class="app__lead t-body">Two jobs: new features inside the app, and the launch page that presents it. The page had to show a full intelligence hub, not a companion app.</p></div>
+      <div class="show">
+        <div class="show__txt"><h3 class="show__h">The app page, rethought for mobile</h3>
+          <p class="show__p t-body">I updated the UI of the mobile app page, in the spirit of Apple product pages. The new version is live. One idea per screen, real app screens, and the download button always in reach.</p>
+          <ul class="show__list"><li><h4>One promise, one action</h4><p>A short headline and the store buttons first.</p></li><li><h4>Prices before everything</h4><p>The core of the product leads the story.</p></li><li><h4>Real screens, no stock photos</h4><p>Every claim is shown, not told.</p></li><li><h4>Download always in reach</h4><p>A sticky bar at the bottom of the screen.</p></li></ul></div>
+        <div class="show__phone"><div class="stage">
+          <div class="ap"><div class="ap__scroll" tabindex="0" role="region" aria-label="Scrollable preview of the Benchmark app page"><div class="ap__in"><i class="ap-dot"></i><p class="ap-t ap-brand q1">BENCHMARK</p><p class="ap-t ap-signin q2">Sign in</p><p class="ap-t ap-kick ap-c q3">The Benchmark App</p><h3 class="ap-t ap-h1 ap-c q4">Every price. Every market. In your pocket.</h3><p class="ap-t ap-lead ap-c q5">IOSCO-assured prices, news and events from Benchmark, wherever you are.</p><span class="ap-cta q6">Get the app</span><picture><source type="image/avif" srcset="assets/img/bmi/app-feature-prices-386.avif 386w" sizes="(min-width:1080px) 201px, (min-width:640px) 201px, 136px"><source type="image/webp" srcset="assets/img/bmi/app-feature-prices-386.webp 386w" sizes="(min-width:1080px) 201px, (min-width:640px) 201px, 136px"><img class="ap-img q7" src="assets/img/bmi/app-feature-prices-386.webp" width="386" height="742" alt="The Prices screen of the Benchmark app, with a price chart." loading="lazy" decoding="async"></picture><p class="ap-t ap-eb q8">Prices</p><p class="ap-t ap-h2 q9">The market, live.</p><p class="ap-t ap-p q10">Track price assessments with charts you can read in seconds, then dig into the history.</p><div class="ap-tile q11"><p class="ap-tt">Lithium</p><p class="ap-ts">Daily assessments</p></div><div class="ap-tile q12"><p class="ap-tt">Cobalt</p><p class="ap-ts">Charts and history</p></div><div class="ap-tile q13"><p class="ap-tt">Nickel</p><p class="ap-ts ap-ts--w q14">Market commentary</p></div><div class="ap-tile q15"><p class="ap-tt">Graphite</p><p class="ap-ts">Price alerts</p></div><p class="ap-t ap-eb q16">News and analysis</p><p class="ap-t ap-h2 q17">The story behind the price.</p><p class="ap-t ap-p q18">Articles, videos and data from Benchmark analysts, in one feed.</p><div class="ap-shot ap-shot--1 q20"><picture><source type="image/avif" srcset="assets/img/bmi/app-feature-news-340.avif 340w, assets/img/bmi/app-feature-news-680.avif 680w" sizes="(min-width:1080px) 340px, (min-width:640px) 340px, 231px"><source type="image/webp" srcset="assets/img/bmi/app-feature-news-340.webp 340w, assets/img/bmi/app-feature-news-680.webp 680w" sizes="(min-width:1080px) 340px, (min-width:640px) 340px, 231px"><img class="ap-img q19" src="assets/img/bmi/app-feature-news-680.webp" width="680" height="1307" alt="The News screen of the Benchmark app." loading="lazy" decoding="async"></picture></div><p class="ap-t ap-eb q21">Events</p><p class="ap-t ap-h2 q22">Every conference, in one place.</p><p class="ap-t ap-p q23">Agendas, speakers and locations for Benchmark events around the world.</p><div class="ap-shot ap-shot--2 q25"><picture><source type="image/avif" srcset="assets/img/bmi/app-feature-events-385.avif 385w, assets/img/bmi/app-feature-events-770.avif 770w" sizes="(min-width:1080px) 382px, (min-width:640px) 382px, 259px"><source type="image/webp" srcset="assets/img/bmi/app-feature-events-385.webp 385w, assets/img/bmi/app-feature-events-770.webp 770w" sizes="(min-width:1080px) 382px, (min-width:640px) 382px, 259px"><img class="ap-img q24" src="assets/img/bmi/app-feature-events-770.webp" width="770" height="1479" alt="The Events screen of the Benchmark app." loading="lazy" decoding="async"></picture></div><p class="ap-t ap-eb q26">Alerts</p><p class="ap-t ap-h2 q27">Only the markets you follow.</p><p class="ap-t ap-p q28">Choose your minerals. Get a push the moment a new price is out.</p><div class="ap-shot ap-shot--1 q29"><span class="ap-menu"><picture><source type="image/avif" srcset="assets/img/bmi/app-feature-menu-386.avif 386w" sizes="(min-width:1080px) 343px, (min-width:640px) 343px, 232px"><source type="image/webp" srcset="assets/img/bmi/app-feature-menu-386.webp 386w" sizes="(min-width:1080px) 343px, (min-width:640px) 343px, 232px"><img src="assets/img/bmi/app-feature-menu-386.webp" width="386" height="742" alt="The Alerts and menu screen of the Benchmark app." loading="lazy" decoding="async"></picture></span></div><h3 class="ap-t ap-h3 ap-c q30">Benchmark, wherever you are.</h3><picture><source type="image/avif" srcset="assets/img/bmi/app-badge-appstore-320.avif 320w" sizes="(min-width:1080px) 80px, (min-width:640px) 75px, 58px"><source type="image/webp" srcset="assets/img/bmi/app-badge-appstore-320.webp 320w" sizes="(min-width:1080px) 80px, (min-width:640px) 75px, 58px"><img class="ap-badge q31" src="assets/img/bmi/app-badge-appstore-320.webp" width="320" height="94" alt="Download on the App Store" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/img/bmi/app-badge-googleplay-crop-360.avif 360w" sizes="(min-width:1080px) 84px, (min-width:640px) 79px, 61px"><source type="image/webp" srcset="assets/img/bmi/app-badge-googleplay-crop-360.webp 360w" sizes="(min-width:1080px) 84px, (min-width:640px) 79px, 61px"><img class="ap-badge q32" src="assets/img/bmi/app-badge-googleplay-crop-360.webp" width="360" height="120" alt="Get it on Google Play" loading="lazy" decoding="async"></picture></div></div>
+            <span class="ap__frame" aria-hidden="true"></span>
+            <div class="ap__status" aria-hidden="true"><span>9:41</span><span>5G</span></div>
+            <span class="ap__notch" aria-hidden="true"></span>
+            <div class="ap__sticky"><p class="ap__st1">Benchmark</p><p class="ap__st2">Prices, news and events</p><span class="ap__get">Get</span></div>
           </div>
-        </span>
-      </a>
+          <p class="hint"><img src="assets/img/bmi/scroll-arrow.svg" width="16" height="13" alt="">Scroll inside the phone</p>
+        </div></div>
+      </div>
+      <article class="mcard mcard--app" aria-label="Metric: App, mobile page">
+        <div class="mcard__top"><p class="mcard__name">App, mobile page</p><span class="mcard__tag">Measured</span></div>
+        <div class="mcard__main"><div class="mcard__row"><span class="mcard__num t-metric-l">+24%</span></div>
+          <p class="mcard__label">App installations</p>
+          <p class="mcard__desc t-body">The mobile page of the app was updated. Installations went up afterwards. Other launches ran at the same time.</p></div>
+        <div class="mcard__detail"><div class="spark" role="img" aria-label="Illustrative curve: installations rising after the update"><svg viewBox="0 0 300 150" width="300" height="150" aria-hidden="true" focusable="false"><defs><linearGradient id="spk-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFBA00" stop-opacity=".28"/><stop offset="1" stop-color="#FFBA00" stop-opacity="0"/></linearGradient></defs><path d="M0 149.5 H300" class="spark__base"/><path d="M147 16 V150" class="spark__mk"/><path d="M0 150 L6.12 149.51 L12.25 149 L18.38 148.44 L24.5 147.86 L30.62 147.23 L36.75 146.57 L42.88 145.86 L49 145.11 L55.12 144.3 L61.25 143.45 L67.38 142.54 L73.5 141.57 L79.62 140.54 L85.75 139.45 L91.88 138.28 L98 137.04 L104.12 135.71 L110.25 134.3 L116.38 132.81 L122.5 131.21 L128.62 129.51 L134.75 127.7 L140.88 125.78 L147 123.73 L153.12 121.55 L159.25 119.23 L165.38 116.76 L171.5 114.13 L177.62 111.33 L183.75 108.35 L189.88 105.17 L196 101.79 L202.12 98.2 L208.25 94.37 L214.38 90.3 L220.5 85.96 L226.62 81.34 L232.75 76.43 L238.88 71.2 L245 65.63 L251.12 59.7 L257.25 53.39 L263.38 46.67 L269.5 39.52 L275.62 31.91 L281.75 23.81 L287.88 15.18 L294 6 L294 150 L0 150 Z" fill="url(#spk-g)"/><path d="M0 150 L6.12 149.51 L12.25 149 L18.38 148.44 L24.5 147.86 L30.62 147.23 L36.75 146.57 L42.88 145.86 L49 145.11 L55.12 144.3 L61.25 143.45 L67.38 142.54 L73.5 141.57 L79.62 140.54 L85.75 139.45 L91.88 138.28 L98 137.04 L104.12 135.71 L110.25 134.3 L116.38 132.81 L122.5 131.21 L128.62 129.51 L134.75 127.7 L140.88 125.78 L147 123.73 L153.12 121.55 L159.25 119.23 L165.38 116.76 L171.5 114.13 L177.62 111.33 L183.75 108.35 L189.88 105.17 L196 101.79 L202.12 98.2 L208.25 94.37 L214.38 90.3 L220.5 85.96 L226.62 81.34 L232.75 76.43 L238.88 71.2 L245 65.63 L251.12 59.7 L257.25 53.39 L263.38 46.67 L269.5 39.52 L275.62 31.91 L281.75 23.81 L287.88 15.18 L294 6" class="spark__line"/><circle cx="294" cy="6" r="6" class="spark__dot"/></svg><span class="spark__u">Update</span></div><div class="spark__ax"><span>90 days before</span><span>90 days after</span></div><p class="dcap">Shape is illustrative, not daily data.</p></div>
+        <dl class="mcard__how"><div><dt>Source</dt><dd>App Store Connect and Google Play Console</dd></div><div><dt>Period</dt><dd>90 days before and 90 days after the update</dd></div><div><dt>Method</dt><dd>Store downloads before and after, both stores read together.</dd></div><div><dt>Scope</dt><dd>iOS and Android</dd></div></dl>
+      </article>
     </div>
+  </section>
+  <section class="block cp" id="compass" aria-labelledby="cp-h">
+    <div class="block__inner cp__inner">
+      <header class="cp__head">
+        <p class="cp__label"><span class="cp__decor" aria-hidden="true"></span>Market Compass</p>
+        <h2 class="cp__h2 reveal" id="cp-h">See where you are in the supply chain.</h2>
+        <p class="cp__lead">People landed on one market page and rarely found the next one. I designed a component for the end of each market page. It shows the whole chain, from raw materials to recycling, so you can move sideways without going back to the top menu.</p>
+      </header>
 
-    <!-- Desktop: tab system -->
-    <div class="ds-tabs">
-      <div class="ds-tabbar">
-        <div class="ds-pill">
-          <div class="ds-pill-bg" id="ds-bg" style="width:115px;"></div>
-          <button class="ds-tab on"  data-t="thumbnails"     onclick="setDsTab('thumbnails')">Thumbnails</button>
-          <button class="ds-tab off" data-t="documentations" onclick="setDsTab('documentations')">Documentations</button>
-          <button class="ds-tab off" data-t="statistics"     onclick="setDsTab('statistics')">Statistics</button>
+      <div class="cp__feat">
+        <article class="cp__fcard">
+          <h3 class="cp__ftitle t-h3"><img src="assets/img/bmi/cp-icon-ship.svg" width="28" height="28" alt="" loading="lazy">Ship fast, change fast.</h3>
+          <p class="cp__ftext t-body">In April 2025 the US ordered a probe on critical mineral imports that could bring new tariffs, and priorities moved with the news. Markets were also merged, as demand, hiring and analyst and journalist teams changed. The component had to take new markets and new copy without a redesign.</p>
+        </article>
+        <article class="cp__fcard">
+          <h3 class="cp__ftitle t-h3"><img src="assets/img/bmi/cp-icon-worlds.svg" width="28" height="28" alt="" loading="lazy">Two worlds, one platform.</h3>
+          <p class="cp__ftext t-body">In June 2024 Benchmark acquired Rho Motion, a data provider for EVs, energy storage and charging. Users now needed to see, in simple terms, how a mineral connects to the markets that use it.</p>
+        </article>
+      </div>
+
+      <div class="cp__model">
+        <div class="cp__intro">
+          <h3 class="cp__h3">The model behind it: mine to grid</h3>
+          <p class="cp__text">One mental model for every page: a chain you can read left to right.<br class="br-lg"> The Compass always shows where the current market sits in it.</p>
+        </div>
+        <ol class="chain">
+          <li class="chain__node"><p class="chain__stage">UPSTREAM</p><p class="chain__cat">Raw materials</p><p class="chain__det">Lithium, cobalt, nickel, graphite</p></li>
+          <li class="chain__node chain__node--here"><p class="chain__stage">YOU ARE HERE</p><p class="chain__cat">Active materials</p><p class="chain__det">Cathode, anode</p></li>
+          <li class="chain__node"><p class="chain__stage">MIDSTREAM</p><p class="chain__cat">Battery cells</p><p class="chain__det">Gigafactories, chemistries</p></li>
+          <li class="chain__node"><p class="chain__stage">DOWNSTREAM</p><p class="chain__cat">Demand</p><p class="chain__det">EV and battery, EV charging, BESS</p></li>
+          <li class="chain__node chain__node--loop"><p class="chain__stage">LOOP</p><p class="chain__cat">Recycling</p><p class="chain__det">Black mass, recovered metals</p></li>
+        </ol>
+        <p class="chain__note"><span aria-hidden="true"></span>Recycling feeds raw materials back into the chain<span aria-hidden="true"></span></p>
+      </div>
+
+      <div class="cp__disc">
+        <div class="cp__intro cp__intro--wide">
+          <h3 class="cp__h3">Before drawing anything, I listened.</h3>
+          <p class="cp__lead2">Three inputs shaped the Market Compass: what already exists, how marketing groups its pages, and how analysts connect a mineral to its markets.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <div class="step__who"><h4 class="step__name t-title">Research</h4><p class="step__sub t-small">Desk research</p></div>
+            <div class="step__col"><h5 class="step__label">What I looked at</h5><p class="step__text t-body">How other data products link minerals to their uses, and how they help a reader keep going at the end of a page.</p>
+              <ul class="chips"><li>IEA</li><li>USGS</li><li>Our World in Data</li><li>Benchmark market pages</li></ul></div>
+            <div class="step__col"><h5 class="step__label">What it gave the design</h5><p class="step__text t-body">Most products link minerals to uses. Few show the whole chain and where you are in it. That became the gap to fill.</p></div>
+          </li>
+          <li class="step">
+            <div class="step__who"><h4 class="step__name t-title">Call with marketing</h4><p class="step__sub t-small">Marketing team</p></div>
+            <div class="step__col"><h5 class="step__label">What I wanted to learn</h5><p class="step__text t-body">How pages and campaigns group markets today, and where readers are expected to go next.</p></div>
+            <div class="step__col"><h5 class="step__label">What it gave the design</h5><p class="step__text t-body">A component that takes new markets and new copy without a redesign, because markets are merged and renamed often.</p></div>
+          </li>
+          <li class="step">
+            <div class="step__who"><h4 class="step__name t-title">Call with analysts</h4><p class="step__sub t-small">Market analysts</p></div>
+            <div class="step__col"><h5 class="step__label">What I wanted to learn</h5><p class="step__text t-body">How a mineral connects to the markets that use it, and which links an analyst would draw first.</p></div>
+            <div class="step__col"><h5 class="step__label">What it gave the design</h5><p class="step__text t-body">Every item links to three related items. Copper, for example, links to EV &amp; Battery, EV Charging and BESS.</p></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="cp__tax">
+        <div class="cp__intro cp__intro--wide">
+          <h3 class="cp__h3">One taxonomy, every market linked.</h3>
+          <p class="cp__lead2">24 items sit in 7 groups. Each item links to three related items, in any group. Together they cover the whole chain, from mine to grid.</p>
+        </div>
+        <picture><source type="image/avif" srcset="assets/img/bmi/cp-taxonomy-1080.avif 1080w, assets/img/bmi/cp-taxonomy-2160.avif 2160w" sizes="(min-width:1080px) 1080px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/cp-taxonomy-1080.webp 1080w, assets/img/bmi/cp-taxonomy-2160.webp 2160w" sizes="(min-width:1080px) 1080px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><img class="cp__radial" src="assets/img/bmi/cp-taxonomy-2160.webp" width="2160" height="1640" alt="Radial map of 24 market items in 7 groups. Each item links to three related items." loading="lazy"></picture>
+        <ol class="how">
+          <li class="how__card"><span class="how__num">01</span><h4 class="how__title t-title">How a market is attached</h4><p class="how__text t-body">Each item has three links. Copper links to EV &amp; Battery, EV Charging and BESS. A market never stands alone. It always points to the next pages a reader needs.</p></li>
+          <li class="how__card"><span class="how__num">02</span><h4 class="how__title t-title">How everything completes everything</h4><p class="how__text t-body">Raw materials feed active materials, then cells, then demand. Recycling loops back to lithium, nickel and cobalt. Every page completes another one.</p></li>
+          <li class="how__card"><span class="how__num">03</span><h4 class="how__title t-title">Why this research mattered</h4><p class="how__text t-body">This map became the base of the Market Compass: one item, three links, any group. New markets can join the map without a redesign.</p></li>
+        </ol>
+      </div>
+
+      <div class="cp__shape">
+        <div class="cp__intro cp__intro--wide">
+          <h3 class="cp__h3">How it took shape</h3>
+          <p class="cp__text cp__text--17">Three ideas, sketched fast. Then tested out loud, so I could see what people expected.</p>
+        </div>
+        <ul class="ideas">
+          <li class="idea reveal"><div class="idea__img"><picture><source type="image/avif" srcset="assets/img/bmi/cp-sketch-tabs-345.avif 345w, assets/img/bmi/cp-sketch-tabs-690.avif 690w" sizes="(min-width:1080px) 344px, (min-width:640px) 344px, calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/cp-sketch-tabs-345.webp 345w, assets/img/bmi/cp-sketch-tabs-690.webp 690w" sizes="(min-width:1080px) 344px, (min-width:640px) 344px, calc(100vw - 48px)"><img src="assets/img/bmi/cp-sketch-tabs-690.webp" width="690" height="501" alt="Sketch of idea 1: tabs for the stages and one grid of minerals." loading="lazy"></picture></div><div class="idea__txt"><h4 class="idea__title t-title">Idea 1, tabs</h4><p class="idea__desc t-body">Pick a stage, then a mineral in one grid.</p></div></li>
+          <li class="idea reveal" data-stagger="1"><div class="idea__img"><picture><source type="image/avif" srcset="assets/img/bmi/cp-sketch-tree-345.avif 345w, assets/img/bmi/cp-sketch-tree-690.avif 690w" sizes="(min-width:1080px) 344px, (min-width:640px) 344px, calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/cp-sketch-tree-345.webp 345w, assets/img/bmi/cp-sketch-tree-690.webp 690w" sizes="(min-width:1080px) 344px, (min-width:640px) 344px, calc(100vw - 48px)"><img src="assets/img/bmi/cp-sketch-tree-690.webp" width="690" height="501" alt="Sketch of idea 2: a tree from stage to mineral to markets." loading="lazy"></picture></div><div class="idea__txt"><h4 class="idea__title t-title">Idea 2, tree</h4><p class="idea__desc t-body">A tree that mirrors the supply chain. Stage, then mineral, then the markets that use it.</p></div></li>
+          <li class="idea reveal" data-stagger="2"><div class="idea__img"><picture><source type="image/avif" srcset="assets/img/bmi/cp-sketch-carousel-345.avif 345w, assets/img/bmi/cp-sketch-carousel-690.avif 690w" sizes="(min-width:1080px) 344px, (min-width:640px) 344px, calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/cp-sketch-carousel-345.webp 345w, assets/img/bmi/cp-sketch-carousel-690.webp 690w" sizes="(min-width:1080px) 344px, (min-width:640px) 344px, calc(100vw - 48px)"><img src="assets/img/bmi/cp-sketch-carousel-690.webp" width="690" height="501" alt="Sketch of idea 3: a carousel showing one mineral at a time." loading="lazy"></picture></div><div class="idea__txt"><h4 class="idea__title t-title">Idea 3, carousel</h4><p class="idea__desc t-body">One mineral at a time, with arrows and swipe.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="cp__tests">
+        <h4 class="cp__h4 t-title">Tested out loud</h4>
+        <div class="tests">
+          <div class="tests__col"><h5 class="tests__h">How it ran</h5><p class="tests__t t-body">I showed the three low fidelity sketches to 5 colleagues from product and marketing, one at a time. I asked each person to find a market page and to say out loud what they expected. I tested with colleagues because it was the fastest way to get feedback before building. So these are early signals, not proof.</p></div>
+          <div class="tests__col"><h5 class="tests__h">Same for everyone</h5><p class="tests__t t-body">The same tasks on every layout: find a mineral, then find a related market. So the layouts could be compared fairly.</p></div>
+          <div class="tests__col"><h5 class="tests__h">What I looked for</h5><p class="tests__t t-body">Where people hesitated, what they tried first, and what they said they expected. No scores, only what I saw and heard. These are signals, not a study.</p></div>
         </div>
       </div>
-      <div class="ds-panels">
-        <div class="ds-track" id="ds-track">
-          <div class="ds-panel" id="ds-thumbnails">
-            <img src="./assets/10a9c75c-9ca5-481f-9f33-811ba8115cab.png" alt="Julius DS Thumbnails" />
-          </div>
-          <div class="ds-panel-doc" id="ds-documentations">
-            <img src="./assets/76d6742a-e248-4de6-91a5-9c4f5965e980.png" alt="Julius DS Documentation" />
-            <p>Every component in Julius 2.0 is fully documented, covering anatomy, states, variants, and do and don't usage guidelines. From behaviour specs to accessibility validation, each element is ready for a clean, confident developer handover.</p>
-          </div>
-          <div class="ds-panel" id="ds-statistics">
-            <img src="./assets/ca138da4-67bb-4b37-94ac-861e6b12e1ed.png" alt="Julius DS Statistics" />
-          </div>
+
+      <div class="cp__mid">
+        <h4 class="cp__h4 t-title">Mid fidelity, the two that went further</h4>
+        <ul class="midfi">
+          <li class="idea idea--mid"><picture><source type="image/avif" srcset="assets/img/bmi/cp-mid-carousel-530.avif 530w, assets/img/bmi/cp-mid-carousel-1060.avif 1060w" sizes="(min-width:1080px) 528px, (min-width:640px) 500px, calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/cp-mid-carousel-530.webp 530w, assets/img/bmi/cp-mid-carousel-1060.webp 1060w" sizes="(min-width:1080px) 528px, (min-width:640px) 500px, calc(100vw - 48px)"><img class="idea__shot" src="assets/img/bmi/cp-mid-carousel-1060.webp" width="1060" height="542" alt="Mid fidelity design of the carousel, with one mineral in focus." loading="lazy"></picture><div class="idea__txt"><div class="idea__row"><h5 class="idea__title t-title">Mid fidelity 3, carousel</h5><span class="pill pill--gold">Chosen</span></div><p class="idea__desc t-body">A carousel for long stages. Arrows and swipe, infinite loop, one mineral in focus.</p></div></li>
+          <li class="idea idea--mid"><picture><source type="image/avif" srcset="assets/img/bmi/cp-mid-tree-530.avif 530w, assets/img/bmi/cp-mid-tree-1060.avif 1060w" sizes="(min-width:1080px) 528px, (min-width:640px) 500px, calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/bmi/cp-mid-tree-530.webp 530w, assets/img/bmi/cp-mid-tree-1060.webp 1060w" sizes="(min-width:1080px) 528px, (min-width:640px) 500px, calc(100vw - 48px)"><img class="idea__shot" src="assets/img/bmi/cp-mid-tree-1060.webp" width="1060" height="542" alt="Mid fidelity design of the tree, with the active state in focus and faded neighbours." loading="lazy"></picture><div class="idea__txt"><div class="idea__row"><h5 class="idea__title t-title">Mid fidelity 2, tree</h5><span class="pill pill--gold">Chosen</span></div><p class="idea__desc t-body">Real names. The active state is in focus, and neighbours fade. Users can go deeper into 3 layers of information.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="cp__dec">
+        <h4 class="cp__h4 t-title">What we decided, and why</h4>
+        <ul class="dcards">
+          <li class="dcard reveal"><p class="dcard__k t-label">STOPPED AT LOW FI</p><h5 class="dcard__t t-title">Why idea 1 stops here</h5><p class="dcard__b t-body">Tabs showed the minerals as one long list. There was no room for enough information, and the structure was messy. They hid how the stages connect, so I did not build a mid fidelity.</p></li>
+          <li class="dcard reveal" data-stagger="1"><p class="dcard__k t-label">LOW FI TO MID FI</p><h5 class="dcard__t t-title">Why ideas 2 and 3 went further</h5><p class="dcard__b t-body">Both designs felt good in the tests. So I made them more real, with real names, an active state in focus and faded neighbours.</p></li>
+          <li class="dcard reveal" data-stagger="2"><p class="dcard__k dcard__k--row">DECISION <span class="pill pill--gold">Chosen</span></p><h5 class="dcard__t t-title">A mix of ideas 2 and 3</h5><p class="dcard__b t-body">It matches what people expected when they spoke out loud. An unlimited carousel loop, with 3 layers of information to explore markets much deeper.</p></li>
+        </ul>
+      </div>
+
+      <div class="cp__ai">
+        <h4 class="cp__h4 t-title">Where I used AI</h4>
+        <ul class="dcards dcards--2">
+          <li class="dcard reveal"><h5 class="dcard__t t-title">Mid fidelity, built fast in HTML</h5><p class="dcard__b t-body">I used AI to build the mid fidelity quickly in HTML, with real stage, mineral and market names from the Benchmark website. The first layout looked too generic, so I rebuilt the spacing and the hierarchy myself.</p></li>
+          <li class="dcard reveal" data-stagger="1"><h5 class="dcard__t t-title">One script for every test</h5><p class="dcard__b t-body">I used AI to help write one think-aloud script with the same tasks for every layout. The first draft had leading questions and was too long. I made the questions neutral and kept the most useful ones. I checked everything the AI wrote.</p></li>
+        </ul>
+      </div>
+
+      <div class="cp__table">
+        <h3 class="cp__h3 cp__h3--sm">Decisions and trade-offs</h3>
+        <table class="dt">
+          <thead><tr><th scope="col">PROBLEM</th><th scope="col">DECISION</th><th scope="col"><span aria-hidden="true">✕ </span>REJECTED</th><th scope="col">WHY</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">People could not see the markets next to theirs</th><td>A tree that mirrors the supply chain</td><td>A list of related links</td><td>A list hides the order of the chain</td></tr>
+            <tr><th scope="row">Too many markets for one row</th><td>Tabs per stage, a carousel of minerals</td><td>All markets at once</td><td>Too dense on a laptop screen</td></tr>
+            <tr><th scope="row">Minerals and EV markets now under one roof</th><td>A second level under each mineral: EV and battery, EV charging, BESS</td><td>A separate page for end markets</td><td>The link stays visible in context</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cp__final">
+        <h3 class="cp__h3">The final component</h3>
+        <figure class="pv reveal">
+          <div class="mxf"><div class="mx" data-mx role="group" aria-label="Related Market Explorer, interactive demo">
+            <div class="mx__tabs" role="tablist" aria-label="Market categories"></div>
+            <div class="mx__car" role="group" aria-roledescription="carousel" aria-label="Markets" tabindex="-1">
+              <button class="mx__arrow mx__arrow--prev" type="button" aria-label="Previous market"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.3 5.3a1 1 0 0 1 1.4 1.4L10.4 12l5.3 5.3a1 1 0 0 1-1.4 1.4l-6-6a1 1 0 0 1 0-1.4z" fill="currentColor"/></svg></button>
+              <div class="mx__stage"><div class="mx__track"></div></div>
+              <button class="mx__arrow mx__arrow--next" type="button" aria-label="Next market"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4L13.6 12 8.3 6.7a1 1 0 0 1 0-1.4z" fill="currentColor"/></svg></button>
+            </div>
+            <ul class="mx__rel" aria-label="Related markets"></ul>
+            <svg class="mx__wires" aria-hidden="true" focusable="false"><g class="mx__w1"></g><g class="mx__w2"></g></svg>
+            <p class="mx__live" aria-live="polite"></p>
+            <noscript><picture><source type="image/avif" srcset="assets/img/bmi/cp-preview.avif"><source type="image/webp" srcset="assets/img/bmi/cp-preview.webp"><img src="assets/img/bmi/cp-preview.png" width="1080" height="439" alt="The Market Compass on a market page: a carousel of minerals with the stages above it and three linked markets below."></picture></noscript>
+          </div></div>
+          <figcaption class="pv__cap">Shipped as the Related Market Explorer on Benchmark market pages. Interactive: try the tabs, the arrows and the Related Markets buttons.</figcaption>
+        </figure>
+      </div>
+
+      <article class="mcard mcard--cp" aria-label="Metric: Market Compass">
+        <div class="mc__top"><p class="mcard__name">Market Compass</p><span class="mcard__tag mcard__tag--light">Measured</span></div>
+        <div class="mc__main"><div class="mcard__main"><div class="mcard__row"><span class="mcard__num t-metric-l">+38%</span></div><p class="mcard__label">Time on site</p></div>
+          <p class="mc__desc t-body">Visitors can move between related markets. Time on site went up after launch, which fits the idea of more exploration.</p></div>
+        <div class="mc__detail"><div class="mc__pairs" role="img" aria-label="Time on site: 2.1 minutes before, 2.9 after. Pages per visit: 2.3 before, 2.8 after."><div class="mc__pair"><div class="vcols"><div class="vcol"><b>2.1</b><i style="--h:72px"></i><span>Before</span></div><div class="vcol"><b>2.9</b><i class="g" style="--h:100px"></i><span>After</span></div></div><p class="dcap">Time on site, min</p></div><i class="mc__sep"></i><div class="mc__pair"><div class="vcols"><div class="vcol"><b>2.3</b><i style="--h:82px"></i><span>Before</span></div><div class="vcol"><b>2.8</b><i class="g" style="--h:100px"></i><span>After</span></div></div><p class="dcap">Pages per visit</p></div></div></div>
+        <dl class="mcard__how mc__how"><div><dt>Source</dt><dd>Woopra</dd></div><div><dt>Period</dt><dd>90 days before and 90 days after launch</dd></div><div><dt>Method</dt><dd>Before and after comparison, same pages, same window length.</dd></div><div><dt>Scope</dt><dd>Market pages with the Compass</dd></div></dl>
+      </article>
+    </div>
+  </section>
+  <section class="block oc" id="outcomes" aria-labelledby="oc-h">
+    <div class="block__inner oc__inner">
+      <div class="oc__intro">
+        <h2 class="oc__h2 reveal" id="oc-h">What changed after launch.</h2>
+        <p class="oc__lead">Five signals from the case study. Each one shows where its number comes from. Several changes shipped together, so these are signals, not proof of cause.</p>
+      </div>
+      <div class="oc__cards">
+        <article class="mcard" aria-label="Metric: Julius 2.0">
+        <div class="mcard__top"><p class="mcard__name">Julius 2.0</p><span class="mcard__tag">Team estimate</span></div>
+        <div class="mcard__main">
+          <div class="mcard__row"><span class="mcard__num t-metric-l">−20%</span><span class="mcard__unit">about</span></div>
+          <p class="mcard__label">Delivery time to external developers</p>
+          <p class="mcard__desc t-body">Ready components make handoff faster. Fewer visual fixes during review, noticed by the team.</p>
         </div>
+        <div class="mcard__detail"><dl class="jstat"><div><dt>UI components</dt><dd>47</dd></div><div><dt>Variables</dt><dd>294</dd></div><div><dt>States per component, at most</dt><dd>7</dd></div><div><dt>WCAG level</dt><dd>2.1 AA</dd></div></dl></div>
+        <dl class="mcard__how">
+          <div><dt>Source</dt><dd>Estimate from the team</dd></div><div><dt>Period</dt><dd>90 days after the Julius 2.0 release</dd></div><div><dt>Method</dt><dd>Team estimate, not tracked time.</dd></div><div><dt>Scope</dt><dd>Pages and components handed to external developers</dd></div>
+        </dl>
+      </article>
+        <article class="mcard mcard--mm" aria-label="Metric: Mega menu">
+        <div class="mcard__top"><p class="mcard__name">Mega menu</p><span class="mcard__tag mcard__tag--dark">Measured</span></div>
+        <div class="mcard__main">
+          <div class="mcard__row"><span class="mcard__num t-metric-l">−22%</span></div>
+          <p class="mcard__label">Bounce rate on market pages</p>
+          <p class="mcard__desc t-body">Three menu layouts became one single model. Bounce rate fell on market pages, observed after launch.</p>
+        </div>
+        <div class="mcard__detail"><div class="vcols" role="img" aria-label="Bounce rate before 54%, after 42%"><div class="vcol"><b>54%</b><i style="--h:100px"></i><span>Before</span></div><div class="vcol"><b>42%</b><i class="g" style="--h:78px"></i><span>After</span></div></div><p class="dcap">Bounce rate, market pages. The change is relative.</p></div>
+        <dl class="mcard__how">
+          <div><dt>Source</dt><dd>Woopra</dd></div><div><dt>Period</dt><dd>90 days before and 90 days after launch</dd></div><div><dt>Method</dt><dd>Before and after comparison, market pages only. No control group.</dd></div><div><dt>Scope</dt><dd>Market pages</dd></div>
+        </dl>
+      </article>
+        <article class="mcard mcard--sb" aria-label="Metric: Storyblok">
+        <div class="mcard__top"><p class="mcard__name">Storyblok</p><span class="mcard__tag">Counted</span></div>
+        <div class="mcard__main">
+          <div class="mcard__row"><span class="mcard__num t-metric-l">20</span><span class="mcard__unit">about</span></div>
+          <p class="mcard__label">Reusable block templates</p>
+          <p class="mcard__desc t-body">In the library. Marketing picks the ones each page needs.</p>
+        </div>
+        <div class="mcard__detail"><div class="dcells"><div class="prow"><span class="t">Before: 2 weeks</span><div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="prow"><span class="t">Now: 5 days</span><div class="cells g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div><p class="dcap">One square is one day, from brief to live change.</p></div>
+        <dl class="mcard__how">
+          <div><dt>Source</dt><dd>Storyblok template count</dd></div><div><dt>Period</dt><dd>Over the 6 months</dd></div><div><dt>Method</dt><dd>Templates counted in Storyblok. Days: average from brief to live change.</dd></div><div><dt>Scope</dt><dd>Marketing pages</dd></div>
+        </dl>
+      </article>
+        <article class="mcard mcard--app" aria-label="Metric: App, mobile page">
+        <div class="mcard__top"><p class="mcard__name">App, mobile page</p><span class="mcard__tag">Measured</span></div>
+        <div class="mcard__main"><div class="mcard__row"><span class="mcard__num t-metric-l">+24%</span></div>
+          <p class="mcard__label">App installations</p>
+          <p class="mcard__desc t-body">The mobile page of the app was updated. Installations went up afterwards. Other launches ran at the same time.</p></div>
+        <div class="mcard__detail"><div class="spark" role="img" aria-label="Illustrative curve: installations rising after the update"><svg viewBox="0 0 300 150" width="300" height="150" aria-hidden="true" focusable="false"><defs><linearGradient id="spk-g-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFBA00" stop-opacity=".28"/><stop offset="1" stop-color="#FFBA00" stop-opacity="0"/></linearGradient></defs><path d="M0 149.5 H300" class="spark__base"/><path d="M147 16 V150" class="spark__mk"/><path d="M0 150 L6.12 149.51 L12.25 149 L18.38 148.44 L24.5 147.86 L30.62 147.23 L36.75 146.57 L42.88 145.86 L49 145.11 L55.12 144.3 L61.25 143.45 L67.38 142.54 L73.5 141.57 L79.62 140.54 L85.75 139.45 L91.88 138.28 L98 137.04 L104.12 135.71 L110.25 134.3 L116.38 132.81 L122.5 131.21 L128.62 129.51 L134.75 127.7 L140.88 125.78 L147 123.73 L153.12 121.55 L159.25 119.23 L165.38 116.76 L171.5 114.13 L177.62 111.33 L183.75 108.35 L189.88 105.17 L196 101.79 L202.12 98.2 L208.25 94.37 L214.38 90.3 L220.5 85.96 L226.62 81.34 L232.75 76.43 L238.88 71.2 L245 65.63 L251.12 59.7 L257.25 53.39 L263.38 46.67 L269.5 39.52 L275.62 31.91 L281.75 23.81 L287.88 15.18 L294 6 L294 150 L0 150 Z" fill="url(#spk-g-r)"/><path d="M0 150 L6.12 149.51 L12.25 149 L18.38 148.44 L24.5 147.86 L30.62 147.23 L36.75 146.57 L42.88 145.86 L49 145.11 L55.12 144.3 L61.25 143.45 L67.38 142.54 L73.5 141.57 L79.62 140.54 L85.75 139.45 L91.88 138.28 L98 137.04 L104.12 135.71 L110.25 134.3 L116.38 132.81 L122.5 131.21 L128.62 129.51 L134.75 127.7 L140.88 125.78 L147 123.73 L153.12 121.55 L159.25 119.23 L165.38 116.76 L171.5 114.13 L177.62 111.33 L183.75 108.35 L189.88 105.17 L196 101.79 L202.12 98.2 L208.25 94.37 L214.38 90.3 L220.5 85.96 L226.62 81.34 L232.75 76.43 L238.88 71.2 L245 65.63 L251.12 59.7 L257.25 53.39 L263.38 46.67 L269.5 39.52 L275.62 31.91 L281.75 23.81 L287.88 15.18 L294 6" class="spark__line"/><circle cx="294" cy="6" r="6" class="spark__dot"/></svg><span class="spark__u">Update</span></div><div class="spark__ax"><span>90 days before</span><span>90 days after</span></div><p class="dcap">Shape is illustrative, not daily data.</p></div>
+        <dl class="mcard__how"><div><dt>Source</dt><dd>App Store Connect and Google Play Console</dd></div><div><dt>Period</dt><dd>90 days before and 90 days after the update</dd></div><div><dt>Method</dt><dd>Store downloads before and after, both stores read together.</dd></div><div><dt>Scope</dt><dd>iOS and Android</dd></div></dl>
+      </article>
+        <article class="mcard mcard--cp" aria-label="Metric: Market Compass">
+        <div class="mc__top"><p class="mcard__name">Market Compass</p><span class="mcard__tag mcard__tag--light">Measured</span></div>
+        <div class="mc__main"><div class="mcard__main"><div class="mcard__row"><span class="mcard__num t-metric-l">+38%</span></div><p class="mcard__label">Time on site</p></div>
+          <p class="mc__desc t-body">Visitors can move between related markets. Time on site went up after launch, which fits the idea of more exploration.</p></div>
+        <div class="mc__detail"><div class="mc__pairs" role="img" aria-label="Time on site: 2.1 minutes before, 2.9 after. Pages per visit: 2.3 before, 2.8 after."><div class="mc__pair"><div class="vcols"><div class="vcol"><b>2.1</b><i style="--h:72px"></i><span>Before</span></div><div class="vcol"><b>2.9</b><i class="g" style="--h:100px"></i><span>After</span></div></div><p class="dcap">Time on site, min</p></div><i class="mc__sep"></i><div class="mc__pair"><div class="vcols"><div class="vcol"><b>2.3</b><i style="--h:82px"></i><span>Before</span></div><div class="vcol"><b>2.8</b><i class="g" style="--h:100px"></i><span>After</span></div></div><p class="dcap">Pages per visit</p></div></div></div>
+        <dl class="mcard__how mc__how"><div><dt>Source</dt><dd>Woopra</dd></div><div><dt>Period</dt><dd>90 days before and 90 days after launch</dd></div><div><dt>Method</dt><dd>Before and after comparison, same pages, same window length.</dd></div><div><dt>Scope</dt><dd>Market pages with the Compass</dd></div></dl>
+      </article>
       </div>
     </div>
-
-    <!-- Tablet/Mobile: stacked images -->
-    <div class="ds-stacked">
-      <picture class="full">
-        <source media="(max-width:402px)" srcset="./assets/b1acbb89-bdb4-4e51-b2d1-b37ddb7d21a9.png" />
-        <img src="./assets/07b7f997-11fe-4f3c-933d-04ce04399572.png" alt="Julius DS Thumbnail" style="width:100%;display:block;" />
-      </picture>
-      <div class="ds-doc-wrap">
-        <picture>
-          <source media="(max-width:402px)" srcset="./assets/614aa461-e43d-4f9b-ae0b-059620329b8f.png" />
-          <img src="./assets/b8654f74-0151-4a17-a57a-d421dbd640da.png" alt="Julius DS Documentation" style="width:100%;" />
-        </picture>
-        <p>Every component in Julius 2.0 is fully documented, covering anatomy, states, variants, and do and don't usage guidelines. From behaviour specs to accessibility validation, each element is ready for a clean, confident developer handover.</p>
+  </section>
+  <section class="block more-sec more-sec--bmi" id="more-projects" aria-labelledby="more-h">
+    <div class="block__inner more">
+      <p class="kicker t-label"><span class="kicker__line" aria-hidden="true"></span>MORE</p>
+      <h2 class="case-title reveal" id="more-h">Want to see more?</h2>
+      <p class="more__lead t-body">A few more projects worth exploring. Each one is a different challenge, a different product, but the same attention to craft. From design systems to marketing websites, here is another look at how I work and what I bring to a product.</p>
+      <div class="more__projects">
+<article class="pc pc--yellow" aria-labelledby="more-yellow-t">
+        <div class="pc__body">
+          <div class="pc__text">
+            <p class="pc__label">BMI · <span class="pc__extra">Market intelligence, </span>design system · 2025</p>
+            <h3 class="pc__title" id="more-yellow-t"><a class="pc__link" href="julius.html">How I turned five yellows into one design system</a></h3>
+            <p class="pc__desc"><span class="pc__long">Figma and code now speak the same language: 28,756 links to an old library became zero, and states have one vocabulary.</span><span class="pc__short">28,756 links to an old library became zero, and states have one vocabulary.</span></p>
+            <p class="pc__result"><b>52 decisions</b> written, <b>47</b> new components, <b>one</b> brand yellow instead of five.</p>
+          </div>
+          <div class="pc__actions"><button type="button" class="pc-btn pc-btn--dark" data-video-open><svg class="pc-btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg><span>Just the highlights</span></button><a class="pc-btn pc-btn--light" href="julius.html"><span>Open the full story</span></a></div>
+        </div>
+        <div class="pc__panel pc__panel--jul" role="img" aria-label="Chart: lithium carbonate price over 12 months with an amber colour ramp.">
+          <div class="jp" aria-hidden="true">
+            <div class="jp__head"><p class="jp__title">Lithium carbonate</p><p class="jp__pill">12 months</p></div>
+            <div class="jp__body">
+              <div class="jp__chart"><svg class="panel jp__plot jp__plot--d" aria-hidden="true" focusable="false" overflow="visible" viewBox="0 0 415 190" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#jd-clip0_0_352)"><path d="M10.92 24H404.08" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M10.92 74H404.08" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M10.92 124H404.08" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M10.92 174H404.08" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M10.92 24L44.41 42.4L75.45 37.8L112.58 74.6L143.61 65.4L180.83 106.8L211.87 125.2L242.81 111.4L280.03 148.2L317.26 157.4L354.48 152.8L404.08 166.6V174H10.92V24Z" fill="url(#jd-paint0_linear_0_352)"/><path class="draw" pathLength="1" d="M10.92 24L44.41 42.4L75.45 37.8L112.58 74.6L143.61 65.4L180.83 106.8L211.87 125.2L242.81 111.4L280.03 148.2L317.26 157.4L354.48 152.8L404.08 166.6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1D"/><path d="M415.08 166.6C415.08 172.68 410.15 177.6 404.08 177.6C398 177.6 393.08 172.68 393.08 166.6C393.08 160.53 398 155.6 404.08 155.6C410.15 155.6 415.08 160.53 415.08 166.6Z" stroke="#1D1D1D" stroke-opacity="0.45"/><path d="M404.08 172.1C407.12 172.1 409.58 169.64 409.58 166.6C409.58 163.56 407.12 161.1 404.08 161.1C401.04 161.1 398.58 163.56 398.58 166.6C398.58 169.64 401.04 172.1 404.08 172.1Z" fill="#1D1D1D"/></g><defs><linearGradient id="jd-paint0_linear_0_352" x1="10.92" y1="24" x2="10.92" y2="174" gradientUnits="userSpaceOnUse"><stop stop-color="#1D1D1D" stop-opacity="0.3"/><stop offset="1" stop-color="#FDBD00" stop-opacity="0"/></linearGradient><clipPath id="jd-clip0_0_352"><rect width="415" height="190" fill="white"/></clipPath></defs></svg><svg class="panel jp__plot jp__plot--t" aria-hidden="true" focusable="false" overflow="visible" viewBox="0 0 508.38 211.82" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M13.38 26.76H495" stroke-width="1.11" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M13.38 82.5H495" stroke-width="1.11" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M13.38 138.24H495" stroke-width="1.11" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M13.38 193.99H495" stroke-width="1.11" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M13.38 26.76L54.41 47.27L92.42 42.14L137.91 83.17L175.93 72.91L221.52 119.07L259.54 139.58L297.44 124.2L343.04 165.22L388.64 175.48L434.24 170.35L495 185.74V193.99H13.38V26.76Z" fill="url(#jt-paint0_linear_0_46)"/><path class="draw" pathLength="1" d="M13.38 26.76L54.41 47.27L92.42 42.14L137.91 83.17L175.93 72.91L221.52 119.07L259.54 139.58L297.44 124.2L343.04 165.22L388.64 175.48L434.24 170.35L495 185.74" stroke-width="3.34" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1D"/><path d="M507.26 185.74C507.26 192.51 501.77 198 495 198C488.23 198 482.74 192.51 482.74 185.74C482.74 178.96 488.23 173.47 495 173.47C501.77 173.47 507.26 178.96 507.26 185.74Z" stroke-width="1.11" stroke="#1D1D1D" stroke-opacity="0.45"/><path d="M495 191.87C498.39 191.87 501.13 189.12 501.13 185.74C501.13 182.35 498.39 179.6 495 179.6C491.61 179.6 488.87 182.35 488.87 185.74C488.87 189.12 491.61 191.87 495 191.87Z" fill="#1D1D1D"/></g><defs><linearGradient id="jt-paint0_linear_0_46" x1="13.38" y1="26.76" x2="13.38" y2="193.99" gradientUnits="userSpaceOnUse"><stop stop-color="#1D1D1D" stop-opacity="0.3"/><stop offset="1" stop-color="#FDBD00" stop-opacity="0"/></linearGradient></defs></svg></div>
+              <div class="jp__ramp"><p class="jp__ramp-label">Amber</p><i class="jp__s jp__s1"></i><i class="jp__s jp__s2"></i><i class="jp__s jp__s3"></i><i class="jp__s jp__s4"></i><i class="jp__s jp__s5"></i><i class="jp__s jp__s6"></i><i class="jp__s jp__s7"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc__video" role="region" aria-label="Julius design system, highlights video" hidden
+             data-src-d="assets/video/julius-card-desktop-v6.mp4" data-poster-d="assets/video/julius-card-desktop-v6.jpg"
+             data-src-t="assets/video/julius-card-tablet.mp4" data-poster-t="assets/video/julius-card-tablet.jpg"
+             data-src-m="assets/video/julius-card-mobile.mp4" data-poster-m="assets/video/julius-card-mobile.jpg">
+          <video class="pc__video-el" playsinline preload="none" disablepictureinpicture></video>
+          <button type="button" class="pc__video-toggle" aria-label="Pause video">
+            <span class="pc__video-play" aria-hidden="true"><svg class="pc__video-play-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg></span>
+          </button>
+          <button type="button" class="pc-btn pc-btn--light pc__video-close" aria-label="Close the video"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="pc__video-line" aria-hidden="true"><i></i></div>
+        </div>
+      </article>
+<article class="pc pc--blue" aria-labelledby="more-blue-t">
+        <div class="pc__body">
+          <div class="pc__text">
+            <p class="pc__label">Panaseer · Cybersecurity, SaaS · 2025</p>
+            <h3 class="pc__title" id="more-blue-t"><a class="pc__link" href="remediation.html">How I moved the Monday Excel report into Panaseer</a></h3>
+            <p class="pc__desc"><span class="pc__long">Only designer, 8 weeks. One workflow to give security gaps an owner and a deadline. Weekly reporting went from 2h+ to under 20 minutes per analyst.</span><span class="pc__short">8 weeks, one workflow to give security gaps an owner and a deadline.</span></p>
+            <p class="pc__result"><b>60%</b> of our 30 enterprise customers still used it after 6 months.</p>
+          </div>
+          <div class="pc__actions"><button type="button" class="pc-btn pc-btn--dark" data-video-open><svg class="pc-btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg><span>Just the highlights</span></button><a class="pc-btn pc-btn--light" href="remediation.html"><span>Open the full story</span></a></div>
+        </div>
+        <div class="pc__panel pc__panel--rem" role="img" aria-label="Chart: device missing from ServiceNow rises from 0 to 100 percent between 1 July and 1 August 2025, target reached.">
+          <div class="rp" aria-hidden="true">
+            <div class="rp__head">
+              <div class="rp__metric"><p class="rp__label">Device missing from ServiceNow</p><p class="rp__value">100%</p></div>
+              <p class="rp__pill">Target reached</p>
+            </div>
+            <div class="rp__chart">
+              <svg class="panel rp__plot" aria-hidden="true" focusable="false" overflow="visible" viewBox="0 0 522 202" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#rp-clip0_0_46)"><path d="M12 190H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 145.5H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 101H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 56.5H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 12H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 190C66.73 158.21 107.77 52.26 230.9 28.95C354.03 5.64 354.03 126.43 395.08 122.19C436.12 117.95 477.17 31.07 510 12V190H12Z" fill="url(#rp-paint0_linear_0_46)"/><path class="tl" d="M12 190L13.88 189.33M510 12L508.12 12.67M18.57 187.65L22.32 186.31M27.01 184.64L30.76 183.3M35.45 181.62L39.2 180.28M43.89 178.6L47.64 177.26M52.33 175.59L56.08 174.25M60.77 172.57L64.52 171.23M69.21 169.55L72.96 168.21M77.65 166.53L81.4 165.19M86.09 163.52L89.84 162.18M94.53 160.5L98.28 159.16M102.97 157.48L106.72 156.14M111.41 154.47L115.16 153.13M119.85 151.45L123.6 150.11M128.29 148.43L132.04 147.09M136.73 145.42L140.49 144.07M145.18 142.4L148.93 141.06M153.62 139.38L157.37 138.04M162.06 136.37L165.81 135.02M170.5 133.35L174.25 132.01M178.94 130.33L182.69 128.99M187.38 127.31L191.13 125.97M195.82 124.3L199.57 122.96M204.26 121.28L208.01 119.94M212.7 118.26L216.45 116.92M221.14 115.25L224.89 113.91M229.58 112.23L233.33 110.89M238.02 109.21L241.77 107.87M246.46 106.2L250.22 104.86M254.9 103.18L258.65 101.84M263.35 100.16L267.1 98.82M271.79 97.14L275.54 95.8M280.23 94.13L283.98 92.79M288.67 91.11L292.42 89.77M297.11 88.09L300.86 86.75M305.55 85.08L309.3 83.74M313.99 82.06L317.74 80.72M322.43 79.04L326.18 77.7M330.87 76.03L334.62 74.69M339.31 73.01L343.06 71.67M347.75 69.99L351.5 68.65M356.19 66.98L359.94 65.63M364.63 63.96L368.38 62.62M373.07 60.94L376.82 59.6M381.51 57.92L385.27 56.58M389.95 54.91L393.71 53.57M398.4 51.89L402.15 50.55M406.84 48.87L410.59 47.53M415.28 45.86L419.03 44.52M423.72 42.84L427.47 41.5M432.16 39.82L435.91 38.48M440.6 36.81L444.35 35.47M449.04 33.79L452.79 32.45M457.48 30.77L461.23 29.43M465.92 27.76L469.67 26.41M474.36 24.74L478.11 23.4M482.8 21.72L486.55 20.38M491.24 18.7L494.99 17.36M499.68 15.69L503.44 14.35" stroke-width="1.5" stroke="#080E3C" stroke-opacity="0.55"/><path class="draw" pathLength="1" d="M12 190C66.73 158.21 107.77 52.26 230.9 28.95C354.03 5.64 354.03 126.43 395.08 122.19C436.12 117.95 477.17 31.07 510 12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#080E3C"/><path d="M522 12C522 18.63 516.63 24 510 24C503.37 24 498 18.63 498 12C498 5.37 503.37 0 510 0C516.63 0 522 5.37 522 12Z" stroke="#080E3C" stroke-opacity="0.4"/><path d="M510 18C513.31 18 516 15.31 516 12C516 8.69 513.31 6 510 6C506.69 6 504 8.69 504 12C504 15.31 506.69 18 510 18Z" fill="#080E3C"/></g><defs><linearGradient id="rp-paint0_linear_0_46" x1="12" y1="12" x2="12" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#080E3C" stop-opacity="0.28"/><stop offset="1" stop-color="#080E3C" stop-opacity="0"/></linearGradient><clipPath id="rp-clip0_0_46"><rect width="522" height="202" fill="white"/></clipPath></defs></svg>
+              <span class="rp__y rp__y1">100%</span><span class="rp__y rp__y2">75%</span><span class="rp__y rp__y3">50%</span><span class="rp__y rp__y4">25%</span><span class="rp__y rp__y5">0%</span>
+              <span class="rp__x rp__x1">1 Jul</span><span class="rp__x rp__x2">1 Aug 2025</span>
+            </div>
+          </div>
+        </div>
+        <div class="pc__video" role="region" aria-label="Remediation Objectives, highlights video" hidden
+             data-src-d="assets/video/remediation-card-desktop.mp4" data-poster-d="assets/video/remediation-card-desktop.jpg"
+             data-src-t="assets/video/remediation-card-tablet.mp4" data-poster-t="assets/video/remediation-card-tablet.jpg"
+             data-src-m="assets/video/remediation-card-mobile.mp4" data-poster-m="assets/video/remediation-card-mobile.jpg">
+          <video class="pc__video-el" playsinline preload="none" disablepictureinpicture></video>
+          <button type="button" class="pc__video-toggle" aria-label="Pause video">
+            <span class="pc__video-play" aria-hidden="true"><svg class="pc__video-play-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg></span>
+          </button>
+          <button type="button" class="pc-btn pc-btn--light pc__video-close" aria-label="Close the video"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="pc__video-line" aria-hidden="true"><i></i></div>
+        </div>
+      </article>
       </div>
-      <picture class="full">
-        <source media="(max-width:402px)" srcset="./assets/59c43619-e7a9-4cd8-9b20-16290967efc2.png" />
-        <img src="./assets/18677343-e295-4173-9036-d7886cfdec3c.png" alt="Julius DS Statistics" style="width:100%;display:block;" />
-      </picture>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- ========== HERO 6 ========== -->
-<section class="hero6">
-  <div class="inner">
-    <div class="stop">
-      <div class="slabel"><span>THE MARKET COMPASS</span></div>
-      <h2 class="sheading" style="color:#fff;">Market Compass<br>Contextual Navigation at Scale</h2>
-      <p class="sbody">Deep B2B platforms suffer from discovery friction. Users land on one market page and rarely find their way to adjacent opportunities. I designed the Market Compass as a persistent end-of-page component that mirrors the global architecture, letting users orient themselves within the full supply chain, from Energy &amp; Grid to Battery Recycling, without returning to the top nav.</p>
-      <p class="sbody">The tree structure creates spatial awareness, while the active state and tooltip cards reduce cognitive load and encourage cross-market exploration.</p>
+<footer class="site-footer" id="contact">
+  <h2 class="site-footer__title reveal">Let’s build something great.</h2>
+  <p class="site-footer__sub">Open to full-time roles in B2B, B2C, B2B2C and anywhere in between.</p>
+  <p class="site-footer__mail"><a href="mailto:clement.blindron@gmail.com">write to me at clement.blindron@gmail.com</a></p>
+  <div class="site-footer__bar">
+    <div class="site-footer__legal">
+      <p>© 2026 Clément Blindron. Designed and built in Barcelona.</p>
     </div>
-    <div class="h6-gif">
-      <picture>
-        <source media="(max-width:402px)" srcset="./assets/77a7a9f3-88d0-43b9-8573-c86f7226c9e6.gif" />
-        <source media="(max-width:768px)" srcset="./assets/b766bd04-c387-4930-b028-dd319dc38116.gif" />
-        <img src="./assets/1575ecbc-ba9d-4efa-9de6-cc967e12c5c9.gif" alt="Market Compass interactive demo" />
-      </picture>
-    </div>
-  </div>
-</section>
-
-<!-- ========== HERO 7 ========== -->
-<section class="hero7">
-  <div class="inner">
-  <div class="stop">
-    <div class="slabel"><span>OUTCOMES</span></div>
-    <h2 class="sheading">Where Design Met Business</h2>
-    <p class="sbody">Shipped to strong reception from both internal stakeholders and customers. Key metrics tracked across the first 90 days post-launch.</p>
-  </div>
-  <div class="h7-cards">
-    <div class="result-card">
-      <p class="res-stat">+38%</p>
-      <p class="res-label">Time on Site</p>
-      <p class="res-desc">Market Compass and structured content hierarchy drove deeper engagement across market pages</p>
-    </div>
-    <div class="result-card">
-      <p class="res-stat">-22%</p>
-      <p class="res-label">Bounce rate</p>
-      <p class="res-desc">Intuitive market architecture reduced dead-end exits and encouraged onward navigation</p>
-    </div>
-    <div class="result-card">
-      <p class="res-stat">+60%</p>
-      <p class="res-label">App download</p>
-      <p class="res-desc">Designed app landing page drove iOS adoption in the first 90 days post-launch</p>
-    </div>
-    <div class="result-card">
-      <p class="res-stat">+50%</p>
-      <p class="res-label">Dev time saved</p>
-      <p class="res-desc">Julius eliminated rework and streamlined handoff with the external dev team</p>
-    </div>
-  </div>
-  </div><!-- /.inner -->
-</section>
-
-<!-- ========== HERO 8 — WANT TO SEE MORE ========== -->
-<section class="hero8" aria-labelledby="more-heading-bmi">
-  <div class="hero8__content">
-    <div class="slabel"><span>More</span></div>
-    <h2 id="more-heading-bmi" class="hero8__heading">Want to see more?</h2>
-    <p class="hero8__body">A few more projects worth exploring. Each one is a different challenge, a different product, but the same attention to craft. From design systems to product redesigns, here is another look at how I work and what I bring to a product.</p>
-    <div class="hero8__cards">
-
-      <!-- Card 1: Remediation Objectives -->
-      <a href="remediation.html" class="project-card" aria-label="View Remediation Objectives case study">
-        <div class="project-card__thumb project-card__thumb--zoom-rem">
-          <img src="./assets/ecb0f354-bf47-48ac-97ae-45356b72cb75.png"
-               alt="Panaseer — Remediation Objectives" loading="lazy" />
-        </div>
-        <div class="project-card__body">
-          <p class="project-card__tag">Cybersecurity · SaaS · 2024</p>
-          <p class="project-card__company">Panaseer</p>
-          <h3 class="project-card__title">Remediation Objectives</h3>
-          <p class="project-card__desc">Designing a workflow that turns thousands of security control gaps into a clear, prioritised remediation plan.</p>
-          <div class="project-card__cta">
-            <span class="btn-see-case">See case</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Card 2: Panaseer Design System -->
-      <a href="#" class="project-card" aria-label="Panaseer Design System — coming soon">
-        <div class="project-card__thumb">
-          <img src="./assets/e00bfd32-7eeb-4ce4-8d43-77586cd1f1fb.png"
-               alt="Panaseer Design System" loading="lazy" />
-        </div>
-        <div class="project-card__body">
-          <p class="project-card__tag">Cybersecurity · SaaS · 2023–25</p>
-          <p class="project-card__company">Panaseer</p>
-          <h3 class="project-card__title">Panaseer Design System</h3>
-          <p class="project-card__desc">Rebuilt and documented the end-to-end design system with WCAG 2.1 AA baked in as the single source of truth.</p>
-          <div class="project-card__cta">
-            <span class="btn-see-case">See case</span>
-          </div>
-        </div>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ========== FOOTER ========== -->
-<footer class="site-footer">
-  <div class="inner">
-    <div class="logo">
-      clem
-      <img class="logo-dot" src="./assets/bb812529-b02b-4815-a7a5-4ec8e4bef838.svg" alt="" />
-    </div>
-    <p class="footer-copy">© 2026 Clément Blindron · Designed and built in Barcelona</p>
-    <a href="https://www.linkedin.com/in/clement-blindron/" class="footer-li" target="_blank" rel="noopener">LinkedIn</a>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="https://www.linkedin.com/in/clement-blindron/" rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
   </div>
 </footer>
 
-<script>
-  /* ===== HERO 3: Before/After toggle ===== */
-  function setH3(state) {
-    var track = document.getElementById('h3-track');
-    var bg    = document.getElementById('h3-bg');
-    var btnB  = document.getElementById('h3-before');
-    var btnA  = document.getElementById('h3-after');
-    if (state === 'after') {
-      track.classList.add('after');
-      bg.classList.add('right');
-      btnB.classList.replace('on','off');
-      btnA.classList.replace('off','on');
-    } else {
-      track.classList.remove('after');
-      bg.classList.remove('right');
-      btnB.classList.replace('off','on');
-      btnA.classList.replace('on','off');
-    }
-    // Responsive: update translate distance
-    var w = window.innerWidth;
-    if (w <= 402) {
-      track.style.setProperty('--slide', 'calc(-364px - 24px)');
-    } else if (w <= 768) {
-      track.style.setProperty('--slide', 'calc(-688px - 24px)');
-    }
-  }
-
-  /* ===== HERO 5: DS carousel ===== */
-  // Track layout: T(0–780) gap(48) D(828–1608) gap(48) S(1656–2436) — all within 1080px inner div.
-  // overflow:visible on .ds-panels lets neighbors bleed beyond the container.
-  // Carousel: each panel (780px) sits flush-left, next panel peeks 252px on the right
-  // thumbnails   → translateX(0)     : T at x=0, Documentation peeks from x=828
-  // documentations → translateX(-828): D at x=0, Statistics peeks from x=828
-  // statistics   → translateX(-1656) : S at x=0, no next panel
-  var dsTabWidths  = { thumbnails: 115, documentations: 148, statistics: 97 };
-  var dsTabOffsets = { thumbnails: 0,   documentations: 115, statistics: 263 };
-  var dsTrackPos   = { thumbnails: 0,   documentations: -828, statistics: -1656 };
-
-  function setDsTab(tab) {
-    var bg   = document.getElementById('ds-bg');
-    var tabs = document.querySelectorAll('.ds-tab');
-    bg.style.width     = dsTabWidths[tab] + 'px';
-    bg.style.transform = 'translateX(' + dsTabOffsets[tab] + 'px)';
-    tabs.forEach(function(t) {
-      if (t.dataset.t === tab) { t.classList.replace('off','on'); }
-      else                     { t.classList.replace('on','off'); }
-    });
-    document.getElementById('ds-track').style.transform = 'translateX(' + dsTrackPos[tab] + 'px)';
-  }
-
-  // Init
-  document.getElementById('ds-bg').style.width     = '115px';
-  document.getElementById('ds-bg').style.transform = 'translateX(0)';
-  document.getElementById('ds-track').style.transform = 'translateX(0)';
-</script>
-
+<script src="js/menu.js" defer></script>
+<script src="js/pc-cards.js" defer></script>
+<script src="js/reveal.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/preload.js" defer></script>
+<script src="js/dots-grid.js" defer></script>
+<script src="js/bmi.js" defer></script>
+<script src="js/explorer.js" defer></script>
 </body>
 </html>

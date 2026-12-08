@@ -1,555 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clément Blindron · Product Designer</title>
-  <meta name="description" content="Digital Product Designer with 5 years of experience in B2B/B2C products. Based in Barcelona, available for work." />
-  <meta name="author" content="Clément Blindron" />
-  <!-- OG -->
-  <meta property="og:title" content="Clément Blindron · Product Designer" />
-  <meta property="og:description" content="Digital Product Designer with roots in Cognitive Sciences, Marketing and Business Innovation." />
-  <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="style.css" />
-  <style>
-    /* ── PAGE-SPECIFIC: HOMEPAGE ──────────────────────────── */
-
-    /* ── HERO 1 ─────────────────────────────────────────── */
-    .hero-1 {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 96px var(--pad-h) 56px;
-    }
-    .hero-1-content {
-      display: flex;
-      align-items: center;
-      gap: 142px;
-      width: 100%;
-      max-width: var(--max-w);
-    }
-    .hero-1-text {
-      display: flex;
-      flex-direction: column;
-      gap: 48px;
-      max-width: 498px;
-      min-width: 498px;
-      flex-shrink: 0;
-    }
-    .hero-name-block {
-      display: flex;
-      flex-direction: column;
-      gap: 17px;
-    }
-    .hero-hi {
-      font-size: 84px;
-      font-weight: 800;
-      letter-spacing: -3.4px;
-      line-height: 0.92;
-      color: var(--text-primary);
-    }
-    .hero-name-row {
-      display: flex;
-      align-items: center;
-      gap: 8px; /* Figma: gap-[8px] at desktop + 1280px (nodes 334:1653, 55:575) */
-    }
-    .hero-name {
-      font-size: 110px;
-      font-weight: 800;
-      letter-spacing: -5px;
-      line-height: 0.86;
-      color: var(--text-primary);
-    }
-    .hero-body {
-      display: flex;
-      flex-direction: column;
-      gap: 17px;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.78;
-      color: var(--text-secondary);
-    }
-
-    /* ── HERO 2: CASE STUDIES ──────────────────────────────── */
-    .hero-2 {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: var(--pad-v) var(--pad-h);
-      min-height: 694px;
-    }
-    .hero-2-content {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      width: 100%;
-      max-width: var(--max-w);
-    }
-    .section-title-large {
-      font-size: 52px;
-      font-weight: 700;
-      letter-spacing: -1.56px;
-      line-height: 1.05;
-      color: var(--text-primary);
-    }
-    .case-studies-cards {
-      display: flex;
-      gap: 48px;
-      align-items: flex-start;
-      flex-wrap: nowrap;     /* 3 cards on one row at desktop */
-      margin-top: 8px;
-      /* Bleed the 1176px card row (3×360 + 2×48) symmetrically
-         beyond the 1080px text max-width — matches Figma layout */
-      margin-left: -48px;
-      margin-right: -48px;
-    }
-
-    /* ── HERO 3: EXPERTISE ─────────────────────────────────── */
-    .hero-3 {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      padding: var(--pad-v) var(--pad-h);
-      min-height: 457px;
-    }
-    .hero-3-content {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 48px;
-      flex-wrap: wrap;
-      width: 100%;
-      max-width: var(--max-w);
-    }
-    .expertise-left {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-      max-width: 600px;
-      min-width: 360px;
-      flex: 1 0 0;
-    }
-    .expertise-title-block {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .expertise-heading {
-      font-size: 52px;
-      font-weight: 700;
-      letter-spacing: -1.56px;
-      line-height: 1.05;
-      color: var(--text-primary);
-    }
-    .chips-cluster {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 11px 16px;
-    }
-
-    /* ── HERO 4: CTA ───────────────────────────────────────── */
-    .hero-4 {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: var(--pad-v) var(--pad-h);
-      min-height: 291px;
-      background: var(--bg);
-    }
-    .hero-4-content {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      max-width: 1081px;
-      width: 100%;
-    }
-    .hero-cta-heading {
-      font-size: 38px;
-      font-weight: 700;
-      letter-spacing: -0.95px;
-      color: var(--text-primary);
-    }
-    .hero-cta-sub {
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--text-muted);
-    }
-    .hero-cta-email {
-      font-size: 44px;
-      font-weight: 700;
-      letter-spacing: -1.76px;
-      color: var(--text-primary);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      transition: opacity 0.2s;
-    }
-    .hero-cta-email:hover { opacity: 0.65; }
-
-    /* ── 768px — case study cards: horizontal scroll carousel ─ */
-    /* Figma: 3 cards × 360px + 2 gaps × 48px = 1176px total   */
-    /* Bleed-scroll: cards overflow section padding on both ends */
-    @media (max-width: 768px) {
-      .hero-2 { overflow-x: hidden; }
-      .case-studies-cards {
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        width: auto !important;
-        margin-left:  calc(-1 * var(--pad-h)) !important;
-        margin-right: calc(-1 * var(--pad-h)) !important;
-        padding: 0 var(--pad-h) 8px !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        gap: 48px !important;
-      }
-      .case-studies-cards::-webkit-scrollbar { display: none; }
-      .project-card {
-        flex: 0 0 360px !important;
-        width: 360px !important;
-        min-width: unset !important;
-        max-width: unset !important;
-      }
-    }
-
-    /* ── ≤600px — reset cards back to stacked column (mobile) ─ */
-    @media (max-width: 600px) {
-      .hero-2 { overflow-x: visible; }
-      .case-studies-cards {
-        flex-direction: column !important;
-        flex-wrap: wrap !important;
-        overflow-x: visible !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        padding: 0 !important;
-        gap: 48px !important; /* Figma node 145:4066 */
-      }
-      .project-card {
-        flex: none !important;
-        width: 100% !important;
-        min-width: unset !important;
-        max-width: 100% !important;
-      }
-    }
-
-    /* ── Tablet overrides ──────────────────────────────────── */
-    @media (max-width: 1024px) {
-      .hero-1 { padding: 64px var(--pad-h) 48px; }
-      .hero-1-content { flex-direction: column; gap: 40px; }
-      .hero-1-text { max-width: 100%; min-width: unset; flex-shrink: 1; }
-      .hero-hi  { font-size: 64px; }
-      .hero-name { font-size: 80px; }
-      /* max-width 440px — not screen-wide (Figma 768px spec) */
-      .glance-card { width: 100%; max-width: 440px; min-width: 360px; }
-      .hero-2, .hero-3, .hero-4 { min-height: unset; }
-      .hero-3-content { flex-direction: column; align-items: flex-start; }
-      .expertise-left { max-width: 100%; }
-      /* max-width 440px — not screen-wide (Figma 768px spec) */
-      .skills-card { width: 100%; max-width: 440px; min-width: 360px; }
-      .expertise-heading { font-size: 38px; }
-      .section-title-large { font-size: 38px; }
-      /* CTA section — matches Figma tablet node (280-6078) */
-      .hero-cta-heading { font-size: 28px; }
-      .hero-cta-email   { font-size: 28px; letter-spacing: -1.12px; }
-    }
-
-    @media (max-width: 600px) {
-      .hero-1 { padding: 48px 24px 40px; }
-      .hero-2, .hero-3, .hero-4 { padding-left: 24px; padding-right: 24px; }
-      .hero-hi  { font-size: 48px; letter-spacing: -2px; }
-      .hero-name { font-size: 64px; letter-spacing: -3px; }
-      .hero-cta-email { font-size: 24px; letter-spacing: -1.76px; }
-      .hero-cta-heading { font-size: 24px; }
-      .section-title-large { font-size: 32px; }
-      .expertise-heading { font-size: 32px; }
-    }
-
-    /* ── Phone (≤ 402px) — CTA heading matches email at 24px ─ */
-    /* Figma node 145:4137 */
-    @media (max-width: 402px) {
-      .hero-cta-heading { font-size: 24px; letter-spacing: -0.95px; }
-      .hero-cta-email   { font-size: 24px; letter-spacing: -1.76px; }
-    }
-
-    /* ── Hero name — full vs short (Figma: "Clem" at ≤768px) ── */
-    .hero-name-short { display: none; }
-    @media (max-width: 768px) {
-      .hero-name-long  { display: none; }
-      .hero-name-short { display: inline; }
-      /* Tighter gap at tablet/mobile — Figma nodes 145:4027, 280:5970: gap-[16px] */
-      .hero-name-row { gap: 16px; }
-      /* pt-16px wrapper baked into base padding-top:40px — no tablet override needed */
-    }
-
-    /* ── Hero Online indicator — image-based component ──────── */
-    /* Figma: big variant — p-24px Online + pt-16px wrapper, inner image 36px */
-    /* Nodes 334:1653 (desktop), 55:575 (1280), 145:4027 (tablet), 280:5970 (mobile) */
-    @keyframes hero-online-pulse {
-      0%, 100% { opacity: 1;    transform: scale(1); }
-      50%       { opacity: 0.85; transform: scale(1.04); }
-    }
-    .hero-online {
-      padding: 24px;
-      padding-top: 40px; /* 24px Online + 16px wrapper = 40px */
-      display: flex;
-      align-items: flex-start;
-      flex-shrink: 0;
-      animation: hero-online-pulse 2.5s ease-in-out infinite;
-    }
-    .hero-online__inner {
-      position: relative;
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-    }
-    .hero-online__inner img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      max-width: none;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clément Blindron | Senior Product Designer, B2B data SaaS</title>
+<meta name="description" content="Clément Blindron is a Senior Product Designer in Barcelona, specialising in data-dense B2B platforms and design systems.">
+<link rel="canonical" href="https://designbyclem.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clément Blindron">
+<meta property="og:title" content="Clément Blindron | Senior Product Designer, B2B data SaaS">
+<meta property="og:description" content="Clément Blindron is a Senior Product Designer in Barcelona, specialising in data-dense B2B platforms and design systems.">
+<meta property="og:url" content="https://designbyclem.com/">
+<meta property="og:image" content="https://designbyclem.com/assets/img/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Data-dense B2B platforms and design systems, by Clément Blindron">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Clément Blindron | Senior Product Designer, B2B data SaaS">
+<meta name="twitter:description" content="Clément Blindron is a Senior Product Designer in Barcelona, specialising in data-dense B2B platforms and design systems.">
+<meta name="twitter:image" content="https://designbyclem.com/assets/img/og/index.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Clément Blindron","jobTitle":"Senior Product Designer","url":"https://designbyclem.com/","address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/clement-blindron/"]}</script>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#E3E3FF">
+<script>(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){d.classList.add('js');setTimeout(function(){if(!window.__reveal)d.classList.remove('js')},3000)}})(document.documentElement)</script>
+<link rel="preload" href="assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/work.css">
+<link rel="stylesheet" href="css/motion.css">
 </head>
-<body>
-  <div class="page-wrapper">
+<body class="page-home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="logo" href="index.html" aria-label="clem, Clément Blindron home">clem<span class="logo__dot" aria-hidden="true"></span></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span class="menu-button__line"></span><span class="menu-button__line"></span>
+    </button>
+  </div>
+  <div class="site-header__drawer" id="site-menu">
+    <nav class="nav" aria-label="Main">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#work">Work</a></li>
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#process">Experience</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-    <!-- ═══════════════════════════════════════════════════ HEADER -->
-    <header class="site-header">
-      <div class="header-inner">
-        <a href="index.html" class="logo">
-          clem
-          <img class="logo-dot" src="./assets/bb812529-b02b-4815-a7a5-4ec8e4bef838.svg" alt="" aria-hidden="true" />
-        </a>
-        <a href="mailto:clement.blindron@gmail.com" class="btn-cta">
-          Let's talk
-          <img class="arrow-icon" src="./assets/349dc878-f32c-4fcf-86f8-975a71416065.svg" alt="" aria-hidden="true" />
-        </a>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 class="hero__title" id="hero-title">
+      <span class="hero__line"><span class="hero__nowrap">Hello!</span><picture><source type="image/avif" srcset="assets/img/home/avatar-194.avif 194w" sizes="(min-width:1080px) 96px, (min-width:640px) 72px, 58px"><source type="image/webp" srcset="assets/img/home/avatar-194.webp 194w" sizes="(min-width:1080px) 96px, (min-width:640px) 72px, 58px"><img class="hero__avatar" src="assets/img/home/avatar-194.webp" width="194" height="192" alt=""></picture><span class="hero__nowrap">I’m Clément,</span></span>
+      <span class="hero__line">a senior product designer.</span>
+    </h1>
+    <p class="hero__lead">With roots in Cognitive Sciences, Statistics, Marketing and Business Innovation.</p>
+    <span class="sticker sticker--a" aria-hidden="true">UX Research</span>
+    <span class="sticker sticker--b sticker--hide-mobile" aria-hidden="true">Design Systems</span>
+    <span class="sticker sticker--c" aria-hidden="true">Product Design</span>
+    <span class="sticker sticker--d sticker--hide-mobile" aria-hidden="true">Cross-functional Facilitation</span>
+    <span class="sticker sticker--e" aria-hidden="true">UI Design</span>
+    <span class="sticker sticker--f sticker--hide-mobile" aria-hidden="true">UX Design</span>
+    <span class="sticker sticker--g" aria-hidden="true">B2B Data SaaS</span>
+    <span class="sticker sticker--h sticker--desktop" aria-hidden="true">Dev Collaboration</span>
+    <span class="sticker sticker--i sticker--desktop" aria-hidden="true">Interaction Design</span>
+    <span class="sticker sticker--j sticker--desktop" aria-hidden="true">Discovery workshops</span>
+    <span class="sticker sticker--k sticker--desktop" aria-hidden="true">UX Design</span>
+    <span class="sticker sticker--l sticker--desktop" aria-hidden="true">Data Visualisation</span>
+    <span class="sticker sticker--m sticker--desktop" aria-hidden="true">Responsive Design</span>
+    <span class="sticker sticker--n sticker--desktop" aria-hidden="true">Workshop Facilitation</span>
+    <span class="sticker sticker--o sticker--desktop" aria-hidden="true">Product Thinking</span>
+    <span class="sticker sticker--p" aria-hidden="true">AI Product Design</span>
+    <span class="sticker sticker--q" aria-hidden="true">Conversational UI</span>
+    <span class="sticker sticker--r sticker--hide-mobile" aria-hidden="true">AI-assisted Design</span>
+    <span class="sticker sticker--s sticker--desktop" aria-hidden="true">AI Feature Discovery</span>
+    <span class="sticker sticker--t sticker--desktop" aria-hidden="true">AI Research Synthesis</span>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="work__head container reveal">
+      <div class="section-head">
+        <h2 class="section-head__title" id="work-title">Selected work</h2>
+        <p class="section-head__lead">Five years designing B2B data products, from cybersecurity analytics to market intelligence.</p>
       </div>
-    </header>
-
-    <!-- ═══════════════════════════════════════════════ HERO 1 -->
-    <section class="hero-1" aria-label="Introduction">
-      <div class="hero-1-content">
-
-        <!-- Left: Name + bio -->
-        <div class="hero-1-text">
-          <div class="hero-name-block">
-            <div class="available-dot">
-              <span class="available-dot__circle" aria-hidden="true"></span>
-              <span class="available-dot__text">Available for work</span>
-            </div>
-            <p class="hero-hi">Hi, I'm</p>
-            <div class="hero-name-row">
-              <h1 class="hero-name" aria-label="Clément">
-                <span class="hero-name-long"  aria-hidden="true">Clément</span><span class="hero-name-short" aria-hidden="true">Clem</span>
-              </h1>
-              <div class="hero-online" aria-hidden="true">
-                <div class="hero-online__inner">
-                  <img src="./assets/cf0a638c-3806-4715-8b52-7ca49d764e43.svg" alt="" />
-                </div>
-              </div>
-            </div>
+    </div>
+    <div class="work__track" id="work-track">
+      <div class="work__stage" id="work-stage">
+        <div class="work__reel" id="work-reel">
+      <article class="pc pc--blue" aria-labelledby="pc-blue-t">
+        <div class="pc__body">
+          <div class="pc__text">
+            <p class="pc__label">Panaseer · Cybersecurity, SaaS · 2025</p>
+            <h3 class="pc__title" id="pc-blue-t"><a class="pc__link" href="remediation.html">How I moved the Monday Excel report into Panaseer</a></h3>
+            <p class="pc__desc"><span class="pc__long">Only designer, 8 weeks. One workflow to give security gaps an owner and a deadline. Weekly reporting went from 2h+ to under 20 minutes per analyst.</span><span class="pc__short">8 weeks, one workflow to give security gaps an owner and a deadline.</span></p>
+            <p class="pc__result"><b>60%</b> of our 30 enterprise customers still used it after 6 months.</p>
           </div>
-          <div class="hero-body">
-            <p>Confirmed Digital Product Designer with roots in Cognitive Sciences, Marketing and Business Innovation.</p>
-            <p>Currently calling Barcelona home, I thrive on creating digital experiences that feel human and purposeful. With five years of experience across B2B and B2C products.</p>
+          <div class="pc__actions"><button type="button" class="pc-btn pc-btn--dark" data-video-open><svg class="pc-btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg><span>Just the highlights</span></button><a class="pc-btn pc-btn--light" href="remediation.html"><span>Open the full story</span></a></div>
+        </div>
+        <div class="pc__panel pc__panel--rem" role="img" aria-label="Chart: device missing from ServiceNow rises from 0 to 100 percent between 1 July and 1 August 2025, target reached.">
+          <div class="rp" aria-hidden="true">
+            <div class="rp__head">
+              <div class="rp__metric"><p class="rp__label">Device missing from ServiceNow</p><p class="rp__value">100%</p></div>
+              <p class="rp__pill">Target reached</p>
+            </div>
+            <div class="rp__chart">
+              <svg class="panel rp__plot" aria-hidden="true" focusable="false" overflow="visible" viewBox="0 0 522 202" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#rp-clip0_0_46)"><path d="M12 190H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 145.5H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 101H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 56.5H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 12H510" stroke="#080E3C" stroke-opacity="0.14"/><path d="M12 190C66.73 158.21 107.77 52.26 230.9 28.95C354.03 5.64 354.03 126.43 395.08 122.19C436.12 117.95 477.17 31.07 510 12V190H12Z" fill="url(#rp-paint0_linear_0_46)"/><path class="tl" d="M12 190L13.88 189.33M510 12L508.12 12.67M18.57 187.65L22.32 186.31M27.01 184.64L30.76 183.3M35.45 181.62L39.2 180.28M43.89 178.6L47.64 177.26M52.33 175.59L56.08 174.25M60.77 172.57L64.52 171.23M69.21 169.55L72.96 168.21M77.65 166.53L81.4 165.19M86.09 163.52L89.84 162.18M94.53 160.5L98.28 159.16M102.97 157.48L106.72 156.14M111.41 154.47L115.16 153.13M119.85 151.45L123.6 150.11M128.29 148.43L132.04 147.09M136.73 145.42L140.49 144.07M145.18 142.4L148.93 141.06M153.62 139.38L157.37 138.04M162.06 136.37L165.81 135.02M170.5 133.35L174.25 132.01M178.94 130.33L182.69 128.99M187.38 127.31L191.13 125.97M195.82 124.3L199.57 122.96M204.26 121.28L208.01 119.94M212.7 118.26L216.45 116.92M221.14 115.25L224.89 113.91M229.58 112.23L233.33 110.89M238.02 109.21L241.77 107.87M246.46 106.2L250.22 104.86M254.9 103.18L258.65 101.84M263.35 100.16L267.1 98.82M271.79 97.14L275.54 95.8M280.23 94.13L283.98 92.79M288.67 91.11L292.42 89.77M297.11 88.09L300.86 86.75M305.55 85.08L309.3 83.74M313.99 82.06L317.74 80.72M322.43 79.04L326.18 77.7M330.87 76.03L334.62 74.69M339.31 73.01L343.06 71.67M347.75 69.99L351.5 68.65M356.19 66.98L359.94 65.63M364.63 63.96L368.38 62.62M373.07 60.94L376.82 59.6M381.51 57.92L385.27 56.58M389.95 54.91L393.71 53.57M398.4 51.89L402.15 50.55M406.84 48.87L410.59 47.53M415.28 45.86L419.03 44.52M423.72 42.84L427.47 41.5M432.16 39.82L435.91 38.48M440.6 36.81L444.35 35.47M449.04 33.79L452.79 32.45M457.48 30.77L461.23 29.43M465.92 27.76L469.67 26.41M474.36 24.74L478.11 23.4M482.8 21.72L486.55 20.38M491.24 18.7L494.99 17.36M499.68 15.69L503.44 14.35" stroke-width="1.5" stroke="#080E3C" stroke-opacity="0.55"/><path class="draw" pathLength="1" d="M12 190C66.73 158.21 107.77 52.26 230.9 28.95C354.03 5.64 354.03 126.43 395.08 122.19C436.12 117.95 477.17 31.07 510 12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#080E3C"/><path d="M522 12C522 18.63 516.63 24 510 24C503.37 24 498 18.63 498 12C498 5.37 503.37 0 510 0C516.63 0 522 5.37 522 12Z" stroke="#080E3C" stroke-opacity="0.4"/><path d="M510 18C513.31 18 516 15.31 516 12C516 8.69 513.31 6 510 6C506.69 6 504 8.69 504 12C504 15.31 506.69 18 510 18Z" fill="#080E3C"/></g><defs><linearGradient id="rp-paint0_linear_0_46" x1="12" y1="12" x2="12" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#080E3C" stop-opacity="0.28"/><stop offset="1" stop-color="#080E3C" stop-opacity="0"/></linearGradient><clipPath id="rp-clip0_0_46"><rect width="522" height="202" fill="white"/></clipPath></defs></svg>
+              <span class="rp__y rp__y1">100%</span><span class="rp__y rp__y2">75%</span><span class="rp__y rp__y3">50%</span><span class="rp__y rp__y4">25%</span><span class="rp__y rp__y5">0%</span>
+              <span class="rp__x rp__x1">1 Jul</span><span class="rp__x rp__x2">1 Aug 2025</span>
+            </div>
           </div>
         </div>
+        <div class="pc__video" role="region" aria-label="Remediation Objectives, highlights video" hidden
+             data-src-d="assets/video/remediation-card-desktop.mp4" data-poster-d="assets/video/remediation-card-desktop.jpg"
+             data-src-t="assets/video/remediation-card-tablet.mp4" data-poster-t="assets/video/remediation-card-tablet.jpg"
+             data-src-m="assets/video/remediation-card-mobile.mp4" data-poster-m="assets/video/remediation-card-mobile.jpg">
+          <video class="pc__video-el" playsinline preload="none" disablepictureinpicture></video>
+          <button type="button" class="pc__video-toggle" aria-label="Pause video">
+            <span class="pc__video-play" aria-hidden="true"><svg class="pc__video-play-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg></span>
+          </button>
+          <button type="button" class="pc-btn pc-btn--light pc__video-close" aria-label="Close the video"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="pc__video-line" aria-hidden="true"><i></i></div>
+        </div>
+      </article>
+      <article class="pc pc--green" aria-labelledby="pc-green-t">
+        <div class="pc__body">
+          <div class="pc__text">
+            <p class="pc__label">BMI · Market intelligence, SaaS · 2025</p>
+            <h3 class="pc__title" id="pc-green-t"><a class="pc__link" href="bmi.html">How I redesigned BMI’s front door for critical data</a></h3>
+            <p class="pc__desc"><span class="pc__long">Six months of UI work for the price agency of the battery supply chain: new navigation, app page and Market Compass.</span><span class="pc__short">Six months of UI work for the price agency of the battery supply chain.</span></p>
+            <p class="pc__result"><b>−22% bounce rate</b> and <b>+38% time on site</b> in the 90 days after the releases.</p>
+          </div>
+          <div class="pc__actions"><button type="button" class="pc-btn pc-btn--dark" data-video-open><svg class="pc-btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg><span>Just the highlights</span></button><a class="pc-btn pc-btn--light" href="bmi.html"><span>Open the full story</span></a></div>
+        </div>
+        <div class="pc__panel pc__panel--sk" role="img" aria-label="Chart: a supply chain flow from lithium producers, to cathode producers, to battery producers, to EV and BESS producers, shown as 11 companies.">
+          <picture>
+            <source media="(min-width: 1200px)" srcset="assets/work/bmi-sankey-desktop.svg" width="547" height="478">
+            <source media="(min-width: 768px)" srcset="assets/work/bmi-sankey-tablet.svg" width="704" height="380">
+            <img class="flows" src="assets/work/bmi-sankey-mobile.svg" alt="" width="352" height="215" decoding="async">
+          </picture>
+        </div>
+        <div class="pc__video" role="region" aria-label="BMI, highlights video" hidden
+             data-src-d="assets/video/bmi-card-desktop.mp4" data-poster-d="assets/video/bmi-card-desktop.jpg"
+             data-src-t="assets/video/bmi-card-tablet.mp4" data-poster-t="assets/video/bmi-card-tablet.jpg"
+             data-src-m="assets/video/bmi-card-mobile.mp4" data-poster-m="assets/video/bmi-card-mobile.jpg">
+          <video class="pc__video-el" playsinline preload="none" disablepictureinpicture></video>
+          <button type="button" class="pc__video-toggle" aria-label="Pause video">
+            <span class="pc__video-play" aria-hidden="true"><svg class="pc__video-play-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg></span>
+          </button>
+          <button type="button" class="pc-btn pc-btn--light pc__video-close" aria-label="Close the video"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="pc__video-line" aria-hidden="true"><i></i></div>
+        </div>
+      </article>
+      <article class="pc pc--yellow" aria-labelledby="pc-yellow-t">
+        <div class="pc__body">
+          <div class="pc__text">
+            <p class="pc__label">BMI · <span class="pc__extra">Market intelligence, </span>design system · 2025</p>
+            <h3 class="pc__title" id="pc-yellow-t"><a class="pc__link" href="julius.html">How I turned five yellows into one design system</a></h3>
+            <p class="pc__desc"><span class="pc__long">Figma and code now speak the same language: 28,756 links to an old library became zero, and states have one vocabulary.</span><span class="pc__short">28,756 links to an old library became zero, and states have one vocabulary.</span></p>
+            <p class="pc__result"><b>52 decisions</b> written, <b>47</b> new components, <b>one</b> brand yellow instead of five.</p>
+          </div>
+          <div class="pc__actions"><button type="button" class="pc-btn pc-btn--dark" data-video-open><svg class="pc-btn__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg><span>Just the highlights</span></button><a class="pc-btn pc-btn--light" href="julius.html"><span>Open the full story</span></a></div>
+        </div>
+        <div class="pc__panel pc__panel--jul" role="img" aria-label="Chart: lithium carbonate price over 12 months with an amber colour ramp.">
+          <div class="jp" aria-hidden="true">
+            <div class="jp__head"><p class="jp__title">Lithium carbonate</p><p class="jp__pill">12 months</p></div>
+            <div class="jp__body">
+              <div class="jp__chart"><svg class="panel jp__plot jp__plot--d" aria-hidden="true" focusable="false" overflow="visible" viewBox="0 0 415 190" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#jd-clip0_0_352)"><path d="M10.92 24H404.08" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M10.92 74H404.08" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M10.92 124H404.08" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M10.92 174H404.08" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M10.92 24L44.41 42.4L75.45 37.8L112.58 74.6L143.61 65.4L180.83 106.8L211.87 125.2L242.81 111.4L280.03 148.2L317.26 157.4L354.48 152.8L404.08 166.6V174H10.92V24Z" fill="url(#jd-paint0_linear_0_352)"/><path class="draw" pathLength="1" d="M10.92 24L44.41 42.4L75.45 37.8L112.58 74.6L143.61 65.4L180.83 106.8L211.87 125.2L242.81 111.4L280.03 148.2L317.26 157.4L354.48 152.8L404.08 166.6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1D"/><path d="M415.08 166.6C415.08 172.68 410.15 177.6 404.08 177.6C398 177.6 393.08 172.68 393.08 166.6C393.08 160.53 398 155.6 404.08 155.6C410.15 155.6 415.08 160.53 415.08 166.6Z" stroke="#1D1D1D" stroke-opacity="0.45"/><path d="M404.08 172.1C407.12 172.1 409.58 169.64 409.58 166.6C409.58 163.56 407.12 161.1 404.08 161.1C401.04 161.1 398.58 163.56 398.58 166.6C398.58 169.64 401.04 172.1 404.08 172.1Z" fill="#1D1D1D"/></g><defs><linearGradient id="jd-paint0_linear_0_352" x1="10.92" y1="24" x2="10.92" y2="174" gradientUnits="userSpaceOnUse"><stop stop-color="#1D1D1D" stop-opacity="0.3"/><stop offset="1" stop-color="#FDBD00" stop-opacity="0"/></linearGradient><clipPath id="jd-clip0_0_352"><rect width="415" height="190" fill="white"/></clipPath></defs></svg><svg class="panel jp__plot jp__plot--t" aria-hidden="true" focusable="false" overflow="visible" viewBox="0 0 508.38 211.82" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M13.38 26.76H495" stroke-width="1.11" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M13.38 82.5H495" stroke-width="1.11" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M13.38 138.24H495" stroke-width="1.11" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M13.38 193.99H495" stroke-width="1.11" stroke="#1D1D1D" stroke-opacity="0.1"/><path d="M13.38 26.76L54.41 47.27L92.42 42.14L137.91 83.17L175.93 72.91L221.52 119.07L259.54 139.58L297.44 124.2L343.04 165.22L388.64 175.48L434.24 170.35L495 185.74V193.99H13.38V26.76Z" fill="url(#jt-paint0_linear_0_46)"/><path class="draw" pathLength="1" d="M13.38 26.76L54.41 47.27L92.42 42.14L137.91 83.17L175.93 72.91L221.52 119.07L259.54 139.58L297.44 124.2L343.04 165.22L388.64 175.48L434.24 170.35L495 185.74" stroke-width="3.34" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1D"/><path d="M507.26 185.74C507.26 192.51 501.77 198 495 198C488.23 198 482.74 192.51 482.74 185.74C482.74 178.96 488.23 173.47 495 173.47C501.77 173.47 507.26 178.96 507.26 185.74Z" stroke-width="1.11" stroke="#1D1D1D" stroke-opacity="0.45"/><path d="M495 191.87C498.39 191.87 501.13 189.12 501.13 185.74C501.13 182.35 498.39 179.6 495 179.6C491.61 179.6 488.87 182.35 488.87 185.74C488.87 189.12 491.61 191.87 495 191.87Z" fill="#1D1D1D"/></g><defs><linearGradient id="jt-paint0_linear_0_46" x1="13.38" y1="26.76" x2="13.38" y2="193.99" gradientUnits="userSpaceOnUse"><stop stop-color="#1D1D1D" stop-opacity="0.3"/><stop offset="1" stop-color="#FDBD00" stop-opacity="0"/></linearGradient></defs></svg></div>
+              <div class="jp__ramp"><p class="jp__ramp-label">Amber</p><i class="jp__s jp__s1"></i><i class="jp__s jp__s2"></i><i class="jp__s jp__s3"></i><i class="jp__s jp__s4"></i><i class="jp__s jp__s5"></i><i class="jp__s jp__s6"></i><i class="jp__s jp__s7"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc__video" role="region" aria-label="Julius design system, highlights video" hidden
+             data-src-d="assets/video/julius-card-desktop-v6.mp4" data-poster-d="assets/video/julius-card-desktop-v6.jpg"
+             data-src-t="assets/video/julius-card-tablet.mp4" data-poster-t="assets/video/julius-card-tablet.jpg"
+             data-src-m="assets/video/julius-card-mobile.mp4" data-poster-m="assets/video/julius-card-mobile.jpg">
+          <video class="pc__video-el" playsinline preload="none" disablepictureinpicture></video>
+          <button type="button" class="pc__video-toggle" aria-label="Pause video">
+            <span class="pc__video-play" aria-hidden="true"><svg class="pc__video-play-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg></span>
+          </button>
+          <button type="button" class="pc-btn pc-btn--light pc__video-close" aria-label="Close the video"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="pc__video-line" aria-hidden="true"><i></i></div>
+        </div>
+      </article>
+        </div>
+        <div class="work__pill" aria-hidden="true"><b id="work-fill"></b></div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Right: At a glance card -->
-        <div class="glance-card" role="complementary" aria-label="At a glance">
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="process__caps">
+      <div class="section-head reveal">
+        <h2 class="section-head__title" id="process-title">My capabilities</h2>
+        <p class="section-head__lead">What I bring to a product team, from first research to the last pixel.</p>
+      </div>
+      <ul class="pills reveal"><li class="pill">Design Systems and Tokens</li><li class="pill">UI Design</li><li class="pill">UX Research</li><li class="pill">UX Design</li><li class="pill">Information Architecture</li><li class="pill">Interaction Design</li><li class="pill">Accessibility (WCAG 2.1)</li><li class="pill">Workshop Facilitation</li><li class="pill">Product Thinking</li><li class="pill">Stakeholder Alignment</li><li class="pill">Dev Collaboration</li><li class="pill">Cross-functional Facilitation</li><li class="pill">Product Design</li><li class="pill">UI and UX Audit</li><li class="pill">Responsive Design</li><li class="pill">Design QA</li><li class="pill">Discovery workshops</li><li class="pill">Data Visualisation</li></ul>
+      <div class="marquee" role="group" aria-label="Tools I use: Figma, Storybook, Zeplin, Illustrator, Photoshop, Dovetail, Condens.io, Storyblok, Jira, Confluence, Asana, Midjourney, Adobe Firefly, Claude">
+        <div class="marquee__rows">
+          <div class="marquee__row"><ul class="marquee__group"><li class="tool tool--dark"><span class="tool__dot"></span>Figma</li><li class="tool"><span class="tool__dot"></span>Storybook</li><li class="tool"><span class="tool__dot"></span>Zeplin</li><li class="tool"><span class="tool__dot"></span>Illustrator</li><li class="tool tool--dark"><span class="tool__dot"></span>Photoshop</li><li class="tool"><span class="tool__dot"></span>Dovetail</li><li class="tool"><span class="tool__dot"></span>Condens.io</li></ul><ul class="marquee__group" aria-hidden="true"><li class="tool tool--dark"><span class="tool__dot"></span>Figma</li><li class="tool"><span class="tool__dot"></span>Storybook</li><li class="tool"><span class="tool__dot"></span>Zeplin</li><li class="tool"><span class="tool__dot"></span>Illustrator</li><li class="tool tool--dark"><span class="tool__dot"></span>Photoshop</li><li class="tool"><span class="tool__dot"></span>Dovetail</li><li class="tool"><span class="tool__dot"></span>Condens.io</li></ul><ul class="marquee__group" aria-hidden="true"><li class="tool tool--dark"><span class="tool__dot"></span>Figma</li><li class="tool"><span class="tool__dot"></span>Storybook</li><li class="tool"><span class="tool__dot"></span>Zeplin</li><li class="tool"><span class="tool__dot"></span>Illustrator</li><li class="tool tool--dark"><span class="tool__dot"></span>Photoshop</li><li class="tool"><span class="tool__dot"></span>Dovetail</li><li class="tool"><span class="tool__dot"></span>Condens.io</li></ul><ul class="marquee__group" aria-hidden="true"><li class="tool tool--dark"><span class="tool__dot"></span>Figma</li><li class="tool"><span class="tool__dot"></span>Storybook</li><li class="tool"><span class="tool__dot"></span>Zeplin</li><li class="tool"><span class="tool__dot"></span>Illustrator</li><li class="tool tool--dark"><span class="tool__dot"></span>Photoshop</li><li class="tool"><span class="tool__dot"></span>Dovetail</li><li class="tool"><span class="tool__dot"></span>Condens.io</li></ul></div>
+          <div class="marquee__row marquee__row--reverse"><ul class="marquee__group"><li class="tool tool--dark"><span class="tool__dot"></span>Storyblok</li><li class="tool"><span class="tool__dot"></span>Jira</li><li class="tool"><span class="tool__dot"></span>Confluence</li><li class="tool"><span class="tool__dot"></span>Asana</li><li class="tool tool--dark"><span class="tool__dot"></span>Midjourney</li><li class="tool"><span class="tool__dot"></span>Adobe Firefly</li><li class="tool"><span class="tool__dot"></span>Claude</li></ul><ul class="marquee__group" aria-hidden="true"><li class="tool tool--dark"><span class="tool__dot"></span>Storyblok</li><li class="tool"><span class="tool__dot"></span>Jira</li><li class="tool"><span class="tool__dot"></span>Confluence</li><li class="tool"><span class="tool__dot"></span>Asana</li><li class="tool tool--dark"><span class="tool__dot"></span>Midjourney</li><li class="tool"><span class="tool__dot"></span>Adobe Firefly</li><li class="tool"><span class="tool__dot"></span>Claude</li></ul><ul class="marquee__group" aria-hidden="true"><li class="tool tool--dark"><span class="tool__dot"></span>Storyblok</li><li class="tool"><span class="tool__dot"></span>Jira</li><li class="tool"><span class="tool__dot"></span>Confluence</li><li class="tool"><span class="tool__dot"></span>Asana</li><li class="tool tool--dark"><span class="tool__dot"></span>Midjourney</li><li class="tool"><span class="tool__dot"></span>Adobe Firefly</li><li class="tool"><span class="tool__dot"></span>Claude</li></ul><ul class="marquee__group" aria-hidden="true"><li class="tool tool--dark"><span class="tool__dot"></span>Storyblok</li><li class="tool"><span class="tool__dot"></span>Jira</li><li class="tool"><span class="tool__dot"></span>Confluence</li><li class="tool"><span class="tool__dot"></span>Asana</li><li class="tool tool--dark"><span class="tool__dot"></span>Midjourney</li><li class="tool"><span class="tool__dot"></span>Adobe Firefly</li><li class="tool"><span class="tool__dot"></span>Claude</li></ul></div>
+        </div>
+        <div class="marquee__fade marquee__fade--l" aria-hidden="true"></div>
+        <div class="marquee__fade marquee__fade--r" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="process__layout">
+      <div class="process__left reveal">
+        <h2 class="process__title">From research to pixel-perfect delivery.</h2>
+        <p class="process__text t-body">From initial research, ideation, conceptualisation and design, to testing and validation. I work in small cross-functional squads with PMs, data analysts and engineers.</p>
+      </div>
+      <ol class="steps"><li class="step step--blue reveal"><h3 class="step__title t-title">Discovery</h3><p class="step__text t-body">I run stakeholder interviews, synthesis workshops and alignment sessions to frame the problem from day one.</p></li><li class="step step--yellow reveal"><h3 class="step__title t-title">Research and insights</h3><p class="step__text t-body">I plan and run user research sessions, map the insights, and turn them into concrete UI improvements.</p></li><li class="step step--teal reveal"><h3 class="step__title t-title">Design and prototype</h3><p class="step__text t-body">From wireframes to high-fidelity prototypes that respect user needs and technical constraints.</p></li><li class="step step--green reveal"><h3 class="step__title t-title">Handoff and design QA</h3><p class="step__text t-body">Developer-ready screens, shared breakpoint rules, and a design QA step before release to keep quality high.</p></li></ol>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="about__layout">
+      <div class="about__photo reveal"><picture><source type="image/avif" srcset="assets/img/home/about-circle-700.avif 700w, assets/img/home/about-circle-1040.avif 1040w" sizes="(min-width:1080px) 520px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><source type="image/webp" srcset="assets/img/home/about-circle-700.webp 700w, assets/img/home/about-circle-1040.webp 1040w" sizes="(min-width:1080px) 520px, (min-width:640px) calc(100vw - 64px), calc(100vw - 48px)"><img src="assets/img/home/about-circle-1040.webp" width="1167" height="1167" alt="Clément jumping in front of a plane, wearing a green jacket." loading="lazy" decoding="async"></picture></div>
+      <div class="about__text reveal">
+        <h2 class="about__title" id="about-title">Hey! That’s me.</h2>
+        <p class="about__p t-body">I’m Clément, a product designer based in Spain. I have five years of experience on B2B and B2C digital products, with a focus on design systems, UX optimisation and cross-functional collaboration.</p>
+        <p class="about__p t-body">My roots are in cognitive science, statistics, marketing and business innovation. It helps me understand how people read complex data and make decisions.</p>
+        <div class="about__lists">
           <div>
-            <p class="glance-card__label">At a glance</p>
+            <h3 class="about__sub">Languages</h3>
+            <dl class="about__list">
+              <div><dt>French</dt><dd>C2 - native</dd></div>
+              <div><dt>English</dt><dd>C1 - professional</dd></div>
+              <div><dt>Spanish</dt><dd>A2 - student</dd></div>
+            </dl>
           </div>
-          <div class="glance-card__stats">
-            <div>
-              <div class="glance-stat">
-                <span class="glance-stat__value">5</span>
-                <span class="glance-stat__label">Years of experience</span>
-              </div>
-              <div class="glance-stat glance-stat--wide" style="margin-top:16px;">
-                <span class="glance-stat__value">UE · UK</span>
-                <span class="glance-stat__label">Right to work</span>
-              </div>
-            </div>
-            <div>
-              <div class="glance-stat">
-                <span class="glance-stat__value">B2B / B2C</span>
-                <span class="glance-stat__label">Products designed</span>
-              </div>
-              <div class="glance-stat" style="margin-top:16px; width:158px;">
-                <span class="glance-stat__value">Product SaaS</span>
-                <span class="glance-stat__label">Complex data products</span>
-              </div>
-            </div>
+          <div>
+            <h3 class="about__sub">Outside work</h3>
+            <ul class="about__hobbies">
+              <li><span>Badminton</span><span>Swimming</span></li>
+              <li><span>Aviation</span><span>Digital art on Procreate</span></li>
+            </ul>
           </div>
-          <div class="glance-card__divider" aria-hidden="true"></div>
-          <div class="glance-card__locations">
-            <span class="chip chip--neutral">Barcelona</span>
-            <span class="chip chip--neutral">Remote</span>
-            <span class="chip chip--neutral">Madrid</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ════════════════════════════════════════════ HERO 2: CASE STUDIES -->
-    <section class="hero-2" aria-label="Case studies">
-      <div class="hero-2-content">
-        <div class="section-label">
-          <span class="rule" aria-hidden="true"></span>
-          <span>Selected Work</span>
-        </div>
-        <h2 class="section-title-large">Case Studies</h2>
-        <div class="case-studies-cards">
-
-          <!-- Card 1: Remediation Objectives -->
-          <a href="remediation.html" class="project-card" aria-label="View Remediation Objectives case study">
-            <div class="project-card__thumb project-card__thumb--zoom-rem">
-              <img src="./assets/ecb0f354-bf47-48ac-97ae-45356b72cb75.png"
-                   alt="Remediation Objectives — Panaseer dashboard UI" loading="lazy" />
-            </div>
-            <div class="project-card__body">
-              <p class="project-card__tag">Cybersecurity · SaaS · 2024</p>
-              <p class="project-card__company">Panaseer</p>
-              <h3 class="project-card__title">Remediation Objectives</h3>
-              <p class="project-card__desc">Designing a workflow that turns thousands of security control gaps into a clear, prioritised remediation plan.</p>
-              <div class="project-card__cta">
-                <span class="btn-see-case">See case</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Card 2: BMI Marketing Website -->
-          <a href="bmi.html" class="project-card" aria-label="View Benchmark Mineral Intelligence case study">
-            <div class="project-card__thumb project-card__thumb--zoom-bmi">
-              <img src="./assets/42e90052-a4f8-4c08-b75d-5e6f16475ea4.png"
-                   alt="Benchmark Mineral Intelligence — marketing website" loading="lazy" />
-            </div>
-            <div class="project-card__body">
-              <p class="project-card__tag">Price Reporting · SaaS · 2025</p>
-              <p class="project-card__company">Benchmark Minerals Intelligence</p>
-              <h3 class="project-card__title">Marketing Website</h3>
-              <p class="project-card__desc">A responsive marketing experience for the leading B2B data and pricing platform in the lithium-ion battery supply chain.</p>
-              <div class="project-card__cta">
-                <span class="btn-see-case">See case</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Card 3: Panaseer Design System -->
-          <a href="#" class="project-card" aria-label="Panaseer Design System — coming soon">
-            <div class="project-card__thumb">
-              <img src="./assets/e00bfd32-7eeb-4ce4-8d43-77586cd1f1fb.png"
-                   alt="Panaseer Design System" loading="lazy" />
-            </div>
-            <div class="project-card__body">
-              <p class="project-card__tag">Cybersecurity · SaaS · 2023-25</p>
-              <p class="project-card__company">Panaseer</p>
-              <h3 class="project-card__title">Panaseer Design System</h3>
-              <p class="project-card__desc">Rebuilt and documented the end-to-end design system with WCAG 2.1 AA baked in as the single source of truth.</p>
-              <div class="project-card__cta">
-                <span class="btn-see-case">See case</span>
-              </div>
-            </div>
-          </a>
-
         </div>
       </div>
-    </section>
-
-    <!-- ════════════════════════════════════════════ HERO 3: EXPERTISE -->
-    <section class="hero-3" aria-label="Expertise and skills">
-      <div class="hero-3-content expertise-content">
-
-        <!-- Left: Title + Chips -->
-        <div class="expertise-left">
-          <div class="expertise-title-block">
-            <div class="section-label">
-              <span class="rule" aria-hidden="true"></span>
-              <span>Expertise</span>
-            </div>
-            <h2 class="expertise-heading">What I do, and what<br>I do it with.</h2>
-          </div>
-          <div class="chips-cluster" role="list" aria-label="Skills">
-            <span class="chip chip--purple" role="listitem">UX design</span>
-            <span class="chip chip--yellow" role="listitem">UI design</span>
-            <span class="chip chip--orange" role="listitem">Product design</span>
-            <span class="chip chip--purple" role="listitem">UX Audit</span>
-            <span class="chip chip--orange" role="listitem">Information Architecture</span>
-            <span class="chip chip--yellow" role="listitem">Design System</span>
-            <span class="chip chip--orange" role="listitem">Product Thinking</span>
-            <span class="chip chip--yellow" role="listitem">Interaction Design</span>
-            <span class="chip chip--purple" role="listitem">Usability Testing</span>
-            <span class="chip chip--orange" role="listitem">Cross-functional Facilitation</span>
-            <span class="chip chip--yellow" role="listitem">Responsive Design</span>
-            <span class="chip chip--purple" role="listitem">Workshop Facilitation</span>
-            <span class="chip chip--yellow" role="listitem">Design Tokens</span>
-            <span class="chip chip--purple" role="listitem">UX Research</span>
-            <span class="chip chip--yellow" role="listitem">Component-driven Design</span>
-            <span class="chip chip--orange" role="listitem">Stakeholder Alignment</span>
-            <span class="chip chip--yellow" role="listitem">UI Audit</span>
-            <span class="chip chip--yellow" role="listitem">Data Visualisation UI</span>
-            <span class="chip chip--orange" role="listitem">Dev Collaboration</span>
-          </div>
-        </div>
-
-        <!-- Right: Tools card -->
-        <div class="skills-card" role="complementary" aria-label="Design tools">
-          <div class="skills-card__group">
-            <p class="skills-card__group-label">Design</p>
-            <p class="skills-card__group-value">Figma · Storybook · Zeplin · Illustrator</p>
-          </div>
-          <div class="skills-card__group">
-            <p class="skills-card__group-label">Research</p>
-            <p class="skills-card__group-value">Dovetail · Condens.io</p>
-          </div>
-          <div class="skills-card__group">
-            <p class="skills-card__group-label">AI &amp; Imaging</p>
-            <p class="skills-card__group-value">Midjourney · Adobe Firefly · Claude Design</p>
-          </div>
-          <div class="skills-card__group">
-            <p class="skills-card__group-label">Collaboration</p>
-            <p class="skills-card__group-value">Asana · Jira · Confluence · Storyblok</p>
-          </div>
-        </div>
-
+    </div>
+    <div class="numbers">
+      <div class="section-head reveal">
+        <h2 class="section-head__title">My numbers, all real</h2>
+        <p class="section-head__lead">A quick look at my experience, straight from my CV.</p>
       </div>
-    </section>
+      <ul class="facts"><li class="fact fact--blue reveal"><span class="fact__num t-metric-l">5</span><span class="fact__text t-body">Years of experience in Design</span></li><li class="fact fact--yellow reveal"><span class="fact__num t-metric-l">6</span><span class="fact__text t-body">Years in London, UK</span></li><li class="fact fact--green reveal"><span class="fact__num t-metric-l">4</span><span class="fact__text fact__text--small t-body">Degrees, from cognitive science, to statistics, to Business to UX</span></li><li class="fact fact--teal reveal"><span class="fact__num t-metric-l">3</span><span class="fact__text t-body">Languages spoken</span></li></ul>
+    </div>
+  </section>
 
-    <!-- ════════════════════════════════════════════ HERO 4: CTA -->
-    <section class="hero-4" aria-label="Contact">
-      <div class="hero-4-content">
-        <div class="section-label">
-          <span class="rule" aria-hidden="true"></span>
-          <span>Let's Collaborate</span>
-        </div>
-        <p class="hero-cta-heading">Let's build something great.</p>
-        <p class="hero-cta-sub">Open to full-time roles in B2B, B2C, B2B2C and anywhere in between.</p>
-        <a href="mailto:clement.blindron@gmail.com" class="hero-cta-email">clement.blindron@gmail.com</a>
-      </div>
-    </section>
+  <section class="dots" data-dots aria-label="LinkedIn">
+    <canvas class="dots__canvas" role="img" aria-label="Decorative grid of dots that move away from the cursor"></canvas>
+    <div class="dots__cta"><a class="button" href="https://www.linkedin.com/in/clement-blindron/" target="_blank" rel="noopener"><svg class="button__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22.9091 12C22.9091 5.97508 18.0249 1.09091 12 1.09091C5.97508 1.09091 1.09091 5.97508 1.09091 12C1.09091 18.0249 5.97508 22.9091 12 22.9091V24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24V22.9091C18.0249 22.9091 22.9091 18.0249 22.9091 12Z" fill="currentColor"/><path d="M19.6364 12.3225L7.18635 19.7673L7.18635 4.87781L19.6364 12.3225Z" fill="currentColor"/></svg>See My LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></div>
+  </section>
+</main>
 
-    <!-- ═══════════════════════════════════════════════════ FOOTER -->
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="logo">
-          clem
-          <img class="logo-dot" src="./assets/bb812529-b02b-4815-a7a5-4ec8e4bef838.svg" alt="" aria-hidden="true" />
-        </div>
-        <p class="footer-copy">© 2026 Clément Blindron · Designed and built in Barcelona</p>
-        <a href="https://www.linkedin.com/in/clement-blindron/" class="footer-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
-    </footer>
+<footer class="site-footer" id="contact">
+  <h2 class="site-footer__title">Let’s build something great.</h2>
+  <p class="site-footer__sub">Open to full-time roles in B2B, B2C, B2B2C and anywhere in between.</p>
+  <p class="site-footer__mail"><a href="mailto:clement.blindron@gmail.com">write to me at clement.blindron@gmail.com</a></p>
+  <div class="site-footer__bar">
+    <div class="site-footer__legal">
+      <p>© 2026 Clément Blindron. Designed and built in Barcelona.</p>
+    </div>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="https://www.linkedin.com/in/clement-blindron/" rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+  </div>
+</footer>
 
-  </div><!-- /page-wrapper -->
+<script src="js/menu.js" defer></script>
+<script src="js/stickers.js" defer></script>
+<script src="js/reveal.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/dots-grid.js" defer></script>
+<script src="js/cards.js" defer></script>
+<script src="js/work-reel.js" defer></script>
+<script src="js/pc-cards.js" defer></script>
 </body>
 </html>
