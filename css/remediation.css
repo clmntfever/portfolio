@@ -1,0 +1,57 @@
+
+#in-short, #context, #problem { padding-block: 40px; }
+#hmw, #discovery, #personas, #prioritisation, #design-process { padding-block: 48px; }
+#testing-1, #testing-2 { padding-block: 48px; }
+#testing-3 { padding-top: 0; padding-bottom: 48px; }
+#what-we-shipped { padding-block: 96px; }
+#results { padding-block: 48px; }
+#ai-process { padding-block: 56px; }
+#what-i-learned { padding-block: 24px; }
+#problem .block__inner { gap: 24px; }
+
+@media (min-width: 640px) {
+  #in-short, #context, #problem, #hmw, #discovery, #personas, #prioritisation, #design-process,
+  #what-we-shipped, #ai-process, #what-i-learned { padding-block: 80px; }
+  #testing-1 { padding-top: 80px; padding-bottom: 0; }
+  #testing-2 { padding-block: 64px; }
+  #testing-3 { padding-top: 48px; padding-bottom: 128px; }
+  #results { padding-block: 128px; }
+  .prio { gap: 80px; }
+  .dp { gap: 80px; }
+}
+
+@media (min-width: 1080px) {
+  #in-short, #context, #problem, #prioritisation, #design-process, #what-we-shipped,
+  #results, #ai-process { padding-block: 128px; }
+  #hmw, #discovery, #personas, #what-i-learned { padding-block: 80px; }
+  #testing-1 { padding-top: 208px; padding-bottom: 80px; }
+  #testing-2 { padding-block: 80px; }
+  #testing-3 { padding-top: 0; padding-bottom: 128px; }
+  #problem .block__inner { gap: 48px; }
+  .ship__inner { gap: 128px; }
+}
+
+.case-title, .prio__title, .dp__title, .aip__title { font-size: var(--fs-28); line-height: var(--lh-36); letter-spacing: -0.84px; }
+@media (min-width: 640px) {
+  .case-title, .prio__title, .dp__title, .aip__title { font-size: var(--fs-32); line-height: var(--lh-40); letter-spacing: -0.96px; }
+}
+.prio__h3, .hno__title, .signal__h, .sblock__h { letter-spacing: -0.24px; }
+.case-hero__title { letter-spacing: -0.96px; }
+.case-hero__crumb { letter-spacing: 0; }
+@media (min-width: 1080px) { .case-hero__title { letter-spacing: -0.8px; } }
+.in-short__text { letter-spacing: -0.42px; }
+@media (min-width: 640px) { .in-short__text { letter-spacing: -0.24px; } }
+@media (min-width: 1080px) { .in-short__text { letter-spacing: -0.48px; } }
+.problem__quote-author { letter-spacing: 1.2px; }
+.tlabel--lg { font-size: var(--fs-12); line-height: var(--lh-16); letter-spacing: 1.2px; }
+@media (min-width: 1080px) { .tlabel--lg { font-size: var(--fs-14); line-height: var(--lh-20); letter-spacing: 0; } }
+.ship__lead { font-size: var(--fs-20); line-height: var(--lh-28); font-weight: 600; }
+@media (min-width: 640px) { .ship__lead { font-size: var(--fs-16); line-height: var(--lh-24); font-weight: 400; } }
+@media (min-width: 1080px) { .ship__lead { font-size: var(--fs-14); line-height: var(--lh-20); } }
+
+@media (min-width: 640px) and (max-width: 1079.98px) { .aip__kicker { letter-spacing: 1.2px; } }
+@media (max-width: 639.98px) { body.rem .site-footer__title { letter-spacing: -2.16px; } }
+body.rem .site-footer__mail { font-size: var(--fs-16); line-height: var(--lh-24); font-weight: var(--fw-semibold); letter-spacing: 0; }
+@media (min-width: 640px) {
+  body.rem .site-footer__mail { font-size: var(--fs-24); line-height: var(--lh-32); font-weight: var(--fw-medium); letter-spacing: -0.24px; }
+}

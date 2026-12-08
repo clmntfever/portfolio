@@ -1,0 +1,35 @@
+
+.more-sec {
+  --more-py: 64px; --more-gap: 16px;
+  --more-kicker: var(--text-muted); --more-line: #8a8580;
+  --more-title: #16171b; --more-lead: #505257;
+  --more-title-size: 28px; --more-title-lh: 36px; --more-title-ls: -.84px;
+  padding-block: var(--more-py);
+}
+.more-sec--rem { --more-py: 48px; --more-gap: 24px; --more-kicker: #6b6e76; --more-line: #8a8580; }
+.more-sec--bmi { --more-py: 64px; --more-gap: 16px; --more-kicker: #8a6100; --more-line: #8a6100; }
+.more-sec--jul { --more-py: 64px; --more-gap: 16px; --more-kicker: #8a6100; --more-line: #8a6100; }
+
+@media (min-width: 640px) {
+  .more-sec { --more-gap: 32px; --more-title-size: 32px; --more-title-lh: 40px; --more-title-ls: -.96px; }
+  .more-sec--rem, .more-sec--bmi { --more-py: 80px; }
+  .more-sec--jul { --more-py: 64px; }
+  .more-sec--bmi, .more-sec--jul { --more-kicker: #8a8580; --more-line: #8a8580; --more-title: #1a1a1a; --more-lead: #444; }
+}
+@media (min-width: 1080px) {
+  .more-sec { --more-py: 128px; }
+  .more-sec--rem, .more-sec--bmi { --more-gap: 36px; }
+  .more-sec--jul { --more-gap: 16px; }
+  .more-sec--bmi, .more-sec--jul { --more-kicker: #8a6100; --more-line: #8a6100; --more-title: #16171b; --more-lead: #505257; }
+}
+
+.more-sec .kicker { color: var(--more-kicker); }
+.more-sec .kicker__line { background: var(--more-line); }
+.more-sec .case-title { font-size: var(--more-title-size); line-height: var(--more-title-lh); letter-spacing: var(--more-title-ls); color: var(--more-title); }
+.more-sec .more__lead { color: var(--more-lead); max-width: 800px; }
+@media (min-width: 640px) and (max-width: 1079.98px) { .more-sec .more__lead { max-width: none; } }
+.more-sec .more__projects { gap: var(--more-gap); container-type: normal; }
+.more-sec .pc { width: 100%; height: auto; min-height: var(--reel-ch); will-change: auto; transform: none; opacity: 1; }
+@media (min-width: 768px) { .more-sec .pc { width: 704px; max-width: 100%; } }
+@media (min-width: 1200px) { .more-sec .pc { width: 1080px; max-width: 100%; } }
+@media (min-width: 1200px) { .more-sec .pc { height: 480px; min-height: 0; } }

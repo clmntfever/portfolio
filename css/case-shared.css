@@ -1,0 +1,59 @@
+.case-hero { background: var(--surface-night); color: var(--text-white); overflow: hidden; height: calc(var(--nav-band) + var(--case-hero-h)); padding-top: calc(var(--nav-band) + var(--case-hero-pt)); }
+.case-hero__content { width: min(var(--content-max), 100% - 2 * var(--gutter)); margin-inline: auto; display: flex; flex-direction: column; gap: 32px; height: 100%; }
+.case-hero__text { display: flex; flex-direction: column; gap: 8px; }
+.case-hero__crumb { font-size: var(--fs-14); letter-spacing: 0.56px; opacity: 0.5; line-height: var(--lh-20); }
+.case-hero__title { font-size: var(--case-h1-size); font-weight: var(--fw-bold); line-height: var(--case-h1-lh); max-width: 380px; }
+.case-hero__sub { opacity: 0.6; max-width: 559px; }
+.case-hero__thumb { flex: none; width: 100%; max-width: 350px; border: 3px solid var(--surface); border-radius: 6px; box-shadow: 0 0 1px 0 var(--case-edge-white), 0 0 6px 0 rgba(0,0,0,.27), 0 0 15px 3px rgba(3,69,250,.5); overflow: hidden; background: var(--surface); }
+.case-hero__thumb img { display: block; width: 100%; height: auto; }
+@media (min-width: 640px) {
+  .case-hero { padding-bottom: 0; }
+  .case-hero__content { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 36px; }
+  .case-hero__text { flex: 1 1 356px; min-width: 0; }
+  .case-hero__thumb { max-width: 320px; height: 228px; }
+}
+@media (min-width: 1080px) {
+  .case-hero__text { gap: 4px; flex: none; width: 559px; }
+  .case-hero__title { max-width: 442px; }
+  .case-hero__thumb { max-width: 440px; height: auto; align-self: flex-start; }
+  .case-hero__thumb img { height: 514px; object-fit: cover; object-position: top; }
+}
+.meta { background: var(--surface-soft); border-bottom: 1px solid var(--line-soft); padding-block: var(--meta-py); }
+.meta__content { width: min(var(--content-max), 100% - 2 * var(--gutter)); margin-inline: auto; display: flex; flex-wrap: wrap; gap: 20px 16px; }
+.meta__item { display: flex; flex-direction: column; gap: 4px; width: 169px; }
+.meta__item--timeline, .meta__item--team, .meta__item--methods { width: 100%; }
+.meta__label { font-size: var(--fs-12); letter-spacing: 0.96px; color: var(--text-muted); line-height: var(--lh-16); }
+.meta__value { font-size: var(--fs-14); font-weight: var(--fw-semibold); line-height: var(--lh-20); color: var(--text); }
+.meta__detail { color: var(--text-2); }
+@media (min-width: 640px) {
+  .meta__content { gap: 16px 32px; }
+  .meta__item, .meta__item--timeline { width: auto; }
+  .meta__item--team, .meta__item--methods { flex: 1 1 0; min-width: 160px; width: auto; }
+}
+@media (min-width: 1080px) {
+  .meta__content { flex-wrap: nowrap; }
+  .meta__item--role { width: 170px; }
+  .meta__item--timeline { width: 200px; }
+  .meta__item--platform { width: 140px; }
+  .meta__item--team { flex: none; width: 230px; }
+  .meta__item--methods { flex: none; width: 212px; }
+}
+.block { padding-block: var(--block-py); }
+.block__inner { width: min(var(--content-max), 100% - 2 * var(--gutter)); margin-inline: auto; display: flex; flex-direction: column; gap: var(--block-gap); }
+.kicker { display: flex; align-items: center; gap: 8px; color: var(--text-muted); }
+.kicker__line { display: block; width: 20px; height: 1.5px; background: var(--case-kicker-line); }
+.in-short__text { font-size: var(--in-short-size); letter-spacing: var(--in-short-ls); font-weight: var(--fw-medium); line-height: var(--in-short-lh); color: var(--text); }
+.in-short__text .hl { color: var(--text-accent); }
+@media (max-width: 639px) {
+  .meta__item--platform { order: 1; }
+  .meta__item--timeline { order: 2; }
+  .meta__item--team { order: 3; }
+  .meta__item--methods { order: 4; }
+}
+.case-title { font-size: var(--fs-32); font-weight: var(--fw-bold); line-height: var(--lh-40); letter-spacing: -0.96px; color: var(--text); }
+.more { display: flex; flex-direction: column; gap: 16px; }
+.more__lead { color: var(--text-2); max-width: 800px; }
+.more__projects { display: flex; flex-direction: column; gap: var(--more-gap); margin-top: 0; container: cards / inline-size; }
+@media (min-width: 640px) and (max-width: 1079.98px) {
+  .more__projects { --more-gap: 32px; }
+}
