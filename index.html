@@ -64,11 +64,11 @@
     </h1>
     <p class="hero__lead">With roots in Cognitive Sciences, Statistics, Marketing and Business Innovation.</p>
     <span class="sticker sticker--a" aria-hidden="true">UX Research</span>
-    <span class="sticker sticker--b sticker--hide-mobile" aria-hidden="true">Design Systems</span>
+    <span class="sticker sticker--b" aria-hidden="true">Design Systems</span>
     <span class="sticker sticker--c" aria-hidden="true">Product Design</span>
     <span class="sticker sticker--d sticker--hide-mobile" aria-hidden="true">Cross-functional Facilitation</span>
     <span class="sticker sticker--e" aria-hidden="true">UI Design</span>
-    <span class="sticker sticker--f sticker--hide-mobile" aria-hidden="true">UX Design</span>
+    <span class="sticker sticker--f" aria-hidden="true">UX Design</span>
     <span class="sticker sticker--g" aria-hidden="true">B2B Data SaaS</span>
     <span class="sticker sticker--h sticker--desktop" aria-hidden="true">Dev Collaboration</span>
     <span class="sticker sticker--i sticker--desktop" aria-hidden="true">Interaction Design</span>
@@ -191,7 +191,10 @@
         </div>
       </article>
         </div>
-        <div class="work__pill" aria-hidden="true"><b id="work-fill"></b></div>
+        <div class="work__nav">
+          <div class="work__pill" id="work-pill" role="slider" tabindex="0" aria-label="Scroll through selected work" aria-orientation="horizontal" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Project 1 of 3"><b id="work-fill"></b></div>
+          <p class="work__count" aria-hidden="true"><span id="work-count">1</span> / <span id="work-total">3</span></p>
+        </div>
       </div>
     </div>
   </section>
@@ -280,6 +283,7 @@
 
 <script src="js/menu.js" defer></script>
 <script src="js/stickers.js" defer></script>
+<script src="js/marquee.js" defer></script>
 <script src="js/reveal.js" defer></script>
 <script src="js/motion.js" defer></script>
 <script src="js/dots-grid.js" defer></script>
