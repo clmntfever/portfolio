@@ -1,4 +1,4 @@
-:root { --hero-h: 680px; --hero-gap: 20px; --hero-px: 20px; --avatar: 58px; --hero-line-gap: 12px;
+:root { --hero-h: 740px; --hero-gap: 20px; --hero-px: 20px; --avatar: 58px; --hero-line-gap: 12px;
   --hero-h1-size: clamp(48px, calc(48px + (100vw - 402px) * 0.0672), 64px); --hero-h1-lh: 1.05; --hero-h1-ls: -0.05em;
   --hero-lead-size: 20px; --hero-lead-lh: 28px; }
 @media (min-width: 640px) {
@@ -79,6 +79,12 @@
   pointer-events: none;
   user-select: none;
 }
+/* v2.3: stickers appear once js/stickers.js has placed them (no jump from the CSS fallback spot).
+   If the script never runs, the failsafe animation shows them after 2.5 s. */
+.sticker { opacity: 0; transition: opacity .4s ease; animation: sticker-failsafe 0s 2.5s forwards; }
+.hero.is-laid .sticker { opacity: 1; }
+@keyframes sticker-failsafe { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sticker { transition: none; } }
 .sticker--hide-mobile { display: none; }
 @media (min-width: 640px) { .sticker--hide-mobile { display: block; } }
 
@@ -140,6 +146,12 @@
 .marquee__row--reverse { animation-name: marquee-right; --marquee-dur: 48s; }
 .marquee:hover .marquee__row, .marquee:focus-within .marquee__row { animation-play-state: paused; }
 .marquee__group { display: flex; gap: 10px; padding-right: 10px; margin: 0; list-style: none; }
+/* v2.3: infinite loop driven by js/marquee.js (drift, drag, trackpad, keyboard).
+   Without the script the CSS animation above still runs. */
+.marquee { touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.marquee.is-dragging { cursor: grabbing; }
+.marquee--js .marquee__row { animation: none; }
+.marquee:focus-visible { --focus-radius: 0; box-shadow: inset 0 0 0 3px var(--focus-outer); }
 .marquee__fade { position: absolute; top: 0; bottom: 0; width: var(--marquee-fade); pointer-events: none; z-index: 1; }
 .marquee__fade--l { left: 0; background: linear-gradient(to right, var(--surface-lavender) 48.5%, rgba(227,227,255,0)); }
 .marquee__fade--r { right: 0; background: linear-gradient(to left, var(--surface-lavender) 48.5%, rgba(227,227,255,0)); }
