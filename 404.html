@@ -2,59 +2,176 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | Clément Blindron</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found</title>
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/components.css">
-<style>.nf{display:flex;flex-direction:column;align-items:flex-start;gap:24px;width:min(var(--content-max),100% - 2 * var(--gutter));margin-inline:auto;padding-block:160px 120px}.nf h1{font-size:clamp(36px,6vw,64px);font-weight:var(--fw-bold);line-height:1.1;letter-spacing:-0.03em;color:var(--text)}.nf p{font-size:16px;line-height:1.5;color:var(--text-2);max-width:560px}</style>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/inter-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/inter-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/inter-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.5%;line-gap-override:0%}
+/* Tokens copied from css/tokens.css so each file works on its own */
+:root{
+  --text:#16171B;--text-2:#505257;--text-muted-strong:#5E616A;--text-white:#fff;--text-up:#1E7D4E;
+  --brand-ink:#1D1D1D;--surface:#fff;--surface-lavender:#E3E3FF;--dot-lavender:#AAAAFA;--dot-navy:#213A8F;
+  --card-blue:#E3F2FF;--card-yellow:#FFE7A9;--card-green:#E9FAC0;--border-ink:var(--brand-ink);--button-hover:#E8E8E8;
+  --online:#27B59A;--case-navy:#0A0F36;--card-line:#333b63;
+  --font-sans:"Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --radius-10:10px;--radius-12:12px;--radius-32:32px;--radius-pill:100px;
+  --shadow-button-inset:inset 0 -5px 0 rgba(29,29,29,.15);
+  --shadow-focus:0 0 0 2px #fff,0 0 0 4px #23252C;
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);--ease-out:cubic-bezier(.2,.8,.2,1);
+  --gutter:24px;
+}
+@media(min-width:640px){:root{--gutter:32px}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;font-family:var(--font-sans);font-size:16px;line-height:24px;color:var(--text);background:var(--surface);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,p{margin:0}
+a{color:inherit}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--brand-ink);color:#fff;padding:8px 14px;border-radius:var(--radius-10)}
+.skip:focus{left:var(--gutter)}
+.bar{display:flex;align-items:center;padding:24px var(--gutter) 0;position:relative;z-index:5}
+.logo{display:inline-flex;align-items:center;font-weight:700;font-size:16px;line-height:24px;text-decoration:none;color:var(--text);white-space:nowrap;padding-block:6px;border-radius:6px}
+.logo__dot{display:block;width:21px;height:21px;margin-left:-2px;padding:6px}
+.logo__dot::before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:var(--online)}
+.logo__gap{display:block;width:19px;height:21px;margin-left:-2px}
+.logo:focus-visible,.btn:focus-visible,.link:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:14px 25px 15px;font:500 16px/24px var(--font-sans);text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border-ink);border-radius:var(--radius-10);box-shadow:var(--shadow-button-inset),0 0 0 0 rgba(0,0,0,.18);transition:background-color .15s ease,transform .2s ease,box-shadow .2s ease;cursor:pointer}
+.btn:hover{background:var(--button-hover);transform:translateY(-2px);box-shadow:var(--shadow-button-inset),0 5px 0 0 rgba(0,0,0,.18)}
+.btn:active{transform:none;box-shadow:var(--shadow-button-inset)}
+.btn--dark{background:var(--brand-ink);color:#fff;box-shadow:inset 0 -5px 0 rgba(255,255,255,.18),0 0 0 0 rgba(0,0,0,.18)}
+.btn--dark:hover{background:#2b2b2b;box-shadow:inset 0 -5px 0 rgba(255,255,255,.18),0 5px 0 0 rgba(0,0,0,.18)}
+.btn--dark:active{box-shadow:inset 0 -5px 0 rgba(255,255,255,.18)}
+.btn:focus-visible{box-shadow:var(--shadow-button-inset),var(--shadow-focus)}
+.btn--dark:focus-visible{box-shadow:inset 0 -5px 0 rgba(255,255,255,.18),var(--shadow-focus)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.kicker{font-size:12px;line-height:16px;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;color:var(--text-muted-strong)}
+.title{font-size:clamp(32px,5vw,48px);line-height:1.17;letter-spacing:-.04em;font-weight:700}
+.lead{font-size:20px;line-height:28px;color:var(--text-2)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){.btn,.btn:hover{transition:none;transform:none}}
+
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;width:min(1080px,100% - 2 * var(--gutter));margin:0 auto;padding:24px 0 48px}
+.copy{display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;max-width:620px}
+.card{position:relative;width:min(760px,100%);background:var(--card-blue);border:1px solid var(--card-line);border-radius:var(--radius-32);padding:24px 16px 8px}
+@media(min-width:640px){.card{padding:32px 32px 12px}}
+.card__top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-inline:4px}
+.card__label{font-size:10px;line-height:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5A6A93}
+.card__num{font-size:40px;line-height:48px;letter-spacing:-.045em;font-weight:700;color:var(--case-navy)}
+@media(min-width:640px){.card__num{font-size:48px;line-height:56px}}
+.badge{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:4px;background:var(--text-up);color:#fff;font-size:10px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:opacity .3s ease,transform .5s var(--ease-spring);opacity:0;transform:scale(.7) rotate(-6deg)}
+.badge.is-on{opacity:1;transform:none}
+.chart{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:500 11px var(--font-sans);fill:#5A6A93}
+@media(max-width:639px){.chart text{font-size:19px}.curve{stroke-width:4}.target{stroke-width:2}.grid line{stroke-width:1.5}}
+.grid line{stroke:#C9D9EA;stroke-width:1}
+.curve{fill:none;stroke:var(--case-navy);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.target{fill:none;stroke:var(--case-navy);stroke-width:1.2;stroke-dasharray:4 5;opacity:.5}
+.floor{stroke:var(--brand-ink);stroke-width:2}
+.ball{fill:var(--case-navy);stroke:#fff;stroke-width:3}
+.replay{margin-top:4px}
+.again{text-align:center;margin:0 0 12px}
+.link{font:600 14px/20px var(--font-sans);color:var(--text-2);background:none;border:0;padding:6px 10px;border-radius:8px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+</style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="site-header__bar">
-    <a class="logo" href="index.html" aria-label="clem, Clément Blindron home">clem<span class="logo__dot" aria-hidden="true"></span></a>
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
-      <span class="menu-button__line"></span><span class="menu-button__line"></span>
-    </button>
-  </div>
-  <div class="site-header__drawer" id="site-menu">
-    <nav class="nav" aria-label="Main">
-      <ul class="nav__list">
-        <li><a class="nav__link" href="index.html#work">Work</a></li>
-        <li><a class="nav__link" href="index.html#about">About</a></li>
-        <li><a class="nav__link" href="index.html#process">Experience</a></li>
-        <li><a class="nav__link" href="index.html#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="logo" href="index.html" aria-label="clem, Clément Blindron home">clem<span class="logo__dot" aria-hidden="true"></span></a></header>
 <main id="main">
-  <section class="nf" aria-labelledby="nf-h">
-    <h1 id="nf-h">This page does not exist.</h1>
-    <p>The link may be old, or the address has a typo. The work is on the home page.</p>
-    <a class="button" href="index.html">Back to home</a>
-  </section>
-</main>
-<footer class="site-footer" id="contact">
-  <h2 class="site-footer__title">Let’s build something great.</h2>
-  <p class="site-footer__sub">Open to full-time roles in B2B, B2C, B2B2C and anywhere in between.</p>
-  <p class="site-footer__mail"><a href="mailto:clement.blindron@gmail.com">write to me at clement.blindron@gmail.com</a></p>
-  <div class="site-footer__bar">
-    <div class="site-footer__legal">
-      <p>© 2026 Clément Blindron. Designed and built in Barcelona.</p>
+  <figure class="card" aria-label="A chart with a line that rises, leaves the chart and drops off its edge" style="margin:0">
+    <div class="card__top">
+      <div>
+        <p class="card__label">Page missing from the site</p>
+        <p class="card__num" aria-hidden="true">404</p>
+      </div>
+      <span class="badge" id="badge" aria-hidden="true">Off the chart</span>
     </div>
-    <nav class="site-footer__links" aria-label="Footer">
-      <a href="index.html#work">Work</a>
-      <a href="index.html#about">About</a>
-      <a href="https://www.linkedin.com/in/clement-blindron/" rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-    </nav>
+    <svg class="chart" id="chart" viewBox="0 0 640 330" role="img" aria-label="Chart. The line goes up and to the right, then keeps going, falls off the chart and lands on the ground." focusable="false">
+      <g class="grid" aria-hidden="true">
+        <line x1="44" x2="600" y1="20" y2="20"/><line x1="44" x2="600" y1="62" y2="62"/><line x1="44" x2="600" y1="104" y2="104"/><line x1="44" x2="600" y1="146" y2="146"/><line x1="44" x2="600" y1="188" y2="188"/>
+        <text x="38" y="24" text-anchor="end">100%</text><text x="38" y="66" text-anchor="end">75%</text><text x="38" y="108" text-anchor="end">50%</text><text x="38" y="150" text-anchor="end">25%</text><text x="38" y="192" text-anchor="end">0%</text>
+        <text x="44" y="214">Last week</text><text x="600" y="214" text-anchor="end">Now</text>
+      </g>
+      <path class="target" id="target" d="M44 188 L600 20" aria-hidden="true"/>
+      <path class="curve" id="curve" d="M44 188 C 110 150, 150 40, 230 36 S 300 120, 340 124 S 420 40, 500 40 S 570 22, 600 20" />
+      <line class="floor" x1="0" x2="640" y1="322" y2="322" aria-hidden="true"/>
+      <circle class="ball" id="ball" r="9" cx="44" cy="188"/>
+    </svg>
+    <p class="again"><button class="link" type="button" id="replay">Watch it again</button></p>
+  </figure>
+  <div class="copy">
+    <h1 class="title">Page not found</h1>
+    <p class="lead">This page is off the chart. It was going up and to the right, then it kept going.</p>
+    <div class="actions" style="justify-content:center">
+      <a class="btn btn--dark" href="index.html">Back to home</a>
+      <a class="btn" href="index.html#work">See selected work</a>
+    </div>
   </div>
-</footer>
-<script src="js/menu.js" defer></script>
+</main>
+<script>
+(function () {
+  "use strict";
+  // MOTION: tweak the feel here
+  var CFG = { draw: 1700, gravity: 1500, bounce: 0.5, flyLead: 120, floorY: 315, minBounce: 40 };
+  var curve = document.getElementById("curve"), ball = document.getElementById("ball"), badge = document.getElementById("badge");
+  var replay = document.getElementById("replay"), target = document.getElementById("target");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var len = curve.getTotalLength(), runId = 0;
+  var end = curve.getPointAtLength(len), pre = curve.getPointAtLength(len - 14);
+  var ang = Math.atan2(end.y - pre.y, end.x - pre.x);
+
+  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function setBall(x, y) { ball.setAttribute("cx", x.toFixed(1)); ball.setAttribute("cy", y.toFixed(1)); }
+  function setLine(p) { curve.style.strokeDasharray = len; curve.style.strokeDashoffset = len * (1 - p); }
+
+  // Final picture, used for reduced motion and as the end state
+  function showEnd() {
+    runId++;
+    setLine(1);
+    setBall(end.x + 20, CFG.floorY);
+    badge.classList.add("is-on"); badge.style.transition = "none";
+  }
+
+  function play() {
+    if (reduced.matches) { showEnd(); return; }
+    var id = ++runId;
+    badge.style.transition = ""; badge.classList.remove("is-on");
+    setLine(0); setBall(44, 188);
+    var t0 = performance.now();
+    // 1. the line draws itself and the dot rides its tip
+    (function draw(now) {
+      if (id !== runId) return;
+      var p = Math.min(1, (now - t0) / CFG.draw), e = ease(p);
+      setLine(e);
+      var pt = curve.getPointAtLength(len * e); setBall(pt.x, pt.y);
+      if (p < 1) { requestAnimationFrame(draw); return; }
+      badge.classList.add("is-on");
+      // 2. the dot keeps going past the end of the line, then gravity takes it
+      var x = end.x, y = end.y, v0 = 380, vx = Math.max(40, Math.cos(ang) * 120), vy = Math.sin(ang) * v0 - 120, last = performance.now(), hits = 0;
+      (function fall(n) {
+        if (id !== runId) return;
+        var dt = Math.min(.032, (n - last) / 1000); last = n;
+        vy += CFG.gravity * dt; x += vx * dt; y += vy * dt;
+        if (y >= CFG.floorY) {
+          y = CFG.floorY;
+          if (Math.abs(vy) > CFG.minBounce) { vy = -vy * CFG.bounce; vx *= .8; hits++; } else { vy = 0; vx *= .9; }
+        }
+        if (x > 636) { x = 636; vx = -Math.abs(vx) * .4; }
+        setBall(x, y);
+        if (Math.abs(vy) > 1 || y < CFG.floorY - .5 || Math.abs(vx) > 4) requestAnimationFrame(fall);
+      })(performance.now());
+    })(performance.now());
+  }
+
+  replay.addEventListener("click", play);
+  if (reduced.addEventListener) reduced.addEventListener("change", play);
+  if (reduced.matches) replay.hidden = true;
+  // start when the page is visible so the show is not missed
+  if (document.visibilityState === "hidden") document.addEventListener("visibilitychange", function once() { if (document.visibilityState === "visible") { document.removeEventListener("visibilitychange", once); play(); } });
+  else setTimeout(play, 250);
+})();
+</script>
 </body>
 </html>
