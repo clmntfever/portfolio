@@ -8,6 +8,7 @@
 .work__track { height: calc(100vh + var(--work-d, 0px)); height: calc(100svh + var(--work-d, 0px)); }
 .work__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; display: flex; flex-direction: column; justify-content: center; touch-action: pan-y pinch-zoom; }
 .work__reel { display: flex; gap: var(--reel-gap); width: max-content; will-change: transform; }
+.work__stage.is-dragging, .work__stage.is-dragging * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
 
 .work__nav { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 16px; width: 100%; margin-top: 16px; }
 @media (min-width: 1200px) { .work__nav { margin-top: 60px; } }
